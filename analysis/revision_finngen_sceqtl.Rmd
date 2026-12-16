@@ -1,0 +1,284 @@
+---
+title: "Single-cell eQTL (FinnGen): separate vs joint M-cTWAS"
+author: "XSun"
+date: "`r Sys.Date()`"
+output:
+  workflowr::wflow_html:
+    toc: true
+    toc_float: true
+    code_folding: hide
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.align = "center")
+library(ggplot2)
+library(DT)
+
+# All tables come from code/04_summarize_results.R in the analysis folder.
+RES <- "/project/xinhe/xsun/multi_group_ctwas/29.finngen_sceqtl_1215/results/"
+rd <- function(f) read.delim(file.path(RES, f), stringsAsFactors = FALSE)
+
+param   <- rd("param_summary.tsv")
+wsum    <- rd("weights_annotation_summary.tsv")
+
+traits <- data.frame(
+  trait = c("MC-astle2016", "LC-astle2016", "WBC-ieu-b-30", "T1D-GCST90014023",
+            "IBD-ebi-a-GCST004131", "PLT-panukb", "RBC-panukb", "HB-panukb"),
+  label = c("Monocyte count", "Lymphocyte count", "WBC", "T1D", "IBD", "PLT", "RBC", "HB"),
+  role = c("positive control", "positive control", rep("manuscript trait", 6)),
+  expected = c("Mono", "CD4_T, CD8_T, B, NK", "mixed (neutrophils not in PBMC)", "CD4_T, CD8_T",
+               "CD4_T, Mono", "none (platelets not in PBMC)", "none (red cells not in PBMC)",
+               "none (red cells not in PBMC)"),
+  source = c("Astle et al. 2016 (GCST004625)", "Astle et al. 2016 (GCST004627)",
+             "IEU OpenGWAS ieu-b-30", "GWAS Catalog GCST90014023", "IEU OpenGWAS (GCST004131)",
+             "Pan-UK Biobank", "Pan-UK Biobank", "Pan-UK Biobank"),
+  N = c(173480, 173480, 563946, 520580, 59957, 407992, 407995, 407994))
+trait_levels <- traits$label
+ct_levels <- c("B", "CD4_T", "CD8_T", "NK", "other_T", "Mono", "DC")   # lymphoid, then myeloid
+lab <- function(t) factor(traits$label[match(t, traits$trait)], levels = trait_levels)
+
+# Two series (separate, joint): first two slots of the reference categorical palette.
+arm_cols <- c(separate = "#257de0", joint = "#f47230")
+# Sequential blue ramp (light = near zero) for the heatmaps.
+seq_blue <- c("#f4f8fd", "#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e")
+theme_page <- theme_minimal(base_size = 12) +
+  theme(panel.grid.major.x = element_blank(), panel.grid.minor = element_blank(),
+        panel.grid.major.y = element_line(colour = "#e6e6e6", linewidth = 0.3),
+        strip.text = element_text(face = "bold", hjust = 0), legend.position = "top",
+        axis.text.x = element_text(angle = 45, hjust = 1))
+
+param$label <- lab(param$trait)
+p7 <- param[param$celltype %in% ct_levels, ]
+p7$celltype <- factor(p7$celltype, levels = ct_levels)
+p7$arm <- factor(p7$arm, levels = c("separate", "joint"))
+jt <- p7[p7$arm == "joint", ]
+jt$share_gene_h2 <- ave(jt$prop_h2, jt$trait, FUN = function(x) x / sum(x))
+top_joint <- do.call(rbind, lapply(split(jt, jt$trait), function(d) d[which.max(d$share_gene_h2), ]))
+pct <- function(x) sprintf("%.1f%%", 100 * x)
+get_share <- function(lbl, ct) { d <- jt[jt$label == lbl & jt$celltype == ct, ]; pct(d$share_gene_h2) }
+# Enrichment p-values: one-sided Fisher test (summarize_param default, as in the manuscript's
+# tissue selection); Bonferroni cutoff over the 7 cell types of the joint model.
+p_thr <- 0.05 / length(ct_levels)
+p7$mlp <- -log10(pmax(p7$enrichment_pval, 1e-300))
+p7$mlp_rel <- ave(p7$mlp, p7$trait, p7$arm, FUN = function(x) x / max(x))
+```
+
+## Summary
+
+**Question.** Reviewers asked whether M-cTWAS identifies the right tissue. We use
+single-cell eQTL prediction models for PBMC cell types and compare two ways of running
+M-cTWAS on immune and blood traits:
+
+- **Separate:** one cell type at a time (each cell type + SNPs).
+- **Joint:** 7 cell types in one model, with SNPs.
+
+**Expected result.** Run separately, every cell type should look relevant, because eQTLs
+are widely shared across cell types. Run jointly, the mediated heritability should
+concentrate in the cell type known to be relevant.
+
+**What we see:**
+
+- **Separate runs:** every cell type explains a sizable share of heritability for every trait.
+- **Joint runs:** the share concentrates in the expected cell type.
+  - **Monocyte count:** Mono carries `r get_share("Monocyte count", "Mono")` of the
+    gene-mediated heritability.
+  - **Lymphocyte count:** CD4_T carries `r get_share("Lymphocyte count", "CD4_T")` and
+    CD8_T `r get_share("Lymphocyte count", "CD8_T")`.
+  - **T1D:** T cells lead (CD4_T `r get_share("T1D", "CD4_T")`, CD8_T `r get_share("T1D", "CD8_T")`), and DC drops to `r get_share("T1D", "DC")`.
+  - **WBC:** Mono comes first (`r get_share("WBC", "Mono")`).
+  - **IBD:** less clean; NK (`r get_share("IBD", "NK")`) edges out CD4_T (`r get_share("IBD", "CD4_T")`).
+  - **PLT, RBC, HB:** small and spread across cell types, as expected, because their
+    cells of origin are not PBMCs.
+- **Enrichment p-values** (the manuscript's tissue-selection test): almost every cell type
+  passes the Bonferroni cutoff in both arms, so a yes/no cutoff does not separate cell types
+  here. Ranking cell types by p-value gives the same order as ranking by heritability share,
+  and the joint model widens the gap between the top cell type and the rest.
+- **Power check:** CD4_T has the most gene models (about 7,000 protein-coding genes vs
+  about 2,600 for DC), but it does not win for monocyte count. So the concentration is not
+  a power artifact.
+
+## Data and settings
+
+**Prediction models.** Riley's FinnGen models (`/project/xinhe/xinr/data/pred_models/FinnGen/susie/`),
+built from FinnGen's published Azimuth level-1 single-cell eQTL SuSiE results. For each gene,
+the model contains SNPs in 95% credible sets that pass purity filtering, with weights equal to
+the posterior mean effects.
+
+- The joint model uses 7 cell types. The Azimuth `other` category (347 protein-coding genes, no
+  clear identity) is left out of the joint model but has a separate run.
+- Gene names and types were filled in from the project mapping table so that cTWAS keeps
+  protein-coding genes only (the original files leave them empty).
+- Weights are on the standardized-genotype scale (`scale_predictdb_weights = FALSE`).
+
+```{r weights_table}
+w <- wsum[, c("celltype", "n_weight_genes", "n_protein_coding")]
+colnames(w) <- c("Cell type", "Genes with a model", "Protein-coding genes (used)")
+knitr::kable(w, format.args = list(big.mark = ","))
+```
+
+**GWAS traits.** The six immune and blood traits from the manuscript, plus monocyte and
+lymphocyte counts as positive controls. The controls are not in the manuscript; they are
+used because their relevant cell types are known in advance.
+
+```{r traits_table}
+tt <- traits[, c("label", "role", "expected", "source", "N")]
+colnames(tt) <- c("Trait", "Role", "Expected cell type(s)", "Source", "N")
+knitr::kable(tt, format.args = list(big.mark = ","))
+```
+
+**Settings.** ctwas 0.6.1 (R 4.4.1). LD reference UKB b38; thin = 1;
+`group_prior_var_structure = "shared_all"`; up to 50 EM iterations for every trait (the EM
+stops earlier once the log-likelihood converges); screening at non-SNP PIP > 0.5; SuSiE L = 5.
+Both arms use the same preprocessed weights, so they differ only in which groups enter the
+model.
+
+Code and outputs: `/project/xinhe/xsun/multi_group_ctwas/29.finngen_sceqtl_1215/`.
+
+## Heritability: separate vs joint
+
+### Share of heritability mediated by each cell type
+
+Percent of total heritability mediated by each cell type's expression. Separate bars come
+from 7 different models (one per cell type); joint bars come from a single model.
+
+```{r h2_bars, fig.width=11, fig.height=7}
+ggplot(p7, aes(x = celltype, y = 100 * prop_h2, fill = arm)) +
+  geom_col(position = position_dodge(width = 0.8), width = 0.72) +
+  facet_wrap(~ label, ncol = 4, scales = "free_y") +
+  scale_fill_manual(values = arm_cols, name = NULL,
+                    labels = c(separate = "Separate (one cell type per model)", joint = "Joint (7 cell types)")) +
+  labs(x = NULL, y = "% of heritability") +
+  theme_page
+```
+
+```{r h2_table}
+tab <- p7[, c("label", "celltype", "arm", "prop_h2")]
+tab$prop_h2 <- round(100 * tab$prop_h2, 2)
+tab <- reshape(tab, idvar = c("label", "celltype"), timevar = "arm", direction = "wide")
+colnames(tab) <- c("Trait", "Cell type", "Separate (%)", "Joint (%)")
+tab <- tab[order(tab$Trait, tab$`Cell type`), ]
+datatable(tab, rownames = FALSE, options = list(pageLength = 14), caption = "Percent of heritability mediated by each cell type")
+```
+
+### Joint model: where the gene-mediated heritability goes
+
+Each row is a trait; cells show each cell type's share of the heritability mediated by all
+7 cell types in the joint model (rows sum to 100%).
+
+```{r joint_heatmap, fig.width=8, fig.height=4.5}
+ggplot(jt, aes(x = celltype, y = factor(label, levels = rev(trait_levels)), fill = 100 * share_gene_h2)) +
+  geom_tile(colour = "white", linewidth = 1) +
+  scale_fill_gradientn(colours = seq_blue, name = "% of gene-\nmediated h2", limits = c(0, NA)) +
+  labs(x = NULL, y = NULL) +
+  theme_minimal(base_size = 12) + theme(panel.grid = element_blank())
+```
+
+```{r joint_table}
+jtab <- reshape(data.frame(Trait = jt$label, ct = jt$celltype, v = round(100 * jt$share_gene_h2, 1)),
+                idvar = "Trait", timevar = "ct", direction = "wide")
+colnames(jtab) <- sub("^v\\.", "", colnames(jtab))
+jtab <- jtab[order(jtab$Trait), c("Trait", ct_levels)]
+tot <- aggregate(prop_h2 ~ label, data = jt, FUN = sum)
+jtab$`All cell types (% of total h2)` <- round(100 * tot$prop_h2[match(jtab$Trait, tot$label)], 1)
+knitr::kable(jtab, row.names = FALSE, caption = "Joint model: % of gene-mediated heritability by cell type")
+```
+
+### Enrichment
+
+Enrichment is the prior probability that a gene in a cell type is causal, relative to a
+SNP (log scale, ± 1 SE; y-axes differ between panels). Unlike the heritability share, it is per gene, so it does not
+favor cell types with more gene models.
+
+```{r enrichment, fig.width=11, fig.height=7}
+ggplot(p7, aes(x = celltype, y = log_enrichment, colour = arm)) +
+  geom_hline(yintercept = 0, colour = "#999999", linewidth = 0.4) +
+  geom_pointrange(aes(ymin = log_enrichment - log_enrichment_se, ymax = log_enrichment + log_enrichment_se),
+                  position = position_dodge(width = 0.6), size = 0.35, linewidth = 0.6) +
+  facet_wrap(~ label, ncol = 4, scales = "free_y") +
+  scale_colour_manual(values = arm_cols, name = NULL,
+                      labels = c(separate = "Separate", joint = "Joint")) +
+  labs(x = NULL, y = "log enrichment (+/- 1 SE)") +
+  theme_page
+```
+
+EM iterations: separate runs `r min(param$em_iter[param$arm == "separate"])`–`r max(param$em_iter[param$arm == "separate"])`;
+joint runs `r min(param$em_iter[param$arm == "joint"])`–`r max(param$em_iter[param$arm == "joint"])`
+(maximum 50; `r sum(param$arm == "joint" & !duplicated(param[, c("trait", "run")]) & !param$converged)` joint run(s) stopped at the maximum without converging).
+
+## Enrichment p-values (manuscript test)
+
+The manuscript selected tissues by the enrichment p-value of each tissue: a one-sided
+Fisher test (`summarize_param(enrichment_test = "fisher", alternative = "greater")`), with a
+Bonferroni cutoff. Here the cutoff is p < 0.05 / 7, for the 7 cell types of the joint model.
+
+### Cell types passing the cutoff
+
+```{r pval_pass}
+pass <- aggregate(enrichment_pval ~ label + arm, data = p7, FUN = function(p) sum(p < p_thr))
+pass <- reshape(pass, idvar = "label", timevar = "arm", direction = "wide")
+colnames(pass) <- c("Trait", "Separate (of 7)", "Joint (of 7)")
+ns <- sapply(as.character(pass$Trait), function(l) {
+  x <- p7[p7$label == l & p7$arm == "joint" & p7$enrichment_pval >= p_thr, ]
+  if (nrow(x)) paste(x$celltype, collapse = ", ") else "-" })
+pass$`Not significant in joint` <- ns
+knitr::kable(pass[order(pass$Trait), ], row.names = FALSE)
+```
+
+Nearly every cell type passes in both arms: the signals are strong, so p-values range from
+about 1e-4 to below 1e-250. A yes/no cutoff therefore does not separate cell types here;
+the size of the p-value does.
+
+### -log10 p, relative to the trait's top cell type
+
+Each row is scaled to its own maximum (1 = the cell type with the smallest p-value for that
+trait and arm), so the pattern within a trait can be compared between the two arms. Actual
+values are in the table below.
+
+```{r pval_heatmap, fig.width=11, fig.height=4.8}
+ggplot(p7, aes(x = celltype, y = factor(label, levels = rev(trait_levels)), fill = mlp_rel)) +
+  geom_tile(colour = "white", linewidth = 1) +
+  facet_wrap(~ arm, labeller = as_labeller(c(separate = "Separate (one cell type per model)",
+                                             joint = "Joint (7 cell types)"))) +
+  scale_fill_gradientn(colours = seq_blue, limits = c(0, 1),
+                       name = "-log10 p\n(relative to\ntop cell type)") +
+  labs(x = NULL, y = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid = element_blank(), strip.text = element_text(face = "bold", hjust = 0),
+        axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+```{r pval_table}
+pt <- p7[, c("label", "celltype", "arm", "mlp")]
+pt$mlp <- round(pt$mlp, 1)
+pt <- reshape(pt, idvar = c("label", "celltype"), timevar = "arm", direction = "wide")
+colnames(pt) <- c("Trait", "Cell type", "Separate -log10 p", "Joint -log10 p")
+pt <- pt[order(pt$Trait, pt$`Cell type`), ]
+datatable(pt, rownames = FALSE, options = list(pageLength = 14),
+          caption = paste0("Enrichment -log10 p (one-sided Fisher test); Bonferroni cutoff -log10 p > ",
+                           round(-log10(p_thr), 2)))
+```
+
+### Ranking by p-value vs ranking by heritability share
+
+For each trait in the joint model: the top cell type by each measure, the rank correlation
+between the two measures over the 7 cell types, and how far the top cell type is ahead of
+the second (top / second), in the separate and joint runs.
+
+```{r rank_compare}
+rk <- do.call(rbind, lapply(trait_levels, function(l) {
+  j <- p7[p7$label == l & p7$arm == "joint", ]; s <- p7[p7$label == l & p7$arm == "separate", ]
+  ratio <- function(x) { x <- sort(x, decreasing = TRUE); round(x[1] / x[2], 2) }
+  data.frame(Trait = l,
+             `Top by h2 share` = as.character(j$celltype[which.max(j$prop_h2)]),
+             `Top by p-value` = as.character(j$celltype[which.max(j$mlp)]),
+             `Spearman r` = round(cor(j$prop_h2, j$mlp, method = "spearman"), 2),
+             `h2 top/second: separate` = ratio(s$prop_h2), `h2 top/second: joint` = ratio(j$prop_h2),
+             `-log10 p top/second: separate` = ratio(s$mlp), `-log10 p top/second: joint` = ratio(j$mlp),
+             check.names = FALSE) }))
+knitr::kable(rk, row.names = FALSE)
+```
+
+The two rankings agree: the same top cell type for every trait, with rank correlations of
+`r min(rk[["Spearman r"]])`–`r max(rk[["Spearman r"]])`. Both measures widen the gap between the
+top cell type and the second in the joint model, most clearly for the two controls. The
+exception is T1D, where CD4_T and CD8_T tie for first in the joint model; both are expected.
