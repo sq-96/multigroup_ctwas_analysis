@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="XSun" />
+
+<meta name="date" content="2026-12-18" />
+
+<title>Stability rerun: paper figures with corrected stQTL allele labels</title>
+
+<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<script src="site_libs/navigation-1.1/codefolding.js"></script>
+<link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<script src="site_libs/htmlwidgets-1.6.2/htmlwidgets.js"></script>
+<link href="site_libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet" />
+<script src="site_libs/datatables-binding-0.22/datatables.js"></script>
+<link href="site_libs/dt-core-1.11.3/css/jquery.dataTables.min.css" rel="stylesheet" />
+<link href="site_libs/dt-core-1.11.3/css/jquery.dataTables.extra.css" rel="stylesheet" />
+<script src="site_libs/dt-core-1.11.3/js/jquery.dataTables.min.js"></script>
+<link href="site_libs/crosstalk-1.2.0/css/crosstalk.min.css" rel="stylesheet" />
+<script src="site_libs/crosstalk-1.2.0/js/crosstalk.min.js"></script>
+<link href="site_libs/font-awesome-6.2.1/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.2.1/css/v4-shims.min.css" rel="stylesheet" />
+
+<link rel="icon" href="https://github.com/workflowr/workflowr-assets/raw/main/img/reproducible.png">
+<!-- Add a small amount of space between sections. -->
+<style type="text/css">
+div.section {
+  padding-top: 12px;
+}
+</style>
+
+
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+<style type="text/css">
+.code-folding-btn { margin-bottom: 4px; }
+</style>
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">multigroup_ctwas_analysis</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="about.html">About</a>
+</li>
+<li>
+  <a href="license.html">License</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="https://github.com/sq-96/multigroup_ctwas_analysis">
+    <span class="fab fa-github"></span>
+     
+    Source code
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+<div class="btn-group pull-right float-right">
+<button type="button" class="btn btn-default btn-xs btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span>Code</span> <span class="caret"></span></button>
+<ul class="dropdown-menu dropdown-menu-right" style="min-width: 50px;">
+<li><a id="rmd-show-all-code" href="#">Show All Code</a></li>
+<li><a id="rmd-hide-all-code" href="#">Hide All Code</a></li>
+</ul>
+</div>
+
+
+
+<h1 class="title toc-ignore">Stability rerun: paper figures with
+corrected stQTL allele labels</h1>
+<h4 class="author">XSun</h4>
+<h4 class="date">2026-12-18</h4>
+
+</div>
+
+
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
+<span class="glyphicon glyphicon-list" aria-hidden="true"></span>
+workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span>
+</button>
+</p>
+<div id="workflowr-report" class="collapse">
+<ul class="nav nav-tabs">
+<li class="active">
+<a data-toggle="tab" href="#summary">Summary</a>
+</li>
+<li>
+<a data-toggle="tab" href="#checks"> Checks <span
+class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> </a>
+</li>
+<li>
+<a data-toggle="tab" href="#versions">Past versions</a>
+</li>
+</ul>
+<div class="tab-content">
+<div id="summary" class="tab-pane fade in active">
+<p>
+<strong>Last updated:</strong> 2026-12-18
+</p>
+<p>
+<strong>Checks:</strong> <span
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 6
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> 1
+</p>
+<p>
+<strong>Knit directory:</strong> <code>multigroup_ctwas_analysis/</code>
+<span class="glyphicon glyphicon-question-sign" aria-hidden="true"
+title="This is the local directory in which the code in this file was executed.">
+</span>
+</p>
+<p>
+This reproducible <a href="https://rmarkdown.rstudio.com">R Markdown</a>
+analysis was created with <a
+  href="https://github.com/workflowr/workflowr">workflowr</a> (version
+1.7.1). The <em>Checks</em> tab describes the reproducibility checks
+that were applied when the results were created. The <em>Past
+versions</em> tab lists the development history.
+</p>
+<hr>
+</div>
+<div id="checks" class="tab-pane fade">
+<div id="workflowr-checks" class="panel-group">
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
+changes </a>
+</p>
+</div>
+<div id="strongRMarkdownfilestronguncommittedchanges"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>The R Markdown is untracked by Git. To know which version of the R
+Markdown file created these results, you’ll want to first commit it to
+the Git repo. If you’re still working on the analysis, you can ignore
+this warning. When you’re finished, you can run
+<code>wflow_publish</code> to commit the R Markdown file and build the
+HTML.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongEnvironmentstrongempty">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Environment:</strong> empty </a>
+</p>
+</div>
+<div id="strongEnvironmentstrongempty" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! The global environment was empty. Objects defined in the
+global environment can affect the analysis in your R Markdown file in
+unknown ways. For reproduciblity it’s best to always run the code in an
+empty environment.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSeedstrongcodesetseed20231112code">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Seed:</strong>
+<code>set.seed(20231112)</code> </a>
+</p>
+</div>
+<div id="strongSeedstrongcodesetseed20231112code"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>The command <code>set.seed(20231112)</code> was run prior to running
+the code in the R Markdown file. Setting a seed ensures that any results
+that rely on randomness, e.g. subsampling or permutations, are
+reproducible.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSessioninformationstrongrecorded">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Session information:</strong>
+recorded </a>
+</p>
+</div>
+<div id="strongSessioninformationstrongrecorded"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! Recording the operating system, R version, and package
+versions is critical for reproducibility.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongCachestrongnone">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Cache:</strong> none </a>
+</p>
+</div>
+<div id="strongCachestrongnone" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Nice! There were no cached chunks for this analysis, so you can be
+confident that you successfully produced the results during this
+run.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongFilepathsstrongrelative">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>File paths:</strong> relative </a>
+</p>
+</div>
+<div id="strongFilepathsstrongrelative" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! Using relative paths to the files within your workflowr
+project makes it easier to run your code on other machines.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomsq96multigroupctwasanalysistree49f223448b1b3b84665833bbc6d498a7ec9800d4targetblank49f2234a">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Repository version:</strong>
+<a href="https://github.com/sq-96/multigroup_ctwas_analysis/tree/49f223448b1b3b84665833bbc6d498a7ec9800d4" target="_blank">49f2234</a>
+</a>
+</p>
+</div>
+<div
+id="strongRepositoryversionstrongahrefhttpsgithubcomsq96multigroupctwasanalysistree49f223448b1b3b84665833bbc6d498a7ec9800d4targetblank49f2234a"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>
+Great! You are using Git for version control. Tracking code development
+and connecting the code version to the results is critical for
+reproducibility.
+</p>
+<p>
+The results in this page were generated with repository version
+<a href="https://github.com/sq-96/multigroup_ctwas_analysis/tree/49f223448b1b3b84665833bbc6d498a7ec9800d4" target="_blank">49f2234</a>.
+See the <em>Past versions</em> tab to see a history of the changes made
+to the R Markdown and HTML files.
+</p>
+<p>
+Note that you need to be careful to ensure that all relevant files for
+the analysis have been committed to Git prior to generating the results
+(you can use <code>wflow_publish</code> or
+<code>wflow_git_commit</code>). workflowr only checks the R Markdown
+file, but you know if there are other scripts or data files that it
+depends on. Below is the status of the Git repository when the results
+were generated:
+</p>
+<pre><code>
+Ignored files:
+    Ignored:    .Rhistory
+    Ignored:    cv/
+    Ignored:    figures/lz/IBD-ebi-a-GCST004131/single/
+    Ignored:    figures/lz_ld/IBD-ebi-a-GCST004131/single/
+
+Untracked files:
+    Untracked:  analysis/revision_stability_rerun.Rmd
+
+Unstaged changes:
+    Modified:   analysis/index.Rmd
+
+</code></pre>
+<p>
+Note that any generated files, e.g. HTML, png, CSS, etc., are not
+included in this status report because it is ok for generated content to
+have uncommitted changes.
+</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div id="versions" class="tab-pane fade">
+<p>
+There are no past versions. Publish this analysis with
+<code>wflow_publish()</code> to start tracking its development.
+</p>
+<hr>
+</div>
+</div>
+</div>
+<div id="summary" class="section level2">
+<h2>Summary</h2>
+<p><strong>What was wrong.</strong> In the RNA-stability (stQTL)
+prediction models, 26.5% of SNP weights were labelled with the GTEx ALT
+allele, but training had counted each tissue’s minor allele. The weight
+values were right; only the effect-allele label was wrong for those
+SNPs.</p>
+<p><strong>What was rerun.</strong> Every stability-dependent analysis
+for the 14 paper traits, with corrected labels: the main multi-group
+runs (expression + splicing + stability), the stability-only runs, the
+single-tissue joint runs (STMM, Figure 3a), the single-tissue stability
+runs, and both postprocessing chains. Expression and splicing results
+are unchanged and are reused.</p>
+<p><strong>Software.</strong> ctwas 0.5.34 (commit 59f0d91), 100 EM
+iterations, with the screening rule of the original main runs: a region
+is fine-mapped if its GWAS p &lt; 5e-8 or its TWAS p &lt; 0.05 / number
+of molecular traits, otherwise if its non-SNP PIP &gt; 0.5. On SCZ this
+setup reproduces the original main run exactly (parameters, the 221
+selected regions, all PIPs), so differences in the main runs come only
+from the label fix. The original STMM runs could not be reproduced by
+any ctwas version; Figure 3a therefore also shows a control rerun with
+the original weights.</p>
+<p><strong>Main results.</strong></p>
+<ul>
+<li>Heritability: the share of each modality moves by at most 1
+percentage points (LDL stQTL, 3.55% → 4.53%).</li>
+<li>Genes with PIP &gt; 0.8: 1090 originally, 1088 now, 1070 in
+both.</li>
+<li>The paper’s stQTL hits (stQTL PIP &gt; 0.5): 101 of 123 keep PIP
+&gt; 0.5.</li>
+</ul>
+<p>Every figure below is made with the code of <a
+href="ctwas_paper_figures.html">ctwas_paper_figures</a> (same plotting
+functions and file names); only the results folder differs.</p>
+</div>
+<div id="figure-3a-single-tissue-joint-vs-single-modality-runs"
+class="section level2">
+<h2>Figure 3a: single-tissue joint vs single-modality runs</h2>
+<p>The original STMM runs are not reproducible by any ctwas version, so
+the middle panel reruns them with the <strong>original</strong>
+stability weights under the same version as the corrected rerun. Middle
+vs bottom is the effect of the label fix; top vs middle is the software
+difference.</p>
+<pre class="r"><code>traits3a &lt;- c(&quot;LDL-ukb-d-30780_irnt&quot;, &quot;IBD-ebi-a-GCST004131&quot;, &quot;aFib-ebi-a-GCST006414&quot;, &quot;SBP-ukb-a-360&quot;)
+plot_single_PHE_multi_PHE(traits3a, samplesize, D$original$single_E, D$original$single_S,
+                          D$original$single_ST, D$original$stmm) + ggtitle(LAB[[&quot;original&quot;]])</code></pre>
+<p><img src="figure/revision_stability_rerun.Rmd/fig3a-1.png" alt="" width="1440" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>plot_single_PHE_multi_PHE(traits3a, samplesize, D$original$single_E, D$original$single_S,
+                          D$original$single_ST, CTRL_STMM) + ggtitle(&quot;Rerun, original weights (control)&quot;)</code></pre>
+<p><img src="figure/revision_stability_rerun.Rmd/fig3a-2.png" alt="" width="1440" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>plot_single_PHE_multi_PHE(traits3a, samplesize, D$rerun$single_E, D$rerun$single_S,
+                          D$rerun$single_ST, D$rerun$stmm) + ggtitle(LAB[[&quot;rerun&quot;]])</code></pre>
+<p><img src="figure/revision_stability_rerun.Rmd/fig3a-3.png" alt="" width="1440" style="display: block; margin: auto;" /></p>
+</div>
+<div id="figure-3c-partition-of-h2g-ldl" class="section level2">
+<h2>Figure 3c: partition of h2g (LDL)</h2>
+<pre class="r"><code>fig3c &lt;- function(d, trait = &quot;LDL-ukb-d-30780_irnt&quot;) {
+  gwas_n &lt;- samplesize[trait]
+  pm &lt;- summarize_param(readRDS(paste0(d$multi, trait, &quot;/&quot;, trait, &quot;.3qtls.thin1.shared_all.param.RDS&quot;)), gwas_n)
+  top &lt;- get_top_tissue(pm$group_pve)
+  ps &lt;- summarize_param(readRDS(paste0(d$single_E, trait, &quot;/&quot;, trait, &quot;_&quot;, top, &quot;.thin1.shared_all.param.RDS&quot;)), gwas_n)
+  generate_piecharts_for_trait(ps, pm, title_top = paste0(trait, &quot;, top tissue: &quot;, top))
+}</code></pre>
+<div id="original" class="section level3">
+<h3>Original</h3>
+<pre class="r"><code>grid::grid.draw(fig3c(D$original))</code></pre>
+<p><img src="figure/revision_stability_rerun.Rmd/fig3c-old-1.png" alt="" width="1536" style="display: block; margin: auto;" /></p>
+</div>
+<div id="rerun" class="section level3">
+<h3>Rerun</h3>
+<pre class="r"><code>grid::grid.draw(fig3c(D$rerun))</code></pre>
+<p><img src="figure/revision_stability_rerun.Rmd/fig3c-new-1.png" alt="" width="1536" style="display: block; margin: auto;" /></p>
+</div>
+<div id="figure-s8-all-traits-share-of-h2g-by-modality"
+class="section level3">
+<h3>Figure S8 (all traits): share of h2g by modality</h3>
+<p>Main multi-group runs; percent of h2g, original → rerun.</p>
+<pre class="r"><code>w &lt;- phe_mod[, .(trait = short(trait), modality, cell = sprintf(&quot;%.2f → %.2f&quot;, 100 * old, 100 * new))]
+w &lt;- dcast(w, trait ~ modality, value.var = &quot;cell&quot;)
+knitr::kable(w[, .(trait, eQTL, sQTL, stQTL, SNP)])</code></pre>
+<table>
+<colgroup>
+<col width="7%" />
+<col width="23%" />
+<col width="23%" />
+<col width="21%" />
+<col width="23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">trait</th>
+<th align="left">eQTL</th>
+<th align="left">sQTL</th>
+<th align="left">stQTL</th>
+<th align="left">SNP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">BMI</td>
+<td align="left">3.75 &lt;U+2192&gt; 3.91</td>
+<td align="left">6.25 &lt;U+2192&gt; 6.28</td>
+<td align="left">0.27 &lt;U+2192&gt; 0.28</td>
+<td align="left">89.73 &lt;U+2192&gt; 89.53</td>
+</tr>
+<tr class="even">
+<td align="left">HB</td>
+<td align="left">8.93 &lt;U+2192&gt; 9.04</td>
+<td align="left">5.66 &lt;U+2192&gt; 5.59</td>
+<td align="left">4.37 &lt;U+2192&gt; 4.32</td>
+<td align="left">81.05 &lt;U+2192&gt; 81.05</td>
+</tr>
+<tr class="odd">
+<td align="left">HTN</td>
+<td align="left">16.61 &lt;U+2192&gt; 16.45</td>
+<td align="left">6.67 &lt;U+2192&gt; 6.60</td>
+<td align="left">3.32 &lt;U+2192&gt; 3.58</td>
+<td align="left">73.40 &lt;U+2192&gt; 73.37</td>
+</tr>
+<tr class="even">
+<td align="left">Height</td>
+<td align="left">4.28 &lt;U+2192&gt; 4.28</td>
+<td align="left">4.78 &lt;U+2192&gt; 4.77</td>
+<td align="left">2.44 &lt;U+2192&gt; 2.43</td>
+<td align="left">88.51 &lt;U+2192&gt; 88.52</td>
+</tr>
+<tr class="odd">
+<td align="left">IBD</td>
+<td align="left">13.75 &lt;U+2192&gt; 13.74</td>
+<td align="left">11.31 &lt;U+2192&gt; 11.20</td>
+<td align="left">3.08 &lt;U+2192&gt; 3.13</td>
+<td align="left">71.87 &lt;U+2192&gt; 71.94</td>
+</tr>
+<tr class="even">
+<td align="left">LDL</td>
+<td align="left">24.81 &lt;U+2192&gt; 24.57</td>
+<td align="left">17.77 &lt;U+2192&gt; 17.39</td>
+<td align="left">3.55 &lt;U+2192&gt; 4.53</td>
+<td align="left">53.86 &lt;U+2192&gt; 53.51</td>
+</tr>
+<tr class="odd">
+<td align="left">PLT</td>
+<td align="left">8.39 &lt;U+2192&gt; 8.41</td>
+<td align="left">5.13 &lt;U+2192&gt; 5.14</td>
+<td align="left">0.86 &lt;U+2192&gt; 0.76</td>
+<td align="left">85.62 &lt;U+2192&gt; 85.69</td>
+</tr>
+<tr class="even">
+<td align="left">RBC</td>
+<td align="left">10.77 &lt;U+2192&gt; 10.77</td>
+<td align="left">7.67 &lt;U+2192&gt; 7.68</td>
+<td align="left">2.59 &lt;U+2192&gt; 2.70</td>
+<td align="left">78.98 &lt;U+2192&gt; 78.85</td>
+</tr>
+<tr class="odd">
+<td align="left">SBP</td>
+<td align="left">10.51 &lt;U+2192&gt; 10.50</td>
+<td align="left">7.55 &lt;U+2192&gt; 7.51</td>
+<td align="left">4.23 &lt;U+2192&gt; 4.43</td>
+<td align="left">77.71 &lt;U+2192&gt; 77.56</td>
+</tr>
+<tr class="even">
+<td align="left">SCZ</td>
+<td align="left">6.76 &lt;U+2192&gt; 6.77</td>
+<td align="left">5.73 &lt;U+2192&gt; 5.75</td>
+<td align="left">0.83 &lt;U+2192&gt; 0.79</td>
+<td align="left">86.67 &lt;U+2192&gt; 86.69</td>
+</tr>
+<tr class="odd">
+<td align="left">T1D</td>
+<td align="left">17.46 &lt;U+2192&gt; 17.31</td>
+<td align="left">15.10 &lt;U+2192&gt; 14.99</td>
+<td align="left">5.36 &lt;U+2192&gt; 5.78</td>
+<td align="left">62.08 &lt;U+2192&gt; 61.92</td>
+</tr>
+<tr class="even">
+<td align="left">T2D</td>
+<td align="left">14.24 &lt;U+2192&gt; 14.27</td>
+<td align="left">8.90 &lt;U+2192&gt; 8.93</td>
+<td align="left">1.75 &lt;U+2192&gt; 1.64</td>
+<td align="left">75.11 &lt;U+2192&gt; 75.16</td>
+</tr>
+<tr class="odd">
+<td align="left">WBC</td>
+<td align="left">19.66 &lt;U+2192&gt; 19.60</td>
+<td align="left">9.78 &lt;U+2192&gt; 9.77</td>
+<td align="left">4.87 &lt;U+2192&gt; 4.96</td>
+<td align="left">65.69 &lt;U+2192&gt; 65.67</td>
+</tr>
+<tr class="even">
+<td align="left">aFib</td>
+<td align="left">21.28 &lt;U+2192&gt; 21.32</td>
+<td align="left">14.23 &lt;U+2192&gt; 14.24</td>
+<td align="left">4.75 &lt;U+2192&gt; 4.44</td>
+<td align="left">59.74 &lt;U+2192&gt; 60.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div
+id="figure-3d-existing-methods-may-overestimate-the-contribution-of-molqtl-ldl"
+class="section level2">
+<h2>Figure 3d: existing methods may overestimate the contribution of
+molQTL (LDL)</h2>
+<pre class="r"><code>paths_of &lt;- function(d) list(ds1_base = sub(&quot;/$&quot;, &quot;&quot;, d$multi),
+                             ds2_base = &quot;/project/xinhe/shengqian/MESC_GWAS_analysis/results&quot;,
+                             ds3_base = sub(&quot;/$&quot;, &quot;&quot;, d$single_E),
+                             ds4_base = &quot;/project/xinhe/shengqian/coloc_GWAS_analysis/results&quot;)
+side_by_side(make_eqtl_prop_plot(&quot;LDL-ukb-d-30780_irnt&quot;, paths = paths_of(D$original))$plot,
+             make_eqtl_prop_plot(&quot;LDL-ukb-d-30780_irnt&quot;, paths = paths_of(D$rerun))$plot)</code></pre>
+<p><img src="figure/revision_stability_rerun.Rmd/fig3d-1.png" alt="" width="1344" style="display: block; margin: auto;" /></p>
+</div>
+<div id="figure-4a-discovery-power-genes-with-pip-0.8"
+class="section level2">
+<h2>Figure 4a: discovery power (genes with PIP &gt; 0.8)</h2>
+<pre class="r"><code>counts &lt;- lapply(D, function(d) count_for_traits(traits = TRAITS14, folder_results_single = d$single_E,
+                                                 folder_results_multi = d$multi, folder_results_multi_E = MULTI_E,
+                                                 PIP_cutoff = 0.8, samplesize = samplesize,
+                                                 summarize_param = summarize_param, get_top_tissue = get_top_tissue))
+side_by_side(plot_box_counts_across_traits(counts$original), plot_box_counts_across_traits(counts$rerun))</code></pre>
+<p><img src="figure/revision_stability_rerun.Rmd/fig4a-1.png" alt="" width="1152" style="display: block; margin: auto;" /></p>
+<div id="figure-s10-all-traits-counts-per-trait" class="section level3">
+<h3>Figure S10 (all traits): counts per trait</h3>
+<pre class="r"><code>cc &lt;- merge(as.data.table(counts$original), as.data.table(counts$rerun), by = c(&quot;trait&quot;, &quot;group&quot;),
+            suffixes = c(&quot;_original&quot;, &quot;_rerun&quot;))
+cc[, cell := ifelse(count_original == count_rerun, as.character(count_rerun),
+                    sprintf(&quot;%d → %d&quot;, count_original, count_rerun))]
+tt &lt;- dcast(cc, trait ~ group, value.var = &quot;cell&quot;)
+tt[, top_tissue := cc[group == &quot;Multi-group&quot;][match(tt$trait, trait), top_tissue_rerun]]
+tt[, top_tissue_changed := cc[group == &quot;Multi-group&quot;][match(tt$trait, trait), top_tissue_original != top_tissue_rerun]]
+tt[, trait := short(trait)]
+knitr::kable(tt)</code></pre>
+<table style="width:100%;">
+<colgroup>
+<col width="7%" />
+<col width="17%" />
+<col width="14%" />
+<col width="12%" />
+<col width="28%" />
+<col width="19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">trait</th>
+<th align="left">Multi-group</th>
+<th align="left">Multi-group-E</th>
+<th align="left">Single-eQTL</th>
+<th align="left">top_tissue</th>
+<th align="left">top_tissue_changed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">BMI</td>
+<td align="left">53 &lt;U+2192&gt; 54</td>
+<td align="left">43</td>
+<td align="left">21</td>
+<td align="left">Brain_Cerebellum</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">HB</td>
+<td align="left">90 &lt;U+2192&gt; 91</td>
+<td align="left">71</td>
+<td align="left">23</td>
+<td align="left">Lung</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">HTN</td>
+<td align="left">42</td>
+<td align="left">28</td>
+<td align="left">13</td>
+<td align="left">Heart_Atrial_Appendage</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">Height</td>
+<td align="left">203 &lt;U+2192&gt; 201</td>
+<td align="left">129</td>
+<td align="left">66</td>
+<td align="left">Cells_Cultured_fibroblasts</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">IBD</td>
+<td align="left">25</td>
+<td align="left">23</td>
+<td align="left">5</td>
+<td align="left">Colon_Transverse</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">LDL</td>
+<td align="left">73 &lt;U+2192&gt; 74</td>
+<td align="left">62</td>
+<td align="left">39</td>
+<td align="left">Liver</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">PLT</td>
+<td align="left">116 &lt;U+2192&gt; 115</td>
+<td align="left">83</td>
+<td align="left">52</td>
+<td align="left">Spleen</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">RBC</td>
+<td align="left">116</td>
+<td align="left">92</td>
+<td align="left">31</td>
+<td align="left">Lung</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">SBP</td>
+<td align="left">35 &lt;U+2192&gt; 39</td>
+<td align="left">16</td>
+<td align="left">10</td>
+<td align="left">Adrenal_Gland</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">SCZ</td>
+<td align="left">15</td>
+<td align="left">16</td>
+<td align="left">16</td>
+<td align="left">Brain_Cerebellar_Hemisphere</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">T1D</td>
+<td align="left">15 &lt;U+2192&gt; 14</td>
+<td align="left">15</td>
+<td align="left">5</td>
+<td align="left">Lung</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">T2D</td>
+<td align="left">13</td>
+<td align="left">10</td>
+<td align="left">8</td>
+<td align="left">Adipose_Subcutaneous</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">WBC</td>
+<td align="left">240 &lt;U+2192&gt; 237</td>
+<td align="left">149</td>
+<td align="left">76</td>
+<td align="left">Whole_Blood</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">aFib</td>
+<td align="left">54 &lt;U+2192&gt; 52</td>
+<td align="left">37</td>
+<td align="left">28</td>
+<td align="left">Heart_Atrial_Appendage</td>
+<td align="left">FALSE</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="figure-4b-pops-scores-by-m-ctwas-pip" class="section level2">
+<h2>Figure 4b: POPS scores by M-cTWAS PIP</h2>
+<p>The paper’s version also pools ATH_gtexukb, which is not one of the
+14 traits and was not rerun; both panels here use the 14 traits.</p>
+<pre class="r"><code>pop_anno &lt;- fread(&quot;/project/xinhe/shengqian/pops/example/data/utils/gene_annot_jun10.txt&quot;)
+pops_df &lt;- function(d) {
+  out &lt;- lapply(TRAITS14, function(i) {
+    pops &lt;- fread(paste0(&quot;/project/xinhe/shengqian/pops/pops_full_features_output/&quot;, i, &quot;_pops/&quot;, i, &quot;.preds&quot;))
+    pops_pred &lt;- merge(pops, pop_anno, by = &quot;ENSGID&quot;, all.x = TRUE)[, c(&quot;PoPS_Score&quot;, &quot;NAME&quot;)]
+    ctwas_res &lt;- readRDS(paste0(d$multi, i, &quot;/&quot;, i, &quot;.3qtls.combined_pip_rmmapping_bygroup_final.RDS&quot;))[, c(&quot;gene_name&quot;, &quot;combined_pip&quot;)]
+    # One rerun gene (BAG6, SBP) has combined PIP 1 + 2e-16 from rounding, which the paper&#39;s
+    # bins (cut at 1) would drop into an NA bin; cap at 1.
+    ctwas_res$combined_pip &lt;- pmin(ctwas_res$combined_pip, 1)
+    merge(ctwas_res, pops_pred, by.x = &quot;gene_name&quot;, by.y = &quot;NAME&quot;, all.x = TRUE)
+  })
+  na.omit(do.call(rbind, out))
+}
+side_by_side(plot_pops_by_pip_bin(pops_df(D$original), &quot;POPs score across all traits&quot;),
+             plot_pops_by_pip_bin(pops_df(D$rerun), &quot;POPs score across all traits&quot;))</code></pre>
+<p><img src="figure/revision_stability_rerun.Rmd/fig4b-1.png" alt="" width="1152" style="display: block; margin: auto;" /></p>
+</div>
+<div id="figure-4c-ldl-silver-standard-genes" class="section level2">
+<h2>Figure 4c: LDL silver standard genes</h2>
+<pre class="r"><code>silver_plot &lt;- function(df, base_size) {
+  df$Method &lt;- factor(df$Method, levels = c(&quot;All genes&quot;, &quot;M-cTWAS&quot;, &quot;Coloc&quot;, &quot;TWAS&quot;))
+  ggplot(df, aes(x = Method, y = Proportion, fill = Method)) +
+    geom_col(width = 0.6, alpha = 1) +
+    geom_text(aes(label = round(Proportion, 2)), vjust = -0.5, size = 5) +
+    scale_y_continuous(limits = c(0, 1)) +
+    labs(title = &quot;&quot;, y = &quot;Detected genes in silver standard (%)&quot;, x = &quot;&quot;) +
+    scale_fill_manual(values = c(&quot;#80b1d3&quot;, &quot;#fb8072&quot;, &quot;#fdb462&quot;, &quot;#b3de69&quot;)) +
+    theme_minimal(base_size = base_size) + grids(linetype = &quot;dashed&quot;) +
+    theme(legend.position = &quot;none&quot;, axis.text.x = element_text(color = &quot;black&quot;),
+          axis.text.y = element_text(color = &quot;black&quot;), axis.title.x = element_text(color = &quot;black&quot;),
+          axis.title.y = element_text(color = &quot;black&quot;))
+}
+prop_in &lt;- function(g, known, by) sum(g %in% known) / (sum(g %in% known) + sum(g %in% by))
+
+trait &lt;- &quot;LDL-ukb-d-30780_irnt&quot;
+known &lt;- readRDS(&quot;/project/xinhe/xsun/multi_group_ctwas/data/silverstandard/known_annotations_LDL.RDS&quot;)
+bystander &lt;- readRDS(&quot;/project/xinhe/xsun/multi_group_ctwas/data/silverstandard/bystanders_LDL.RDS&quot;)
+fr &lt;- &quot;/project/xinhe/xsun/multi_group_ctwas/23.multi_group_0515/results_downstream/enrichr_compare/&quot;
+coloc_genes &lt;- readRDS(paste0(fr, trait, &quot;.genes.coloc.RDS&quot;))
+coloc_genes &lt;- unique(coloc_genes$gene_name[coloc_genes$PP4 &gt; 0.8])
+twas_genes &lt;- unique(readRDS(paste0(fr, trait, &quot;.genes.twas_bonf.RDS&quot;)))
+ldl_silver &lt;- function(d) {
+  g &lt;- readRDS(paste0(d$multi, trait, &quot;/&quot;, trait, &quot;.3qtls.combined_pip_rmmapping_bygroup_final.RDS&quot;))
+  g &lt;- g$gene_name[g$combined_pip &gt; 0.8]
+  data.frame(Method = c(&quot;All genes&quot;, &quot;M-cTWAS&quot;, &quot;Coloc&quot;, &quot;TWAS&quot;),
+             Proportion = c(length(known) / (length(known) + length(bystander)), prop_in(g, known, bystander),
+                            prop_in(coloc_genes, known, bystander), prop_in(twas_genes, known, bystander)))
+}
+side_by_side(silver_plot(ldl_silver(D$original), 18), silver_plot(ldl_silver(D$rerun), 18))</code></pre>
+<p><img src="figure/revision_stability_rerun.Rmd/fig4c-1.png" alt="" width="1152" style="display: block; margin: auto;" /></p>
+<div id="figure-s12-ibd-curated-genes" class="section level3">
+<h3>Figure S12: IBD curated genes</h3>
+<p>Coloc and TWAS bars read the current coloc result files (regenerated
+December 2025, after the paper’s figures), so they can differ from the
+published figure; they are the same in both panels. Only the M-cTWAS bar
+reflects the rerun.</p>
+<pre class="r"><code>genes1 &lt;- c(&quot;NOD2&quot;,&quot;ATG16L1&quot;,&quot;IRGM&quot;,&quot;IL23R&quot;,&quot;CARD9&quot;,&quot;TNFSF15&quot;,&quot;HNF4A&quot;,&quot;ECM1&quot;,&quot;LRRK2&quot;,&quot;DSC2&quot;,&quot;GPR35&quot;,&quot;PTPN2&quot;,&quot;PTPN22&quot;,&quot;SMAD3&quot;,&quot;FUT2&quot;,&quot;CCR6&quot;,&quot;STAT3&quot;,&quot;JAK2&quot;,&quot;IL10RA&quot;,&quot;IL10RB&quot;,&quot;SLC39A8&quot;)
+genes2 &lt;- c(&quot;NOD2&quot;,&quot;ATG16L1&quot;,&quot;IRGM&quot;,&quot;IL23R&quot;,&quot;CARD9&quot;,&quot;TNFSF15&quot;,&quot;HNF4A&quot;,&quot;ECM1&quot;,&quot;DSCAM&quot;,&quot;PTPN2&quot;,&quot;PTPN22&quot;,&quot;SMAD3&quot;,&quot;CCR6&quot;,&quot;STAT3&quot;,&quot;LRRK2&quot;,&quot;FUT2&quot;,&quot;GPR35&quot;,&quot;GPR65&quot;,&quot;RNF186&quot;,&quot;SLC39A8&quot;)
+genes3 &lt;- c(&quot;NOD2&quot;,&quot;ATG16L1&quot;,&quot;IL23R&quot;,&quot;IRGM&quot;,&quot;CARD9&quot;,&quot;TNFSF15&quot;,&quot;HERC2&quot;,&quot;PTPN2&quot;,&quot;PTPN22&quot;,&quot;TYK2&quot;,&quot;LRRK2&quot;,&quot;SMAD3&quot;,&quot;STAT3&quot;,&quot;FUT2&quot;,&quot;GPR35&quot;,&quot;DKK1&quot;,&quot;CCR6&quot;,&quot;IL10RA&quot;,&quot;IL10RB&quot;,&quot;SBNO2&quot;,&quot;ZNF365&quot;)
+ibd_genes &lt;- intersect(genes1, intersect(genes2, genes3))
+by_ibd &lt;- fread(&quot;/project/xinhe/xsun/multi_group_ctwas/data/bystander.txt&quot;, header = FALSE)$V1
+tw_ibd &lt;- unique(readRDS(&quot;/project/xinhe/shengqian/coloc_GWAS_analysis/results/IBD-ebi-a-GCST004131/IBD-ebi-a-GCST004131.twas_res.RDS&quot;)$gene_name)
+co_ibd &lt;- readRDS(&quot;/project/xinhe/shengqian/coloc_GWAS_analysis/results/IBD-ebi-a-GCST004131/IBD-ebi-a-GCST004131.coloc_res.RDS&quot;)
+co_ibd &lt;- unique(co_ibd$gene_name[co_ibd$PP4 &gt; 0.8])
+ibd_curated &lt;- function(d) {
+  g &lt;- readRDS(paste0(d$multi, &quot;IBD-ebi-a-GCST004131/IBD-ebi-a-GCST004131.3qtls.combined_pip_rmmapping_bytype_final.RDS&quot;))
+  g &lt;- g$gene_name[g$combined_pip &gt; 0.8]
+  data.frame(Method = c(&quot;All genes&quot;, &quot;M-cTWAS&quot;, &quot;Coloc&quot;, &quot;TWAS&quot;),
+             Proportion = c(length(ibd_genes) / (length(ibd_genes) + length(by_ibd)), prop_in(g, ibd_genes, by_ibd),
+                            prop_in(co_ibd, ibd_genes, by_ibd), prop_in(tw_ibd, ibd_genes, by_ibd)))
+}
+side_by_side(silver_plot(ibd_curated(D$original), 21), silver_plot(ibd_curated(D$rerun), 21))</code></pre>
+<p><img src="figure/revision_stability_rerun.Rmd/figS12-ibd-1.png" alt="" width="1152" style="display: block; margin: auto;" /></p>
+</div>
+</div>
+<div id="figure-4d-number-of-signals-per-region" class="section level2">
+<h2>Figure 4d: number of signals per region</h2>
+<p>The original panel is the paper’s data file
+(<code>/project/xinhe/shengqian/cTWAS_paper_figures/data/figure_data/avg_genes_per_locus.RDS</code>).
+For the rerun, the M-cTWAS values were recomputed with the paper’s
+script
+(<code>/project/xinhe/shengqian/cTWAS_paper_figures/code/plot_avg_genes_per_locus_across_traits.R</code>;
+see <code>30.rerun_stability_1215/code/50_paper_figure_data.R</code>);
+the same script on the original outputs reproduces the paper’s M-cTWAS
+values exactly. Coloc and TWAS do not use stability weights, so they are
+kept from the paper’s file. (The coloc result files were regenerated in
+December 2025, after the paper’s figures, which changes the Coloc values
+for 9 traits; that is unrelated to this rerun.)</p>
+<pre class="r"><code>avg_plot &lt;- function(x) { pdf(NULL); on.exit(dev.off()); plot_avg_genes_per_locus_across_traits(x)$plot }
+avg_paper &lt;- as.data.table(readRDS(&quot;/project/xinhe/shengqian/cTWAS_paper_figures/data/figure_data/avg_genes_per_locus.RDS&quot;))
+avg_rerun_ctwas &lt;- as.data.table(readRDS(paste0(RES, &quot;figure_data/avg_genes_per_locus_rerun.RDS&quot;)))[method == &quot;M-cTWAS&quot;]
+avg_rerun &lt;- rbind(avg_rerun_ctwas, avg_paper[method != &quot;M-cTWAS&quot;])
+avg_rerun[, method := factor(method, levels = c(&quot;M-cTWAS&quot;, &quot;Coloc&quot;, &quot;TWAS&quot;))]
+side_by_side(avg_plot(avg_paper), avg_plot(avg_rerun))</code></pre>
+<p><img src="figure/revision_stability_rerun.Rmd/fig4d-1.png" alt="" width="1152" style="display: block; margin: auto;" /></p>
+<div id="figure-s12-signals-per-region-ldl-histogram"
+class="section level3">
+<h3>Figure S12: signals per region, LDL histogram</h3>
+<pre class="r"><code>mapping_table &lt;- rbind(readRDS(&quot;/project2/xinhe/shared_data/multigroup_ctwas/weights/mapping_files/PredictDB_mapping.RDS&quot;),
+                       readRDS(&quot;/project2/xinhe/shared_data/multigroup_ctwas/weights/mapping_files/Munro_mapping.RDS&quot;))
+read_first &lt;- function(files, slot) {
+  for (f in files[-length(files)]) if (file.exists(f)) return(readRDS(f))
+  x &lt;- readRDS(files[length(files)]); if (!is.null(x[[slot]])) x[[slot]] else x
+}
+signals_plot &lt;- function(d, trait = &quot;LDL-ukb-d-30780_irnt&quot;) {
+  f &lt;- function(s) file.path(d$multi, trait, paste0(trait, &quot;.3qtls.thin1.shared_all.L5.&quot;, s))
+  id_res &lt;- read_first(c(f(&quot;ldmismatch_with_mappingtable_noLD_finemap_regions_res.RDS&quot;),
+                         f(&quot;regionmerge_with_mappingtable_finemap_res.RDS&quot;), f(&quot;finemap_regions_res.RDS&quot;)), &quot;finemap_res&quot;)
+  alpha &lt;- read_first(c(f(&quot;ldmismatch_with_mappingtable_noLD_susie_alpha_res.RDS&quot;),
+                        f(&quot;regionmerge_with_mappingtable_susie_alpha_res.RDS&quot;), f(&quot;finemap_regions_res.RDS&quot;)), &quot;susie_alpha_res&quot;)
+  plot_number_of_signals_per_region_distributions(
+    coloc_file = paste0(&quot;/project/xinhe/shengqian/coloc_GWAS_analysis/results/&quot;, trait, &quot;/&quot;, trait, &quot;.coloc_res.RDS&quot;),
+    twas_file  = paste0(&quot;/project/xinhe/shengqian/coloc_GWAS_analysis/results/&quot;, trait, &quot;/&quot;, trait, &quot;.twas_res.RDS&quot;),
+    ctwas_id_res = id_res, ctwas_gene_alpha = alpha, mapping_table = mapping_table, x_max = 10, title = trait)
+}</code></pre>
+<div id="original-1" class="section level4">
+<h4>Original</h4>
+<pre class="r"><code>print(signals_plot(D$original))</code></pre>
+<pre><code>2026-12-18 11:43:44 INFO::Annotating susie alpha result...
+2026-12-18 11:43:45 INFO::Map molecular traits to genes.
+2026-12-18 11:43:48 INFO::Split PIPs for molecular traits mapped to multiple genes
+2026-12-18 11:44:04 INFO::Compute combined PIPs...</code></pre>
+<p><img src="figure/revision_stability_rerun.Rmd/figS12-hist-old-1.png" alt="" width="1152" style="display: block; margin: auto;" /></p>
+</div>
+<div id="rerun-1" class="section level4">
+<h4>Rerun</h4>
+<pre class="r"><code>print(signals_plot(D$rerun))</code></pre>
+<pre><code>2026-12-18 11:44:19 INFO::Annotating susie alpha result...
+2026-12-18 11:44:20 INFO::Map molecular traits to genes.
+2026-12-18 11:44:21 INFO::Split PIPs for molecular traits mapped to multiple genes
+2026-12-18 11:44:36 INFO::Compute combined PIPs...</code></pre>
+<p><img src="figure/revision_stability_rerun.Rmd/figS12-hist-new-1.png" alt="" width="1152" style="display: block; margin: auto;" /></p>
+</div>
+</div>
+</div>
+<div id="figure-5a-causal-modality-and-context-ldl-top-100-genes"
+class="section level2">
+<h2>Figure 5a: causal modality and context (LDL top 100 genes)</h2>
+<pre class="r"><code>fig5a &lt;- function(d, trait = &quot;LDL-ukb-d-30780_irnt&quot;) {
+  by_type &lt;- readRDS(paste0(d$multi, trait, &quot;/&quot;, trait, &quot;.3qtls.combined_pip_rmmapping_bytype_final.RDS&quot;))[1:100, ]
+  by_ctx  &lt;- readRDS(paste0(d$multi, trait, &quot;/&quot;, trait, &quot;.3qtls.combined_pip_rmmapping_bycontext_final.RDS&quot;))[1:100, ]
+  by_ctx  &lt;- by_ctx[, c(&quot;gene_name&quot;, &quot;combined_pip&quot;, &quot;Artery_Aorta_pip&quot;, &quot;Liver_pip&quot;, &quot;Artery_Tibial_pip&quot;, &quot;Whole_Blood_pip&quot;)]
+  p1 &lt;- plot_heatmap(heatmap_data = by_type, main = &quot;By modality&quot;, showPIP = TRUE, show_heatmap_legend = TRUE)
+  p2 &lt;- plot_heatmap(heatmap_data = by_ctx, main = &quot;By context&quot;, showPIP = TRUE, show_heatmap_legend = FALSE)
+  draw(p1 + p2, heatmap_legend_side = &quot;right&quot;, annotation_legend_side = &quot;right&quot;)
+}
+top10 &lt;- lapply(D, function(d) head(readRDS(paste0(d$multi, &quot;LDL-ukb-d-30780_irnt/LDL-ukb-d-30780_irnt.3qtls.combined_pip_rmmapping_bytype_final.RDS&quot;))$gene_name, 10))</code></pre>
+<p>Top 10 genes, original: LDLR, PCSK9, INSIG2, CETP, HPR, C10orf88,
+CCNJ, CNIH4, PKN3, TRIM39. Rerun: LDLR, PCSK9, INSIG2, CETP, HPR,
+C10orf88, CCNJ, PARP9, CNIH4, PKN3.</p>
+<div id="original-2" class="section level3">
+<h3>Original</h3>
+<pre class="r"><code>fig5a(D$original)</code></pre>
+<p><img src="figure/revision_stability_rerun.Rmd/fig5a-old-1.png" alt="" width="1152" style="display: block; margin: auto;" /></p>
+</div>
+<div id="rerun-2" class="section level3">
+<h3>Rerun</h3>
+<pre class="r"><code>fig5a(D$rerun)</code></pre>
+<p><img src="figure/revision_stability_rerun.Rmd/fig5a-new-1.png" alt="" width="1152" style="display: block; margin: auto;" /></p>
+</div>
+</div>
+<div id="figure-5b-novel-gene-categories" class="section level2">
+<h2>Figure 5b: novel gene categories</h2>
+<p>Recomputed for both versions with the paper’s script
+(<code>/project/xinhe/shengqian/cTWAS_paper_figures/code/plot_ctwas_novel_gene_category.R</code>).</p>
+<pre class="r"><code>nov &lt;- list(original = readRDS(paste0(RES, &quot;figure_data/novel_gene_category_original.RDS&quot;)),
+            rerun    = readRDS(paste0(RES, &quot;figure_data/novel_gene_category_rerun.RDS&quot;)))
+gridExtra::grid.arrange(make_ctwas_category_boxplot(nov$original$data) + ggtitle(LAB[[&quot;original&quot;]]),
+                        make_ctwas_category_boxplot(nov$rerun$data) + ggtitle(LAB[[&quot;rerun&quot;]]), ncol = 1)</code></pre>
+<p><img src="figure/revision_stability_rerun.Rmd/fig5b-1.png" alt="" width="864" style="display: block; margin: auto;" /></p>
+<div id="figure-s17-all-traits-proportions-per-trait"
+class="section level3">
+<h3>Figure S17 (all traits): proportions per trait</h3>
+<pre class="r"><code>nt &lt;- merge(as.data.table(nov$original$table), as.data.table(nov$rerun$table), by = c(&quot;Trait&quot;, &quot;Category&quot;),
+            suffixes = c(&quot;_original&quot;, &quot;_rerun&quot;))
+nt[, cell := sprintf(&quot;%.2f → %.2f&quot;, Proportion_original, Proportion_rerun)]
+nt &lt;- dcast(nt, Trait ~ Category, value.var = &quot;cell&quot;)[, Trait := short(Trait)]
+knitr::kable(nt)</code></pre>
+<table>
+<colgroup>
+<col width="8%" />
+<col width="32%" />
+<col width="36%" />
+<col width="22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Trait</th>
+<th align="left">No significant SNPs nearby</th>
+<th align="left">Not Nearest gene of GWAS loci</th>
+<th align="left">non-eQTL signals</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">BMI</td>
+<td align="left">0.26 &lt;U+2192&gt; 0.28</td>
+<td align="left">0.64 &lt;U+2192&gt; 0.65</td>
+<td align="left">0.45 &lt;U+2192&gt; 0.44</td>
+</tr>
+<tr class="even">
+<td align="left">HB</td>
+<td align="left">0.28 &lt;U+2192&gt; 0.29</td>
+<td align="left">0.70 &lt;U+2192&gt; 0.70</td>
+<td align="left">0.43 &lt;U+2192&gt; 0.44</td>
+</tr>
+<tr class="odd">
+<td align="left">HTN</td>
+<td align="left">0.52 &lt;U+2192&gt; 0.52</td>
+<td align="left">0.79 &lt;U+2192&gt; 0.79</td>
+<td align="left">0.36 &lt;U+2192&gt; 0.36</td>
+</tr>
+<tr class="even">
+<td align="left">Height</td>
+<td align="left">0.10 &lt;U+2192&gt; 0.10</td>
+<td align="left">0.65 &lt;U+2192&gt; 0.64</td>
+<td align="left">0.50 &lt;U+2192&gt; 0.49</td>
+</tr>
+<tr class="odd">
+<td align="left">IBD</td>
+<td align="left">0.16 &lt;U+2192&gt; 0.12</td>
+<td align="left">0.44 &lt;U+2192&gt; 0.40</td>
+<td align="left">0.48 &lt;U+2192&gt; 0.48</td>
+</tr>
+<tr class="even">
+<td align="left">LDL</td>
+<td align="left">0.23 &lt;U+2192&gt; 0.24</td>
+<td align="left">0.53 &lt;U+2192&gt; 0.53</td>
+<td align="left">0.29 &lt;U+2192&gt; 0.28</td>
+</tr>
+<tr class="odd">
+<td align="left">PLT</td>
+<td align="left">0.11 &lt;U+2192&gt; 0.10</td>
+<td align="left">0.67 &lt;U+2192&gt; 0.67</td>
+<td align="left">0.34 &lt;U+2192&gt; 0.34</td>
+</tr>
+<tr class="even">
+<td align="left">RBC</td>
+<td align="left">0.19 &lt;U+2192&gt; 0.19</td>
+<td align="left">0.72 &lt;U+2192&gt; 0.72</td>
+<td align="left">0.33 &lt;U+2192&gt; 0.34</td>
+</tr>
+<tr class="odd">
+<td align="left">SBP</td>
+<td align="left">0.43 &lt;U+2192&gt; 0.41</td>
+<td align="left">0.60 &lt;U+2192&gt; 0.62</td>
+<td align="left">0.63 &lt;U+2192&gt; 0.67</td>
+</tr>
+<tr class="even">
+<td align="left">SCZ</td>
+<td align="left">0.47 &lt;U+2192&gt; 0.47</td>
+<td align="left">0.80 &lt;U+2192&gt; 0.80</td>
+<td align="left">0.27 &lt;U+2192&gt; 0.27</td>
+</tr>
+<tr class="odd">
+<td align="left">T1D</td>
+<td align="left">0.47 &lt;U+2192&gt; 0.50</td>
+<td align="left">0.60 &lt;U+2192&gt; 0.57</td>
+<td align="left">0.53 &lt;U+2192&gt; 0.50</td>
+</tr>
+<tr class="even">
+<td align="left">T2D</td>
+<td align="left">0.62 &lt;U+2192&gt; 0.62</td>
+<td align="left">0.85 &lt;U+2192&gt; 0.85</td>
+<td align="left">0.31 &lt;U+2192&gt; 0.31</td>
+</tr>
+<tr class="odd">
+<td align="left">WBC</td>
+<td align="left">0.14 &lt;U+2192&gt; 0.14</td>
+<td align="left">0.63 &lt;U+2192&gt; 0.63</td>
+<td align="left">0.45 &lt;U+2192&gt; 0.45</td>
+</tr>
+<tr class="even">
+<td align="left">aFib</td>
+<td align="left">0.39 &lt;U+2192&gt; 0.38</td>
+<td align="left">0.59 &lt;U+2192&gt; 0.58</td>
+<td align="left">0.41 &lt;U+2192&gt; 0.38</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="gene-level-changes" class="section level2">
+<h2>Gene-level changes</h2>
+<p>Genes with combined PIP &gt; 0.8 in the main runs (the gene lists
+behind Tables S8-S9).</p>
+<pre class="r"><code>g &lt;- copy(genes08)[, trait := short(trait)]
+knitr::kable(g[, .(trait, n_original = n_old, n_rerun = n_new, n_shared, lost, gained)])</code></pre>
+<table>
+<colgroup>
+<col width="6%" />
+<col width="10%" />
+<col width="7%" />
+<col width="8%" />
+<col width="39%" />
+<col width="26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">trait</th>
+<th align="right">n_original</th>
+<th align="right">n_rerun</th>
+<th align="right">n_shared</th>
+<th align="left">lost</th>
+<th align="left">gained</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">LDL</td>
+<td align="right">73</td>
+<td align="right">74</td>
+<td align="right">72</td>
+<td align="left">PDE4C</td>
+<td align="left">PARP9,SLC22A18</td>
+</tr>
+<tr class="even">
+<td align="left">SBP</td>
+<td align="right">35</td>
+<td align="right">39</td>
+<td align="right">35</td>
+<td align="left"></td>
+<td align="left">CERS5,FARP2,SLC22A17,SLC9A3</td>
+</tr>
+<tr class="odd">
+<td align="left">IBD</td>
+<td align="right">25</td>
+<td align="right">25</td>
+<td align="right">24</td>
+<td align="left">AUH</td>
+<td align="left">ERAP2</td>
+</tr>
+<tr class="even">
+<td align="left">aFib</td>
+<td align="right">54</td>
+<td align="right">52</td>
+<td align="right">52</td>
+<td align="left">AHSA2,SF3B1</td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left">WBC</td>
+<td align="right">240</td>
+<td align="right">237</td>
+<td align="right">233</td>
+<td align="left">DDX58,EFHC1,HLA-C,IRF5,PTEN,SPATA6L,UGDH</td>
+<td align="left">CERS5,RIN3,ZNF132,ZSCAN12</td>
+</tr>
+<tr class="even">
+<td align="left">SCZ</td>
+<td align="right">15</td>
+<td align="right">15</td>
+<td align="right">15</td>
+<td align="left"></td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left">BMI</td>
+<td align="right">53</td>
+<td align="right">54</td>
+<td align="right">53</td>
+<td align="left"></td>
+<td align="left">OSBPL3</td>
+</tr>
+<tr class="even">
+<td align="left">Height</td>
+<td align="right">203</td>
+<td align="right">201</td>
+<td align="right">199</td>
+<td align="left">ANKS3,EIF3C,HYOU1,SLC48A1</td>
+<td align="left">KLC1,LIMD1</td>
+</tr>
+<tr class="odd">
+<td align="left">PLT</td>
+<td align="right">116</td>
+<td align="right">115</td>
+<td align="right">115</td>
+<td align="left">C2CD2</td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">RBC</td>
+<td align="right">116</td>
+<td align="right">116</td>
+<td align="right">115</td>
+<td align="left">METRNL</td>
+<td align="left">BCL2L13</td>
+</tr>
+<tr class="odd">
+<td align="left">HB</td>
+<td align="right">90</td>
+<td align="right">91</td>
+<td align="right">88</td>
+<td align="left">FCGR2A,TNFAIP8L3</td>
+<td align="left">FADS1,VAMP3,WDR41</td>
+</tr>
+<tr class="even">
+<td align="left">HTN</td>
+<td align="right">42</td>
+<td align="right">42</td>
+<td align="right">42</td>
+<td align="left"></td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left">T2D</td>
+<td align="right">13</td>
+<td align="right">13</td>
+<td align="right">13</td>
+<td align="left"></td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">T1D</td>
+<td align="right">15</td>
+<td align="right">14</td>
+<td align="right">14</td>
+<td align="left">VSIR</td>
+<td align="left"></td>
+</tr>
+</tbody>
+</table>
+<p>Every gene that crosses PIP 0.8, with the reason. “Own” or “nearby
+stability model changed” means a stability model in the gene’s region
+changed with the corrected labels; “no stability change in region” means
+the gene moved only because the estimated priors shifted slightly
+(mostly PIPs within 0.03 of 0.8).</p>
+<pre class="r"><code>k &lt;- causes[, .(trait = short(trait), gene_name, direction, pip_original = round(pip_old, 2),
+                pip_rerun = round(pip_new, 2), cause)][order(cause, trait)]
+DT::datatable(k, rownames = FALSE, options = list(pageLength = 15))</code></pre>
+<div class="datatables html-widget html-fill-item-overflow-hidden html-fill-item" id="htmlwidget-753d37e46cf92521dcbe" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-753d37e46cf92521dcbe">{"x":{"filter":"none","vertical":false,"data":[["HB","Height","Height","Height","Height","LDL","RBC","SBP","WBC","WBC","SBP","BMI","HB","HB","Height","IBD","IBD","LDL","PLT","RBC","SBP","T1D","WBC","WBC","WBC","aFib","HB","HB","Height","LDL","SBP","WBC","WBC","WBC","WBC","WBC","WBC","aFib"],["FADS1","ANKS3","HYOU1","KLC1","SLC48A1","PARP9","METRNL","SLC22A17","RIN3","SPATA6L","SLC9A3","OSBPL3","VAMP3","WDR41","EIF3C","AUH","ERAP2","PDE4C","C2CD2","BCL2L13","FARP2","VSIR","PTEN","UGDH","ZSCAN12","SF3B1","FCGR2A","TNFAIP8L3","LIMD1","SLC22A18","CERS5","CERS5","DDX58","EFHC1","HLA-C","IRF5","ZNF132","AHSA2"],["gained","lost","lost","gained","lost","gained","lost","gained","gained","lost","gained","gained","gained","gained","lost","lost","gained","lost","lost","gained","gained","lost","lost","lost","gained","lost","lost","lost","gained","gained","gained","gained","lost","lost","lost","lost","gained","lost"],[0.79,0.95,0.93,0.8,0.83,0.63,0.82,0.8,0.46,0.8100000000000001,0,0.8,0.8,0.8,0.86,0.8,0.8,0.8100000000000001,0.82,0.78,0.8,0.8,0.8100000000000001,0.82,0.8,0.8,1,0.91,0.78,0.71,0.3,0.2,0.86,0.92,1,0.83,0.71,0.87],[0.89,0,0.5,0.8,0.73,1,0.79,0.8,1,0.48,0.85,0.8,0.8100000000000001,0.8,0.79,0.8,0.8,0.8,0.8,0.8100000000000001,0.8,0.8,0.49,0.8,0.8100000000000001,0.8,0.01,0.1,0.8100000000000001,0.95,0.96,0.98,0.75,0.73,0,0.77,0.83,0.22],["nearby stability model changed (label)","nearby stability model changed (label)","nearby stability model changed (label)","nearby stability model changed (label)","nearby stability model changed (label)","nearby stability model changed (label)","nearby stability model changed (label)","nearby stability model changed (label)","nearby stability model changed (label)","nearby stability model changed (label)","newly screened in (label)","no stability change in region (EM shift / threshold)","no stability change in region (EM shift / threshold)","no stability change in region (EM shift / threshold)","no stability change in region (EM shift / threshold)","no stability change in region (EM shift / threshold)","no stability change in region (EM shift / threshold)","no stability change in region (EM shift / threshold)","no stability change in region (EM shift / threshold)","no stability change in region (EM shift / threshold)","no stability change in region (EM shift / threshold)","no stability change in region (EM shift / threshold)","no stability change in region (EM shift / threshold)","no stability change in region (EM shift / threshold)","no stability change in region (EM shift / threshold)","no stability change in region (EM shift / threshold)","own stability model changed (label)","own stability model changed (label)","own stability model changed (label)","own stability model changed (label)","own stability model changed (label)","own stability model changed (label)","own stability model changed (label)","own stability model changed (label)","own stability model changed (label)","own stability model changed (label)","own stability model changed (label)","own stability model changed (label)"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>trait<\/th>\n      <th>gene_name<\/th>\n      <th>direction<\/th>\n      <th>pip_original<\/th>\n      <th>pip_rerun<\/th>\n      <th>cause<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":15,"columnDefs":[{"className":"dt-right","targets":[3,4]}],"order":[],"autoWidth":false,"orderClasses":false,"lengthMenu":[10,15,25,50,100]}},"evals":[],"jsHooks":[]}</script>
+</div>
+<div id="figures-not-affected" class="section level2">
+<h2>Figures not affected</h2>
+<p>These use no stability results, so they are unchanged:</p>
+<ul>
+<li>Figures 1, 2, S1-S5 (workflow and simulations) and Figure 6 (brain
+epiQTLs).</li>
+<li>Figures 3b and S7: pairwise runs with expression or splicing
+only.</li>
+<li>Figure S6: expression-only runs (single-group and
+multi-tissue).</li>
+<li>Figures 4e and S15 (TGFM comparison): use the expression-only
+multi-tissue run.</li>
+<li>Figure S19 locus plots: LDLR, PCSK9 and SNX17 are unchanged (PIP
+change ≤ 0.02).</li>
+</ul>
+<p>Figures 5c and S18 (STRING networks) were built on the STRING website
+from the PIP &gt; 0.8 gene lists, so they cannot be regenerated here. No
+network gene is lost: the genes dropped from the lists (PDE4C for LDL,
+AUH for IBD) are not in the networks. The added genes (PARP9,SLC22A18
+for LDL, ERAP2 for IBD) would appear only if STRING links them to the
+rest of the list.</p>
+<br>
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
+<span class="glyphicon glyphicon-wrench" aria-hidden="true"></span>
+Session information
+</button>
+</p>
+<div id="workflowr-sessioninfo" class="collapse">
+<pre class="r"><code>sessionInfo()</code></pre>
+<pre><code>R version 4.2.0 (2022-04-22)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: CentOS Linux 8
+
+Matrix products: default
+BLAS/LAPACK: /software/openblas-0.3.13-el8-x86_64/lib/libopenblas_skylakexp-r0.3.13.so
+
+locale:
+[1] C
+
+attached base packages:
+[1] stats4    grid      stats     graphics  grDevices utils     datasets 
+[8] methods   base     
+
+other attached packages:
+ [1] patchwork_1.1.1           purrr_1.0.1              
+ [3] plotrix_3.8-2             cowplot_1.1.1            
+ [5] ggpubr_0.6.0              scales_1.2.0             
+ [7] RColorBrewer_1.1-3        RSQLite_2.3.1            
+ [9] mapgen_0.5.12             ComplexHeatmap_2.14.0    
+[11] EnsDb.Hsapiens.v86_2.99.0 ensembldb_2.22.0         
+[13] AnnotationFilter_1.22.0   GenomicFeatures_1.50.4   
+[15] AnnotationDbi_1.60.2      Biobase_2.58.0           
+[17] GenomicRanges_1.50.2      GenomeInfoDb_1.34.9      
+[19] IRanges_2.32.0            S4Vectors_0.36.2         
+[21] BiocGenerics_0.44.0       pheatmap_1.0.12          
+[23] dplyr_1.1.2               egg_0.4.5                
+[25] gridExtra_2.3             ggrepel_0.9.3            
+[27] ggplot2_3.4.2             data.table_1.14.4        
+[29] ctwas_0.5.34              workflowr_1.7.1          
+
+loaded via a namespace (and not attached):
+  [1] backports_1.4.1             circlize_0.4.15            
+  [3] BiocFileCache_2.6.1         plyr_1.8.7                 
+  [5] lazyeval_0.2.2              crosstalk_1.2.0            
+  [7] BiocParallel_1.32.6         LDlinkR_1.4.0              
+  [9] digest_0.6.29               foreach_1.5.2              
+ [11] htmltools_0.5.7             fansi_1.0.3                
+ [13] magrittr_2.0.3              memoise_2.0.1              
+ [15] cluster_2.1.3               doParallel_1.0.17          
+ [17] tzdb_0.3.0                  Biostrings_2.66.0          
+ [19] readr_2.1.4                 AMR_3.0.1                  
+ [21] matrixStats_1.2.0           locuszoomr_0.3.8           
+ [23] prettyunits_1.1.1           colorspace_2.0-3           
+ [25] blob_1.2.3                  rappdirs_0.3.3             
+ [27] xfun_0.59                   callr_3.7.0                
+ [29] crayon_1.5.1                RCurl_1.98-1.12            
+ [31] jsonlite_2.0.0              zoo_1.8-11                 
+ [33] iterators_1.0.14            glue_1.6.2                 
+ [35] gtable_0.3.0                zlibbioc_1.44.0            
+ [37] XVector_0.38.0              GetoptLong_1.0.5           
+ [39] DelayedArray_0.24.0         car_3.1-2                  
+ [41] shape_1.4.6                 abind_1.4-5                
+ [43] DBI_1.1.2                   rstatix_0.7.2              
+ [45] Rcpp_1.1.1-1.1              viridisLite_0.4.0          
+ [47] progress_1.2.2              clue_0.3-68                
+ [49] bit_4.0.4                   DT_0.22                    
+ [51] htmlwidgets_1.6.2           httr_1.4.8                 
+ [53] ellipsis_0.3.2              farver_2.1.0               
+ [55] reshape_0.8.9               pkgconfig_2.0.3            
+ [57] XML_3.99-0.9                sass_0.4.1                 
+ [59] dbplyr_2.3.2                utf8_1.2.2                 
+ [61] labeling_0.4.2              tidyselect_1.2.0           
+ [63] rlang_1.1.2                 later_1.3.0                
+ [65] munsell_0.5.0               pgenlibr_0.6.2             
+ [67] tools_4.2.0                 cachem_1.0.6               
+ [69] cli_3.6.2                   generics_0.1.3             
+ [71] broom_1.0.4                 evaluate_0.15              
+ [73] stringr_1.5.0               fastmap_1.1.0              
+ [75] yaml_2.3.5                  processx_3.5.3             
+ [77] knitr_1.51                  bit64_4.0.5                
+ [79] fs_1.5.2                    KEGGREST_1.38.0            
+ [81] whisker_0.4                 xml2_1.3.3                 
+ [83] biomaRt_2.54.1              compiler_4.2.0             
+ [85] rstudioapi_0.14             susieR_0.14.2              
+ [87] plotly_4.10.0               filelock_1.0.2             
+ [89] curl_4.3.2                  png_0.1-7                  
+ [91] ggsignif_0.6.3              tibble_3.2.1               
+ [93] bslib_0.3.1                 stringi_1.7.6              
+ [95] ps_1.7.0                    lattice_0.20-45            
+ [97] ProtGenerics_1.30.0         Matrix_1.6-1.1             
+ [99] vctrs_0.6.1                 pillar_1.9.0               
+[101] lifecycle_1.0.4             jquerylib_0.1.4            
+[103] GlobalOptions_0.1.2         bitops_1.0-7               
+[105] irlba_2.3.5                 httpuv_1.6.5               
+[107] rtracklayer_1.58.0          R6_2.5.1                   
+[109] BiocIO_1.8.0                promises_1.2.0.1           
+[111] codetools_0.2-18            SummarizedExperiment_1.28.0
+[113] rprojroot_2.0.3             rjson_0.2.21               
+[115] withr_2.5.0                 GenomicAlignments_1.34.1   
+[117] Rsamtools_2.14.0            GenomeInfoDbData_1.2.9     
+[119] parallel_4.2.0              hms_1.1.3                  
+[121] tidyverse_2.0.0             tidyr_1.3.0                
+[123] gggrid_0.2-0                rmarkdown_2.31             
+[125] carData_3.0-5               MatrixGenerics_1.10.0      
+[127] otel_0.2.0                  Cairo_1.6-0                
+[129] logging_0.10-111            git2r_0.30.1               
+[131] mixsqp_0.3-48               getPass_0.2-2              
+[133] restfulr_0.0.17            </code></pre>
+</div>
+</div>
+
+
+<!-- Adjust MathJax settings so that all math formulae are shown using
+TeX fonts only; see
+https://docs.mathjax.org/en/latest/web/configuration.html. This will make
+the presentation more consistent at the cost of the webpage sometimes
+taking slightly longer to load. Note that this only works because the
+footer is added to webpages before the MathJax javascript. -->
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    "HTML-CSS": { availableFonts: ["TeX"] }
+  });
+</script>
+
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+<script>
+$(document).ready(function () {
+  window.initializeCodeFolding("hide" === "show");
+});
+</script>
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

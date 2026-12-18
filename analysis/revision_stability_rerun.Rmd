@@ -1,0 +1,393 @@
+---
+title: "Stability rerun: paper figures with corrected stQTL allele labels"
+author: "XSun"
+date: "`r Sys.Date()`"
+output:
+  workflowr::wflow_html:
+    toc: true
+    toc_float: true
+    code_folding: hide
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.align = "center")
+suppressMessages({
+  library(ctwas); library(data.table); library(ggplot2); library(ggrepel); library(egg)
+  library(grid); library(dplyr); library(pheatmap); library(EnsDb.Hsapiens.v86)
+  library(ComplexHeatmap); library(GenomicRanges); library(mapgen); library(RSQLite)
+  library(RColorBrewer); library(scales)
+})
+source("/project/xinhe/shengqian/cTWAS_paper_figures/plot_function.R")
+source("/project/xinhe/xsun/multi_group_ctwas/data/samplesize.R")
+
+# The only change from ctwas_paper_figures.Rmd: the results root.
+ROOT_OLD <- "/project/xinhe/xsun/multi_group_ctwas/"
+ROOT_NEW <- "/project/xinhe/xsun/multi_group_ctwas/30.rerun_stability_1215/"
+dirs <- function(root) list(
+  single_E  = paste0(root, "22.singlegroup_0515/ctwas_output/expression/"),
+  single_S  = paste0(root, "22.singlegroup_0515/ctwas_output/splicing/"),
+  single_ST = paste0(root, "22.singlegroup_0515/ctwas_output/stability/"),
+  multi     = paste0(root, "23.multi_group_0515/snakemake_outputs/"),
+  stmm      = paste0(root, "23.multi_group_0515/STMM_snakemake_outputs/"))
+D <- list(original = dirs(ROOT_OLD), rerun = dirs(ROOT_NEW))
+CTRL_STMM <- paste0(ROOT_NEW, "controls/STMM_original_weights/")
+MULTI_E   <- "/project/xinhe/xsun/multi_group_ctwas/26.multi_tissue_eQTL_0805/snakemake_outputs/"
+RES       <- paste0(ROOT_NEW, "results/")
+LAB <- c(original = "Original (paper)", rerun = "Rerun (corrected labels)")
+TRAITS14 <- c("LDL-ukb-d-30780_irnt", "IBD-ebi-a-GCST004131", "aFib-ebi-a-GCST006414",
+              "SBP-ukb-a-360", "T1D-GCST90014023", "T2D-panukb", "BMI-panukb", "HB-panukb",
+              "Height-panukb", "HTN-panukb", "PLT-panukb", "RBC-panukb", "WBC-ieu-b-30", "SCZ-ieu-b-5102")
+short <- function(x) sub("-.*", "", x)
+side_by_side <- function(p_old, p_new) gridExtra::grid.arrange(p_old + ggtitle(LAB[["original"]]),
+                                                               p_new + ggtitle(LAB[["rerun"]]), ncol = 2)
+
+phe_mod <- fread(paste0(RES, "compare_phe_by_modality_main.tsv"))
+genes08 <- fread(paste0(RES, "compare_genes_pip0.8_rmmapping_bygroup.tsv"))
+causes  <- fread(paste0(RES, "label_effect_main_crossings_by_cause.tsv"))
+hits    <- fread(paste0(RES, "label_effect_paper_stqtl_hits_rerun.tsv"))
+ldl_new <- as.data.table(readRDS(paste0(D$rerun$multi, "LDL-ukb-d-30780_irnt/LDL-ukb-d-30780_irnt.3qtls.combined_pip_rmmapping_bygroup_final.RDS")))
+mx <- phe_mod[modality != "SNP"][which.max(abs(diff))]
+```
+
+## Summary
+
+**What was wrong.** In the RNA-stability (stQTL) prediction models, 26.5% of SNP weights were
+labelled with the GTEx ALT allele, but training had counted each tissue's minor allele. The
+weight values were right; only the effect-allele label was wrong for those SNPs.
+
+**What was rerun.** Every stability-dependent analysis for the 14 paper traits, with corrected
+labels: the main multi-group runs (expression + splicing + stability), the stability-only runs,
+the single-tissue joint runs (STMM, Figure 3a), the single-tissue stability runs, and both
+postprocessing chains. Expression and splicing results are unchanged and are reused.
+
+**Software.** ctwas 0.5.34 (commit 59f0d91), 100 EM iterations, with the screening rule of the
+original main runs: a region is fine-mapped if its GWAS p < 5e-8 or its TWAS p < 0.05 / number
+of molecular traits, otherwise if its non-SNP PIP > 0.5. On SCZ this setup reproduces the
+original main run exactly (parameters, the 221 selected regions, all PIPs), so differences in the
+main runs come only from the label fix. The original STMM runs could not be reproduced by any
+ctwas version; Figure 3a therefore also shows a control rerun with the original weights.
+
+**Main results.**
+
+- Heritability: the share of each modality moves by at most
+  `r round(100 * abs(mx$diff), 1)` percentage points (`r short(mx$trait)` `r mx$modality`,
+  `r round(100 * mx$old, 2)`% → `r round(100 * mx$new, 2)`%).
+- Genes with PIP > 0.8: `r sum(genes08$n_old)` originally, `r sum(genes08$n_new)` now,
+  `r sum(genes08$n_shared)` in both.
+- The paper's stQTL hits (stQTL PIP > 0.5): `r sum(hits$pip_new > 0.5)` of `r nrow(hits)` keep PIP > 0.5.
+
+
+Every figure below is made with the code of
+[ctwas_paper_figures](ctwas_paper_figures.html) (same plotting functions and file names); only
+the results folder differs.
+
+## Figure 3a: single-tissue joint vs single-modality runs
+
+The original STMM runs are not reproducible by any ctwas version, so the middle panel reruns
+them with the **original** stability weights under the same version as the corrected rerun.
+Middle vs bottom is the effect of the label fix; top vs middle is the software difference.
+
+```{r fig3a, fig.height=6, fig.width=15}
+traits3a <- c("LDL-ukb-d-30780_irnt", "IBD-ebi-a-GCST004131", "aFib-ebi-a-GCST006414", "SBP-ukb-a-360")
+plot_single_PHE_multi_PHE(traits3a, samplesize, D$original$single_E, D$original$single_S,
+                          D$original$single_ST, D$original$stmm) + ggtitle(LAB[["original"]])
+plot_single_PHE_multi_PHE(traits3a, samplesize, D$original$single_E, D$original$single_S,
+                          D$original$single_ST, CTRL_STMM) + ggtitle("Rerun, original weights (control)")
+plot_single_PHE_multi_PHE(traits3a, samplesize, D$rerun$single_E, D$rerun$single_S,
+                          D$rerun$single_ST, D$rerun$stmm) + ggtitle(LAB[["rerun"]])
+```
+
+## Figure 3c: partition of h2g (LDL)
+
+```{r fig3c-fun}
+fig3c <- function(d, trait = "LDL-ukb-d-30780_irnt") {
+  gwas_n <- samplesize[trait]
+  pm <- summarize_param(readRDS(paste0(d$multi, trait, "/", trait, ".3qtls.thin1.shared_all.param.RDS")), gwas_n)
+  top <- get_top_tissue(pm$group_pve)
+  ps <- summarize_param(readRDS(paste0(d$single_E, trait, "/", trait, "_", top, ".thin1.shared_all.param.RDS")), gwas_n)
+  generate_piecharts_for_trait(ps, pm, title_top = paste0(trait, ", top tissue: ", top))
+}
+```
+
+### Original
+
+```{r fig3c-old, fig.width=16, fig.height=6}
+grid::grid.draw(fig3c(D$original))
+```
+
+### Rerun
+
+```{r fig3c-new, fig.width=16, fig.height=6}
+grid::grid.draw(fig3c(D$rerun))
+```
+
+### Figure S8 (all traits): share of h2g by modality
+
+Main multi-group runs; percent of h2g, original → rerun.
+
+```{r figS8}
+w <- phe_mod[, .(trait = short(trait), modality, cell = sprintf("%.2f → %.2f", 100 * old, 100 * new))]
+w <- dcast(w, trait ~ modality, value.var = "cell")
+knitr::kable(w[, .(trait, eQTL, sQTL, stQTL, SNP)])
+```
+
+## Figure 3d: existing methods may overestimate the contribution of molQTL (LDL)
+
+```{r fig3d, fig.width=14, fig.height=6}
+paths_of <- function(d) list(ds1_base = sub("/$", "", d$multi),
+                             ds2_base = "/project/xinhe/shengqian/MESC_GWAS_analysis/results",
+                             ds3_base = sub("/$", "", d$single_E),
+                             ds4_base = "/project/xinhe/shengqian/coloc_GWAS_analysis/results")
+side_by_side(make_eqtl_prop_plot("LDL-ukb-d-30780_irnt", paths = paths_of(D$original))$plot,
+             make_eqtl_prop_plot("LDL-ukb-d-30780_irnt", paths = paths_of(D$rerun))$plot)
+```
+
+## Figure 4a: discovery power (genes with PIP > 0.8)
+
+```{r fig4a, fig.width=12, fig.height=6}
+counts <- lapply(D, function(d) count_for_traits(traits = TRAITS14, folder_results_single = d$single_E,
+                                                 folder_results_multi = d$multi, folder_results_multi_E = MULTI_E,
+                                                 PIP_cutoff = 0.8, samplesize = samplesize,
+                                                 summarize_param = summarize_param, get_top_tissue = get_top_tissue))
+side_by_side(plot_box_counts_across_traits(counts$original), plot_box_counts_across_traits(counts$rerun))
+```
+
+### Figure S10 (all traits): counts per trait
+
+```{r figS10}
+cc <- merge(as.data.table(counts$original), as.data.table(counts$rerun), by = c("trait", "group"),
+            suffixes = c("_original", "_rerun"))
+cc[, cell := ifelse(count_original == count_rerun, as.character(count_rerun),
+                    sprintf("%d → %d", count_original, count_rerun))]
+tt <- dcast(cc, trait ~ group, value.var = "cell")
+tt[, top_tissue := cc[group == "Multi-group"][match(tt$trait, trait), top_tissue_rerun]]
+tt[, top_tissue_changed := cc[group == "Multi-group"][match(tt$trait, trait), top_tissue_original != top_tissue_rerun]]
+tt[, trait := short(trait)]
+knitr::kable(tt)
+```
+
+## Figure 4b: POPS scores by M-cTWAS PIP
+
+The paper's version also pools ATH_gtexukb, which is not one of the 14 traits and was not
+rerun; both panels here use the 14 traits.
+
+```{r fig4b, fig.width=12, fig.height=6}
+pop_anno <- fread("/project/xinhe/shengqian/pops/example/data/utils/gene_annot_jun10.txt")
+pops_df <- function(d) {
+  out <- lapply(TRAITS14, function(i) {
+    pops <- fread(paste0("/project/xinhe/shengqian/pops/pops_full_features_output/", i, "_pops/", i, ".preds"))
+    pops_pred <- merge(pops, pop_anno, by = "ENSGID", all.x = TRUE)[, c("PoPS_Score", "NAME")]
+    ctwas_res <- readRDS(paste0(d$multi, i, "/", i, ".3qtls.combined_pip_rmmapping_bygroup_final.RDS"))[, c("gene_name", "combined_pip")]
+    # One rerun gene (BAG6, SBP) has combined PIP 1 + 2e-16 from rounding, which the paper's
+    # bins (cut at 1) would drop into an NA bin; cap at 1.
+    ctwas_res$combined_pip <- pmin(ctwas_res$combined_pip, 1)
+    merge(ctwas_res, pops_pred, by.x = "gene_name", by.y = "NAME", all.x = TRUE)
+  })
+  na.omit(do.call(rbind, out))
+}
+side_by_side(plot_pops_by_pip_bin(pops_df(D$original), "POPs score across all traits"),
+             plot_pops_by_pip_bin(pops_df(D$rerun), "POPs score across all traits"))
+```
+
+## Figure 4c: LDL silver standard genes
+
+```{r fig4c, fig.width=12, fig.height=6}
+silver_plot <- function(df, base_size) {
+  df$Method <- factor(df$Method, levels = c("All genes", "M-cTWAS", "Coloc", "TWAS"))
+  ggplot(df, aes(x = Method, y = Proportion, fill = Method)) +
+    geom_col(width = 0.6, alpha = 1) +
+    geom_text(aes(label = round(Proportion, 2)), vjust = -0.5, size = 5) +
+    scale_y_continuous(limits = c(0, 1)) +
+    labs(title = "", y = "Detected genes in silver standard (%)", x = "") +
+    scale_fill_manual(values = c("#80b1d3", "#fb8072", "#fdb462", "#b3de69")) +
+    theme_minimal(base_size = base_size) + grids(linetype = "dashed") +
+    theme(legend.position = "none", axis.text.x = element_text(color = "black"),
+          axis.text.y = element_text(color = "black"), axis.title.x = element_text(color = "black"),
+          axis.title.y = element_text(color = "black"))
+}
+prop_in <- function(g, known, by) sum(g %in% known) / (sum(g %in% known) + sum(g %in% by))
+
+trait <- "LDL-ukb-d-30780_irnt"
+known <- readRDS("/project/xinhe/xsun/multi_group_ctwas/data/silverstandard/known_annotations_LDL.RDS")
+bystander <- readRDS("/project/xinhe/xsun/multi_group_ctwas/data/silverstandard/bystanders_LDL.RDS")
+fr <- "/project/xinhe/xsun/multi_group_ctwas/23.multi_group_0515/results_downstream/enrichr_compare/"
+coloc_genes <- readRDS(paste0(fr, trait, ".genes.coloc.RDS"))
+coloc_genes <- unique(coloc_genes$gene_name[coloc_genes$PP4 > 0.8])
+twas_genes <- unique(readRDS(paste0(fr, trait, ".genes.twas_bonf.RDS")))
+ldl_silver <- function(d) {
+  g <- readRDS(paste0(d$multi, trait, "/", trait, ".3qtls.combined_pip_rmmapping_bygroup_final.RDS"))
+  g <- g$gene_name[g$combined_pip > 0.8]
+  data.frame(Method = c("All genes", "M-cTWAS", "Coloc", "TWAS"),
+             Proportion = c(length(known) / (length(known) + length(bystander)), prop_in(g, known, bystander),
+                            prop_in(coloc_genes, known, bystander), prop_in(twas_genes, known, bystander)))
+}
+side_by_side(silver_plot(ldl_silver(D$original), 18), silver_plot(ldl_silver(D$rerun), 18))
+```
+
+### Figure S12: IBD curated genes
+
+Coloc and TWAS bars read the current coloc result files (regenerated December 2025, after the
+paper's figures), so they can differ from the published figure; they are the same in both
+panels. Only the M-cTWAS bar reflects the rerun.
+
+```{r figS12-ibd, fig.width=12, fig.height=6}
+genes1 <- c("NOD2","ATG16L1","IRGM","IL23R","CARD9","TNFSF15","HNF4A","ECM1","LRRK2","DSC2","GPR35","PTPN2","PTPN22","SMAD3","FUT2","CCR6","STAT3","JAK2","IL10RA","IL10RB","SLC39A8")
+genes2 <- c("NOD2","ATG16L1","IRGM","IL23R","CARD9","TNFSF15","HNF4A","ECM1","DSCAM","PTPN2","PTPN22","SMAD3","CCR6","STAT3","LRRK2","FUT2","GPR35","GPR65","RNF186","SLC39A8")
+genes3 <- c("NOD2","ATG16L1","IL23R","IRGM","CARD9","TNFSF15","HERC2","PTPN2","PTPN22","TYK2","LRRK2","SMAD3","STAT3","FUT2","GPR35","DKK1","CCR6","IL10RA","IL10RB","SBNO2","ZNF365")
+ibd_genes <- intersect(genes1, intersect(genes2, genes3))
+by_ibd <- fread("/project/xinhe/xsun/multi_group_ctwas/data/bystander.txt", header = FALSE)$V1
+tw_ibd <- unique(readRDS("/project/xinhe/shengqian/coloc_GWAS_analysis/results/IBD-ebi-a-GCST004131/IBD-ebi-a-GCST004131.twas_res.RDS")$gene_name)
+co_ibd <- readRDS("/project/xinhe/shengqian/coloc_GWAS_analysis/results/IBD-ebi-a-GCST004131/IBD-ebi-a-GCST004131.coloc_res.RDS")
+co_ibd <- unique(co_ibd$gene_name[co_ibd$PP4 > 0.8])
+ibd_curated <- function(d) {
+  g <- readRDS(paste0(d$multi, "IBD-ebi-a-GCST004131/IBD-ebi-a-GCST004131.3qtls.combined_pip_rmmapping_bytype_final.RDS"))
+  g <- g$gene_name[g$combined_pip > 0.8]
+  data.frame(Method = c("All genes", "M-cTWAS", "Coloc", "TWAS"),
+             Proportion = c(length(ibd_genes) / (length(ibd_genes) + length(by_ibd)), prop_in(g, ibd_genes, by_ibd),
+                            prop_in(co_ibd, ibd_genes, by_ibd), prop_in(tw_ibd, ibd_genes, by_ibd)))
+}
+side_by_side(silver_plot(ibd_curated(D$original), 21), silver_plot(ibd_curated(D$rerun), 21))
+```
+
+## Figure 4d: number of signals per region
+
+The original panel is the paper's data file
+(`/project/xinhe/shengqian/cTWAS_paper_figures/data/figure_data/avg_genes_per_locus.RDS`). For
+the rerun, the M-cTWAS values were recomputed with the paper's script
+(`/project/xinhe/shengqian/cTWAS_paper_figures/code/plot_avg_genes_per_locus_across_traits.R`;
+see `30.rerun_stability_1215/code/50_paper_figure_data.R`); the same script on the original
+outputs reproduces the paper's M-cTWAS values exactly. Coloc and TWAS do not use stability
+weights, so they are kept from the paper's file. (The coloc result files were regenerated in
+December 2025, after the paper's figures, which changes the Coloc values for 9 traits; that is
+unrelated to this rerun.)
+
+```{r fig4d, fig.width=12, fig.height=6}
+avg_plot <- function(x) { pdf(NULL); on.exit(dev.off()); plot_avg_genes_per_locus_across_traits(x)$plot }
+avg_paper <- as.data.table(readRDS("/project/xinhe/shengqian/cTWAS_paper_figures/data/figure_data/avg_genes_per_locus.RDS"))
+avg_rerun_ctwas <- as.data.table(readRDS(paste0(RES, "figure_data/avg_genes_per_locus_rerun.RDS")))[method == "M-cTWAS"]
+avg_rerun <- rbind(avg_rerun_ctwas, avg_paper[method != "M-cTWAS"])
+avg_rerun[, method := factor(method, levels = c("M-cTWAS", "Coloc", "TWAS"))]
+side_by_side(avg_plot(avg_paper), avg_plot(avg_rerun))
+```
+
+### Figure S12: signals per region, LDL histogram
+
+```{r figS12-hist-fun}
+mapping_table <- rbind(readRDS("/project2/xinhe/shared_data/multigroup_ctwas/weights/mapping_files/PredictDB_mapping.RDS"),
+                       readRDS("/project2/xinhe/shared_data/multigroup_ctwas/weights/mapping_files/Munro_mapping.RDS"))
+read_first <- function(files, slot) {
+  for (f in files[-length(files)]) if (file.exists(f)) return(readRDS(f))
+  x <- readRDS(files[length(files)]); if (!is.null(x[[slot]])) x[[slot]] else x
+}
+signals_plot <- function(d, trait = "LDL-ukb-d-30780_irnt") {
+  f <- function(s) file.path(d$multi, trait, paste0(trait, ".3qtls.thin1.shared_all.L5.", s))
+  id_res <- read_first(c(f("ldmismatch_with_mappingtable_noLD_finemap_regions_res.RDS"),
+                         f("regionmerge_with_mappingtable_finemap_res.RDS"), f("finemap_regions_res.RDS")), "finemap_res")
+  alpha <- read_first(c(f("ldmismatch_with_mappingtable_noLD_susie_alpha_res.RDS"),
+                        f("regionmerge_with_mappingtable_susie_alpha_res.RDS"), f("finemap_regions_res.RDS")), "susie_alpha_res")
+  plot_number_of_signals_per_region_distributions(
+    coloc_file = paste0("/project/xinhe/shengqian/coloc_GWAS_analysis/results/", trait, "/", trait, ".coloc_res.RDS"),
+    twas_file  = paste0("/project/xinhe/shengqian/coloc_GWAS_analysis/results/", trait, "/", trait, ".twas_res.RDS"),
+    ctwas_id_res = id_res, ctwas_gene_alpha = alpha, mapping_table = mapping_table, x_max = 10, title = trait)
+}
+```
+
+#### Original
+
+```{r figS12-hist-old, fig.height=8, fig.width=12}
+print(signals_plot(D$original))
+```
+
+#### Rerun
+
+```{r figS12-hist-new, fig.height=8, fig.width=12}
+print(signals_plot(D$rerun))
+```
+
+## Figure 5a: causal modality and context (LDL top 100 genes)
+
+```{r fig5a-fun}
+fig5a <- function(d, trait = "LDL-ukb-d-30780_irnt") {
+  by_type <- readRDS(paste0(d$multi, trait, "/", trait, ".3qtls.combined_pip_rmmapping_bytype_final.RDS"))[1:100, ]
+  by_ctx  <- readRDS(paste0(d$multi, trait, "/", trait, ".3qtls.combined_pip_rmmapping_bycontext_final.RDS"))[1:100, ]
+  by_ctx  <- by_ctx[, c("gene_name", "combined_pip", "Artery_Aorta_pip", "Liver_pip", "Artery_Tibial_pip", "Whole_Blood_pip")]
+  p1 <- plot_heatmap(heatmap_data = by_type, main = "By modality", showPIP = TRUE, show_heatmap_legend = TRUE)
+  p2 <- plot_heatmap(heatmap_data = by_ctx, main = "By context", showPIP = TRUE, show_heatmap_legend = FALSE)
+  draw(p1 + p2, heatmap_legend_side = "right", annotation_legend_side = "right")
+}
+top10 <- lapply(D, function(d) head(readRDS(paste0(d$multi, "LDL-ukb-d-30780_irnt/LDL-ukb-d-30780_irnt.3qtls.combined_pip_rmmapping_bytype_final.RDS"))$gene_name, 10))
+```
+
+Top 10 genes, original: `r paste(top10$original, collapse = ", ")`.
+Rerun: `r paste(top10$rerun, collapse = ", ")`.
+
+### Original
+
+```{r fig5a-old, fig.height=16, fig.width=12}
+fig5a(D$original)
+```
+
+### Rerun
+
+```{r fig5a-new, fig.height=16, fig.width=12}
+fig5a(D$rerun)
+```
+
+## Figure 5b: novel gene categories
+
+Recomputed for both versions with the paper's script
+(`/project/xinhe/shengqian/cTWAS_paper_figures/code/plot_ctwas_novel_gene_category.R`).
+
+```{r fig5b, fig.width=9, fig.height=12}
+nov <- list(original = readRDS(paste0(RES, "figure_data/novel_gene_category_original.RDS")),
+            rerun    = readRDS(paste0(RES, "figure_data/novel_gene_category_rerun.RDS")))
+gridExtra::grid.arrange(make_ctwas_category_boxplot(nov$original$data) + ggtitle(LAB[["original"]]),
+                        make_ctwas_category_boxplot(nov$rerun$data) + ggtitle(LAB[["rerun"]]), ncol = 1)
+```
+
+### Figure S17 (all traits): proportions per trait
+
+```{r figS17}
+nt <- merge(as.data.table(nov$original$table), as.data.table(nov$rerun$table), by = c("Trait", "Category"),
+            suffixes = c("_original", "_rerun"))
+nt[, cell := sprintf("%.2f → %.2f", Proportion_original, Proportion_rerun)]
+nt <- dcast(nt, Trait ~ Category, value.var = "cell")[, Trait := short(Trait)]
+knitr::kable(nt)
+```
+
+## Gene-level changes
+
+Genes with combined PIP > 0.8 in the main runs (the gene lists behind Tables S8-S9).
+
+```{r genes-by-trait}
+g <- copy(genes08)[, trait := short(trait)]
+knitr::kable(g[, .(trait, n_original = n_old, n_rerun = n_new, n_shared, lost, gained)])
+```
+
+Every gene that crosses PIP 0.8, with the reason. "Own" or "nearby stability model changed"
+means a stability model in the gene's region changed with the corrected labels; "no stability
+change in region" means the gene moved only because the estimated priors shifted slightly
+(mostly PIPs within 0.03 of 0.8).
+
+```{r genes-causes}
+k <- causes[, .(trait = short(trait), gene_name, direction, pip_original = round(pip_old, 2),
+                pip_rerun = round(pip_new, 2), cause)][order(cause, trait)]
+DT::datatable(k, rownames = FALSE, options = list(pageLength = 15))
+```
+
+## Figures not affected
+
+These use no stability results, so they are unchanged:
+
+- Figures 1, 2, S1-S5 (workflow and simulations) and Figure 6 (brain epiQTLs).
+- Figures 3b and S7: pairwise runs with expression or splicing only.
+- Figure S6: expression-only runs (single-group and multi-tissue).
+- Figures 4e and S15 (TGFM comparison): use the expression-only multi-tissue run.
+- Figure S19 locus plots: LDLR, PCSK9 and SNX17 are unchanged (PIP change ≤ 0.02).
+
+Figures 5c and S18 (STRING networks) were built on the STRING website from the PIP > 0.8
+gene lists, so they cannot be regenerated here. No network gene is lost: the genes dropped from
+the lists (`r g[trait == "LDL", lost]` for LDL, `r g[trait == "IBD", lost]` for IBD) are not in
+the networks. The added genes (`r g[trait == "LDL", gained]` for LDL,
+`r g[trait == "IBD", gained]` for IBD) would appear only if STRING links them to the rest of
+the list.
