@@ -1,0 +1,284 @@
+---
+title: "PMR-Egger vs other methods: LDL, Liver only"
+author: "XSun"
+date: "`r Sys.Date()`"
+output:
+  workflowr::wflow_html:
+    toc: true
+    toc_float: true
+    code_folding: hide
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.align = "center")
+invisible(Sys.setlocale("LC_CTYPE", "en_US.UTF-8"))
+library(data.table); library(ggplot2); library(patchwork); library(DT)
+
+BASE  <- "/project/xinhe/xsun/multi_group_ctwas/31.pmr_egger_1218/outputs/"
+TRAIT <- "LDL-ukb-d-30780_irnt"
+fig <- readRDS(paste0(BASE, "figures/LDL_LiverOnly_plotdata.RDS"))            # code/07_figure_LDL.R
+cmp <- readRDS(paste0(BASE, "pmr/", TRAIT, "/", TRAIT, ".Liver.compare.RDS"))  # code/04_combine_compare.R
+nul <- rbindlist(lapply(Sys.glob(paste0(BASE, "null/", TRAIT, "/Liver.*.tsv")), fread), fill = TRUE)[rep > 0]
+oms <- c("eQTL", "sQTL", "stQTL")
+
+pmr <- as.data.table(cmp$pmr)
+pmr[, `:=`(hit = !is.na(causal_pvalue) & causal_pvalue < cmp$thr)]
+pmr[, hit_f := hit & !is.na(pleiotropy_pvalue) & pleiotropy_pvalue > 0.05]
+smr <- as.data.table(cmp$smr)
+listed <- sapply(oms, function(o) length(readLines(paste0(BASE, "probes/", TRAIT, "/Liver.", o, ".probes.txt"))))
+A <- as.data.table(fig$precision)[, method := gsub("\n", " ", method)]
+B <- as.data.table(fig$blocks)[, method := gsub("\n", " ", method)]
+V <- merge(A, B, by = "method", sort = FALSE)
+v <- function(m, col) V[method == m][[col]]
+frac <- function(m) sprintf("%.2f (%d/%d)", v(m, "precision"), v(m, "known"), v(m, "known") + v(m, "bystander"))
+tab <- function(d, ...) datatable(d, rownames = FALSE, options = list(dom = "t", pageLength = 50, ordering = FALSE), ...)
+```
+
+## Summary
+
+**Question.** A reviewer asked us to compare M-cTWAS with PMR-Egger
+([Yuan et al. 2020](https://pubmed.ncbi.nlm.nih.gov/32737316/)) instead of SMR, because PMR-Egger
+also models horizontal pleiotropy. This page compares all methods for **LDL**, with every method
+run on **Liver alone** (expression, splicing and stability QTLs).
+
+**What we see:**
+
+- **PMR-Egger looks more like TWAS than like M-cTWAS, cTWAS or coloc.**
+  - Its precision for LDL silver-standard genes is `r frac("PMR-Egger")`, against
+    `r frac("M-cTWAS")` for M-cTWAS and `r frac("TWAS")` for TWAS.
+  - It reports `r sprintf("%.2f", v("PMR-Egger", "mean_genes"))` genes per LD block on average
+    (M-cTWAS `r sprintf("%.2f", v("M-cTWAS", "mean_genes"))`, TWAS `r sprintf("%.2f", v("TWAS", "mean_genes"))`).
+- **Requiring no evidence of pleiotropy does not help here:** precision is
+  `r frac("PMR-Egger + pleiotropy filter")`.
+- **PMR-Egger is calibrated when there is no GWAS signal** (see [Null check](#null-check)), so its extra
+  hits are not explained by basic miscalibration. LD with nearby causal variants is a possible
+  explanation, which this analysis does not test.
+
+**Keep in mind:**
+
+- **Small numbers.** Precision for M-cTWAS, cTWAS, coloc and SMR rests on 5 to 13 genes each, so
+  differences among those four are not meaningful.
+- **Not the manuscript's Figure 4C/4D.** The manuscript pools 8 tissues for LDL. With Liver alone,
+  M-cTWAS has no clear precision advantage over cTWAS or coloc; its advantage in the paper comes from
+  the 8-tissue analysis.
+
+## Which molecular traits are tested
+
+PMR-Egger tests the same kind of molecular traits as SMR in the manuscript, chosen with the same script:
+
+1. **Regions.** Take the fine-mapped regions of the 8-tissue LDL M-cTWAS run that contain at least one
+   TWAS-significant molecular trait, in any tissue or modality (Bonferroni; 133 regions). We use the
+   rerun with corrected stability weights.
+2. **Molecular traits.** Take all Liver genes (eQTL), introns (sQTL) and stability traits (stQTL) in those regions.
+3. **Strong QTL.** Keep those whose top cis-QTL SNP has p < 5e-8. This is SMR's default filter.
+
+```{r selection}
+sel <- data.table(Modality = oms, `In TWAS-significant regions` = as.integer(listed[oms]),
+                  `Tested (top QTL p < 5e-8)` = pmr[, .N, by = omics][match(oms, omics), N],
+                  `PMR-Egger p-value obtained` = pmr[!is.na(causal_pvalue), .N, by = omics][match(oms, omics), N])
+sel <- rbind(sel, cbind(Modality = "Total", sel[, lapply(.SD, sum), .SDcols = -1]))
+tab(sel)
+```
+
+The other `r pmr[is.na(causal_pvalue), .N]` tested traits (`r sprintf("%.0f%%", 100 * pmr[, mean(is.na(causal_pvalue))])`)
+have no p-value. In most cases PMR-Egger's fit failed (`chol(): decomposition failed`):
+
+```{r failures}
+f <- pmr[is.na(causal_pvalue), .(Traits = .N), by = .(Reason = fifelse(is.na(error) | error == "", "no causal p-value returned", error))][order(-Traits)]
+tab(f)
+```
+
+One of them is the PSRC1 eQTL at the SORT1 locus, which is an SMR hit.
+
+## How PMR-Egger is run
+
+**Model.** For each molecular trait, PMR-Egger jointly models the QTL and GWAS effects of its cis-SNPs. The GWAS
+effect of a SNP is the QTL effect times a **causal effect**, plus a **pleiotropic effect** assumed equal for
+all SNPs (the Egger assumption). It gives a p-value for each. Molecular traits are tested one at a time.
+
+**Inputs for each molecular trait:**
+
+| Input | What we use |
+|---|---|
+| SNPs | Within the gene body +/- 100 kb (hg38), plus the top QTL SNP; also present in the GWAS, GTEx genotypes and UK Biobank reference |
+| LD pruning | r^2^ < 0.1 in the GTEx Liver samples, keeping the strongest QTL SNP first (median `r pmr[, median(n_snp_used, na.rm = TRUE)]` SNPs left) |
+| QTL z-scores | GTEx v8 Liver eQTL and sQTL full summary statistics; our stQTL summary statistics with corrected allele labels (n = 208) |
+| GWAS z-scores | LDL, UK Biobank (`ukb-d-30780_irnt`), the same z-scores as coloc and SMR |
+| QTL-side LD | In-sample: GTEx genotypes of the 208 Liver samples |
+| GWAS-side LD | UK Biobank reference, the same as SMR (n = 45,087) |
+
+All z-scores and LD matrices are aligned to the same allele.
+
+```{r pmr-call, eval=FALSE, class.source="fold-show"}
+# code/03_run_pmr.R, once per molecular trait
+PMR_summary_Egger(Zscore_1 = zq,       # QTL z-scores
+                  Zscore_2 = zg,       # GWAS z-scores
+                  Sigma1sin = R1,      # LD, GTEx Liver samples
+                  Sigma2sin = R2,      # LD, UK Biobank reference
+                  samplen1 = 208, samplen2 = n_gwas,
+                  lambda = 0, max_iterin = 1000, epsin = 1e-5,
+                  Heritability_geneexpression_threshold = 1e-4)
+```
+
+**Why these LD choices.** Our first setting used the full cis window, pruning at r^2^ 0.9 and UK Biobank LD on
+both sides. It failed for 30 of 31 test traits: UK Biobank LD does not match the GTEx z-scores well enough.
+The PMR paper also used LD from the QTL study's own genotypes when it validated the summary-statistics version.
+
+**Hits.** Bonferroni over the `r pmr[!is.na(causal_pvalue), .N]` Liver tests with a p-value
+(p < `r sprintf("%.1e", cmp$thr)`). We report two versions:
+
+- **PMR-Egger:** significant causal effect.
+- **PMR-Egger + pleiotropy filter:** also pleiotropy p > 0.05, the analogue of SMR's HEIDI filter.
+
+```{r pmr-hits}
+h <- pmr[, .(`PMR-Egger` = sum(hit), `PMR-Egger + pleiotropy filter` = sum(hit_f)), by = .(Modality = omics)][match(oms, Modality)]
+h[, `SMR (manuscript run)` := smr[hit_smr == TRUE, .N, by = omics][match(oms, omics), N]]
+h <- rbind(h, cbind(Modality = "Total", h[, lapply(.SD, sum), .SDcols = -1]))
+tab(h, caption = "Molecular-trait hits by modality")
+```
+
+### Null check {#null-check}
+
+To check calibration, we kept each trait's SNPs, QTL z-scores and LD, and replaced the GWAS z-scores with 20 random
+draws from N(0, UK Biobank LD): no causal effect and no pleiotropy.
+
+```{r null}
+nn <- nul[!is.na(causal_pvalue)]
+tab(data.table(`Test` = c("Causal p < 0.05", "Causal p < 0.01", "Causal p < 0.001", "Causal p below the Bonferroni cutoff", "Pleiotropy p < 0.05"),
+  Expected = c("5%", "1%", "0.1%", sprintf("%.1f tests", nrow(nn) * cmp$thr), "5%"),
+  Observed = c(sprintf("%.1f%%", 100 * nn[, mean(causal_pvalue < 0.05)]), sprintf("%.2f%%", 100 * nn[, mean(causal_pvalue < 0.01)]),
+               sprintf("%.2f%%", 100 * nn[, mean(causal_pvalue < 0.001)]), sprintf("%d of %s tests", nn[, sum(causal_pvalue < cmp$thr)], format(nrow(nn), big.mark = ",")),
+               sprintf("%.1f%%", 100 * nn[, mean(pleiotropy_pvalue < 0.05, na.rm = TRUE)]))))
+```
+
+This does not test LD with nearby causal variants, or differences between UK Biobank reference LD and the GWAS sample.
+
+## How the methods are compared
+
+Each method gives a list of genes. A gene counts if any of its Liver molecular traits passes:
+
+| Method | Liver-only run | A gene is called if |
+|---|---|---|
+| M-cTWAS | Expression, splicing and stability in one joint Liver model (as in Fig. 3A, corrected stability weights) | combined gene PIP > 0.8 |
+| cTWAS | Three separate Liver runs, one per modality | gene PIP > 0.8 in any of them |
+| coloc | Per molecular trait | PP4 > 0.8 |
+| SMR | Per molecular trait | p~SMR~ < 0.05 / `r nrow(smr)` Liver tests, and p~HEIDI~ > 0.05 |
+| PMR-Egger | Per molecular trait | causal p < 0.05 / `r pmr[!is.na(causal_pvalue), .N]` Liver tests |
+| PMR-Egger + pleiotropy filter | Same | also pleiotropy p > 0.05 |
+| TWAS | z-scores of the joint Liver run | Bonferroni over the molecular traits in its fine-mapped regions (the manuscript's rule) |
+
+**Not fully matched:**
+
+- coloc, SMR and PMR-Egger only test traits in regions with a TWAS signal in **any** of the 8 tissues, not Liver
+  alone. For coloc and SMR, these regions come from the original M-cTWAS run; for PMR-Egger, from the corrected rerun.
+- M-cTWAS, TWAS and PMR-Egger use corrected stability allele labels. The cTWAS results predate that correction. SMR's
+  stability QTL input also has some wrong allele signs, which affects its HEIDI filter but not p~SMR~.
+
+**Two measures, as in the manuscript:**
+
+- **Precision (Fig. 4C).** We use `r length(fig$known)` known LDL genes from the literature (silver standard) and
+  `r format(length(fig$bystander), big.mark = ",")` bystander genes within 1 Mb of them. Precision = silver-standard genes called /
+  (silver-standard + bystander genes called). Other genes are ignored.
+- **Genes per LD block (Fig. 4D, S16).** The number of different genes called in each LD block, among blocks with at
+  least one. Several genes in one block often reflect LD rather than several causal genes.
+
+**Check.** With all 8 tissues, the same code reproduces the manuscript's five precision values exactly (0.77, 0.52, 0.38,
+0.16, 0.17) and its full TWAS list (4,368 molecular traits).
+
+## Figures
+
+Click **Show** above each figure to see how it is drawn. Colours follow the manuscript, with teal added for PMR-Egger.
+
+```{r fig-setup}
+L <- V$method
+pal <- setNames(c("#fb8072", "#80b1d3", "#fdb462", "#bebada", "#01857a", "#8dd3c7", "#b3de69"), L)
+xl  <- c("M-cTWAS", "cTWAS", "coloc", "SMR", "PMR-\nEgger", "PMR-Egger\n+ pleio.\nfilter", "TWAS")
+V[, method := factor(method, L)]
+th <- theme_minimal(base_size = 15) +
+  theme(legend.position = "none", axis.text = element_text(colour = "black"),
+        panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(),
+        panel.grid.major.y = element_line(linetype = "dashed"), axis.text.x = element_text(size = 12))
+```
+
+### Precision for LDL silver-standard genes (as Fig. 4C)
+
+Numbers in brackets: silver-standard genes / (silver-standard + bystander genes) called.
+
+```{r fig-precision, fig.width=8.5, fig.height=5}
+ggplot(V, aes(method, precision, fill = method)) +
+  geom_col(width = 0.65) +
+  geom_text(aes(label = sprintf("%.2f\n(%d/%d)", precision, known, known + bystander)), vjust = -0.2, size = 4.2, lineheight = 0.9) +
+  scale_y_continuous(limits = c(0, 1), expand = expansion(c(0, 0.04))) +
+  scale_x_discrete(labels = xl) + scale_fill_manual(values = pal) +
+  labs(x = NULL, y = "Precision") + th
+```
+
+### Average number of genes per LD block (as Fig. 4D)
+
+```{r fig-average, fig.width=8.5, fig.height=5}
+ggplot(V, aes(method, mean_genes, fill = method)) +
+  geom_col(width = 0.65) +
+  geom_text(aes(label = sprintf("%.2f", mean_genes)), vjust = -0.4, size = 4.2) +
+  scale_y_continuous(expand = expansion(c(0, 0.12))) +
+  scale_x_discrete(labels = xl) + scale_fill_manual(values = pal) +
+  labs(x = NULL, y = "Average genes per block") + th
+```
+
+### Distribution of genes per LD block (as Fig. S16)
+
+```{r fig-distribution, fig.width=11, fig.height=5.5}
+bins <- c(1:5, "6+")
+d <- as.data.table(fig$per_block)[, bin := ifelse(n > 5, "6+", as.character(n))][, .N, by = .(method, bin)]
+d <- d[CJ(method = L, bin = bins), on = .(method, bin)][is.na(N), N := 0]
+d[, prop := N / sum(N), by = method][, `:=`(method = factor(method, L), bin = factor(bin, bins))]
+ggplot(d, aes(bin, prop, fill = method)) +
+  geom_col(position = position_dodge(0.85), width = 0.8) +
+  scale_y_continuous(limits = c(0, 1), expand = expansion(c(0, 0.04))) +
+  scale_fill_manual(values = pal, name = NULL) +
+  labs(x = "Number of genes per LD block", y = "Proportion of LD blocks") +
+  th + theme(legend.position = "bottom") + guides(fill = guide_legend(nrow = 2, byrow = TRUE))
+```
+
+### Values
+
+```{r values}
+tab(V[, .(Method = method, `Genes called` = n_genes, `Silver standard` = known, Bystander = bystander, Precision = sprintf("%.2f", precision),
+          `LD blocks with a gene` = blocks, `Average genes per block` = sprintf("%.2f", mean_genes), `Blocks with one gene` = sprintf("%.0f%%", 100 * single))])
+```
+
+## Genes called by each method
+
+```{r genes}
+g <- dcast(as.data.table(fig$genes), gene_name + class ~ factor(method, L), fun.aggregate = length, value.var = "gene_name")
+for (m in L) g[, (m) := ifelse(get(m) > 0, "yes", "")]
+g[, class := factor(class, c("silver standard", "bystander", "other"))]
+setorder(g, class, gene_name); setnames(g, c("gene_name", "class"), c("Gene", "Class"))
+datatable(g, rownames = FALSE, filter = "top", options = list(pageLength = 15, scrollX = TRUE))
+```
+
+## PMR-Egger results for all tested traits
+
+```{r pmr-table}
+s <- smr[, .(omics, molecular_id = probeID, p_SMR, p_HEIDI)]
+p <- merge(pmr, s, by = c("omics", "molecular_id"), all.x = TRUE)[order(causal_pvalue)]
+datatable(p[, .(Gene = gene_name, `Molecular trait` = molecular_id, Modality = omics, SNPs = n_snp_used, `Top QTL p` = signif(top_qtl_p, 3),
+                `Causal p` = signif(causal_pvalue, 3), `Pleiotropy p` = signif(pleiotropy_pvalue, 3),
+                `PMR hit` = ifelse(hit, ifelse(hit_f, "yes, passes filter", "yes, fails filter"), ""),
+                `SMR p` = signif(p_SMR, 3), `HEIDI p` = signif(p_HEIDI, 3))],
+          rownames = FALSE, filter = "top", options = list(pageLength = 10, scrollX = TRUE))
+```
+
+## Code and files
+
+Everything is in `/project/xinhe/xsun/multi_group_ctwas/31.pmr_egger_1218/` (settings in `code/common.R`, notes in `README.md`).
+
+| Step | Script |
+|---|---|
+| Select molecular traits | `code/01_select_probes.R` |
+| Gather QTL summary statistics; top QTL p < 5e-8 | `code/02_prep_qtl.R` |
+| Run PMR-Egger | `code/03_run_pmr.R` |
+| Combine and compare with SMR | `code/04_combine_compare.R` |
+| Null check | `code/05_null_check.R`, `code/06_summarize_null.R` |
+| Gene lists and figure (scope `LiverOnly`) | `code/07_figure_LDL.R` |
+
+Software: PMR 1.0 (GitHub `yuanzhongshang/PMR`, commit 7e49f14), ctwas v0.5.34, R 4.2.0.

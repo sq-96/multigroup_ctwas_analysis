@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="XSun" />
+
+<meta name="date" content="2026-12-22" />
+
+<title>PMR-Egger vs other methods: LDL, Liver only</title>
+
+<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<script src="site_libs/navigation-1.1/codefolding.js"></script>
+<link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<script src="site_libs/htmlwidgets-1.6.2/htmlwidgets.js"></script>
+<link href="site_libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet" />
+<script src="site_libs/datatables-binding-0.22/datatables.js"></script>
+<link href="site_libs/dt-core-1.11.3/css/jquery.dataTables.min.css" rel="stylesheet" />
+<link href="site_libs/dt-core-1.11.3/css/jquery.dataTables.extra.css" rel="stylesheet" />
+<script src="site_libs/dt-core-1.11.3/js/jquery.dataTables.min.js"></script>
+<link href="site_libs/crosstalk-1.2.0/css/crosstalk.min.css" rel="stylesheet" />
+<script src="site_libs/crosstalk-1.2.0/js/crosstalk.min.js"></script>
+<link href="site_libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet" />
+<script src="site_libs/nouislider-7.0.10/jquery.nouislider.min.js"></script>
+<link href="site_libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet" />
+<script src="site_libs/selectize-0.12.0/selectize.min.js"></script>
+<link href="site_libs/font-awesome-6.2.1/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.2.1/css/v4-shims.min.css" rel="stylesheet" />
+
+<link rel="icon" href="https://github.com/workflowr/workflowr-assets/raw/main/img/reproducible.png">
+<!-- Add a small amount of space between sections. -->
+<style type="text/css">
+div.section {
+  padding-top: 12px;
+}
+</style>
+
+
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+<style type="text/css">
+.code-folding-btn { margin-bottom: 4px; }
+</style>
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">multigroup_ctwas_analysis</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="about.html">About</a>
+</li>
+<li>
+  <a href="license.html">License</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="https://github.com/sq-96/multigroup_ctwas_analysis">
+    <span class="fab fa-github"></span>
+     
+    Source code
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+<div class="btn-group pull-right float-right">
+<button type="button" class="btn btn-default btn-xs btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span>Code</span> <span class="caret"></span></button>
+<ul class="dropdown-menu dropdown-menu-right" style="min-width: 50px;">
+<li><a id="rmd-show-all-code" href="#">Show All Code</a></li>
+<li><a id="rmd-hide-all-code" href="#">Hide All Code</a></li>
+</ul>
+</div>
+
+
+
+<h1 class="title toc-ignore">PMR-Egger vs other methods: LDL, Liver
+only</h1>
+<h4 class="author">XSun</h4>
+<h4 class="date">2026-12-22</h4>
+
+</div>
+
+
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
+<span class="glyphicon glyphicon-list" aria-hidden="true"></span>
+workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span>
+</button>
+</p>
+<div id="workflowr-report" class="collapse">
+<ul class="nav nav-tabs">
+<li class="active">
+<a data-toggle="tab" href="#summary">Summary</a>
+</li>
+<li>
+<a data-toggle="tab" href="#checks"> Checks <span
+class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> </a>
+</li>
+<li>
+<a data-toggle="tab" href="#versions">Past versions</a>
+</li>
+</ul>
+<div class="tab-content">
+<div id="summary" class="tab-pane fade in active">
+<p>
+<strong>Last updated:</strong> 2026-12-22
+</p>
+<p>
+<strong>Checks:</strong> <span
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 6
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> 1
+</p>
+<p>
+<strong>Knit directory:</strong> <code>multigroup_ctwas_analysis/</code>
+<span class="glyphicon glyphicon-question-sign" aria-hidden="true"
+title="This is the local directory in which the code in this file was executed.">
+</span>
+</p>
+<p>
+This reproducible <a href="https://rmarkdown.rstudio.com">R Markdown</a>
+analysis was created with <a
+  href="https://github.com/workflowr/workflowr">workflowr</a> (version
+1.7.1). The <em>Checks</em> tab describes the reproducibility checks
+that were applied when the results were created. The <em>Past
+versions</em> tab lists the development history.
+</p>
+<hr>
+</div>
+<div id="checks" class="tab-pane fade">
+<div id="workflowr-checks" class="panel-group">
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
+changes </a>
+</p>
+</div>
+<div id="strongRMarkdownfilestronguncommittedchanges"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>The R Markdown is untracked by Git. To know which version of the R
+Markdown file created these results, you’ll want to first commit it to
+the Git repo. If you’re still working on the analysis, you can ignore
+this warning. When you’re finished, you can run
+<code>wflow_publish</code> to commit the R Markdown file and build the
+HTML.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongEnvironmentstrongempty">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Environment:</strong> empty </a>
+</p>
+</div>
+<div id="strongEnvironmentstrongempty" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! The global environment was empty. Objects defined in the
+global environment can affect the analysis in your R Markdown file in
+unknown ways. For reproduciblity it’s best to always run the code in an
+empty environment.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSeedstrongcodesetseed20231112code">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Seed:</strong>
+<code>set.seed(20231112)</code> </a>
+</p>
+</div>
+<div id="strongSeedstrongcodesetseed20231112code"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>The command <code>set.seed(20231112)</code> was run prior to running
+the code in the R Markdown file. Setting a seed ensures that any results
+that rely on randomness, e.g. subsampling or permutations, are
+reproducible.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSessioninformationstrongrecorded">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Session information:</strong>
+recorded </a>
+</p>
+</div>
+<div id="strongSessioninformationstrongrecorded"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! Recording the operating system, R version, and package
+versions is critical for reproducibility.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongCachestrongnone">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Cache:</strong> none </a>
+</p>
+</div>
+<div id="strongCachestrongnone" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Nice! There were no cached chunks for this analysis, so you can be
+confident that you successfully produced the results during this
+run.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongFilepathsstrongrelative">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>File paths:</strong> relative </a>
+</p>
+</div>
+<div id="strongFilepathsstrongrelative" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! Using relative paths to the files within your workflowr
+project makes it easier to run your code on other machines.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomsq96multigroupctwasanalysistree30bb544446521db08013c2482cdb26f7f57d22b0targetblank30bb544a">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Repository version:</strong>
+<a href="https://github.com/sq-96/multigroup_ctwas_analysis/tree/30bb544446521db08013c2482cdb26f7f57d22b0" target="_blank">30bb544</a>
+</a>
+</p>
+</div>
+<div
+id="strongRepositoryversionstrongahrefhttpsgithubcomsq96multigroupctwasanalysistree30bb544446521db08013c2482cdb26f7f57d22b0targetblank30bb544a"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>
+Great! You are using Git for version control. Tracking code development
+and connecting the code version to the results is critical for
+reproducibility.
+</p>
+<p>
+The results in this page were generated with repository version
+<a href="https://github.com/sq-96/multigroup_ctwas_analysis/tree/30bb544446521db08013c2482cdb26f7f57d22b0" target="_blank">30bb544</a>.
+See the <em>Past versions</em> tab to see a history of the changes made
+to the R Markdown and HTML files.
+</p>
+<p>
+Note that you need to be careful to ensure that all relevant files for
+the analysis have been committed to Git prior to generating the results
+(you can use <code>wflow_publish</code> or
+<code>wflow_git_commit</code>). workflowr only checks the R Markdown
+file, but you know if there are other scripts or data files that it
+depends on. Below is the status of the Git repository when the results
+were generated:
+</p>
+<pre><code>
+Ignored files:
+    Ignored:    .Rhistory
+    Ignored:    cv/
+    Ignored:    figures/lz/IBD-ebi-a-GCST004131/single/
+    Ignored:    figures/lz_ld/IBD-ebi-a-GCST004131/single/
+
+Untracked files:
+    Untracked:  analysis/revision_pmr_egger_ldl_liver.Rmd
+
+Unstaged changes:
+    Modified:   analysis/index.Rmd
+
+</code></pre>
+<p>
+Note that any generated files, e.g. HTML, png, CSS, etc., are not
+included in this status report because it is ok for generated content to
+have uncommitted changes.
+</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div id="versions" class="tab-pane fade">
+<p>
+There are no past versions. Publish this analysis with
+<code>wflow_publish()</code> to start tracking its development.
+</p>
+<hr>
+</div>
+</div>
+</div>
+<div id="summary" class="section level2">
+<h2>Summary</h2>
+<p><strong>Question.</strong> A reviewer asked us to compare M-cTWAS
+with PMR-Egger (<a href="https://pubmed.ncbi.nlm.nih.gov/32737316/">Yuan
+et al. 2020</a>) instead of SMR, because PMR-Egger also models
+horizontal pleiotropy. This page compares all methods for
+<strong>LDL</strong>, with every method run on <strong>Liver
+alone</strong> (expression, splicing and stability QTLs).</p>
+<p><strong>What we see:</strong></p>
+<ul>
+<li><strong>PMR-Egger looks more like TWAS than like M-cTWAS, cTWAS or
+coloc.</strong>
+<ul>
+<li>Its precision for LDL silver-standard genes is 0.16 (6/38), against
+0.62 (5/8) for M-cTWAS and 0.19 (20/106) for TWAS.</li>
+<li>It reports 2.16 genes per LD block on average (M-cTWAS 1.08, TWAS
+2.77).</li>
+</ul></li>
+<li><strong>Requiring no evidence of pleiotropy does not help
+here:</strong> precision is 0.14 (4/29).</li>
+<li><strong>PMR-Egger is calibrated when there is no GWAS
+signal</strong> (see <a href="#null-check">Null check</a>), so its extra
+hits are not explained by basic miscalibration. LD with nearby causal
+variants is a possible explanation, which this analysis does not
+test.</li>
+</ul>
+<p><strong>Keep in mind:</strong></p>
+<ul>
+<li><strong>Small numbers.</strong> Precision for M-cTWAS, cTWAS, coloc
+and SMR rests on 5 to 13 genes each, so differences among those four are
+not meaningful.</li>
+<li><strong>Not the manuscript’s Figure 4C/4D.</strong> The manuscript
+pools 8 tissues for LDL. With Liver alone, M-cTWAS has no clear
+precision advantage over cTWAS or coloc; its advantage in the paper
+comes from the 8-tissue analysis.</li>
+</ul>
+</div>
+<div id="which-molecular-traits-are-tested" class="section level2">
+<h2>Which molecular traits are tested</h2>
+<p>PMR-Egger tests the same kind of molecular traits as SMR in the
+manuscript, chosen with the same script:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Regions.</strong> Take the fine-mapped regions of the
+8-tissue LDL M-cTWAS run that contain at least one TWAS-significant
+molecular trait, in any tissue or modality (Bonferroni; 133 regions). We
+use the rerun with corrected stability weights.</li>
+<li><strong>Molecular traits.</strong> Take all Liver genes (eQTL),
+introns (sQTL) and stability traits (stQTL) in those regions.</li>
+<li><strong>Strong QTL.</strong> Keep those whose top cis-QTL SNP has p
+&lt; 5e-8. This is SMR’s default filter.</li>
+</ol>
+<pre class="r"><code>sel &lt;- data.table(Modality = oms, `In TWAS-significant regions` = as.integer(listed[oms]),
+                  `Tested (top QTL p &lt; 5e-8)` = pmr[, .N, by = omics][match(oms, omics), N],
+                  `PMR-Egger p-value obtained` = pmr[!is.na(causal_pvalue), .N, by = omics][match(oms, omics), N])
+sel &lt;- rbind(sel, cbind(Modality = &quot;Total&quot;, sel[, lapply(.SD, sum), .SDcols = -1]))
+tab(sel)</code></pre>
+<div class="datatables html-widget html-fill-item-overflow-hidden html-fill-item" id="htmlwidget-4de263013227ca78a293" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-4de263013227ca78a293">{"x":{"filter":"none","vertical":false,"data":[["eQTL","sQTL","stQTL","Total"],[1877,4013,397,6287],[340,481,315,1136],[301,390,267,958]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Modality<\/th>\n      <th>In TWAS-significant regions<\/th>\n      <th>Tested (top QTL p &lt; 5e-8)<\/th>\n      <th>PMR-Egger p-value obtained<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","pageLength":50,"ordering":false,"columnDefs":[{"className":"dt-right","targets":[1,2,3]}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<p>The other 178 tested traits (16%) have no p-value. In most cases
+PMR-Egger’s fit failed (<code>chol(): decomposition failed</code>):</p>
+<pre class="r"><code>f &lt;- pmr[is.na(causal_pvalue), .(Traits = .N), by = .(Reason = fifelse(is.na(error) | error == &quot;&quot;, &quot;no causal p-value returned&quot;, error))][order(-Traits)]
+tab(f)</code></pre>
+<div class="datatables html-widget html-fill-item-overflow-hidden html-fill-item" id="htmlwidget-20575149739a71fc930f" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-20575149739a71fc930f">{"x":{"filter":"none","vertical":false,"data":[["chol(): decomposition failed","no gene coordinates","fewer than 3 SNPs in window","no causal p-value returned","fewer than 3 SNPs after pruning"],[159,12,4,2,1]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Reason<\/th>\n      <th>Traits<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","pageLength":50,"ordering":false,"columnDefs":[{"className":"dt-right","targets":1}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<p>One of them is the PSRC1 eQTL at the SORT1 locus, which is an SMR
+hit.</p>
+</div>
+<div id="how-pmr-egger-is-run" class="section level2">
+<h2>How PMR-Egger is run</h2>
+<p><strong>Model.</strong> For each molecular trait, PMR-Egger jointly
+models the QTL and GWAS effects of its cis-SNPs. The GWAS effect of a
+SNP is the QTL effect times a <strong>causal effect</strong>, plus a
+<strong>pleiotropic effect</strong> assumed equal for all SNPs (the
+Egger assumption). It gives a p-value for each. Molecular traits are
+tested one at a time.</p>
+<p><strong>Inputs for each molecular trait:</strong></p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>What we use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SNPs</td>
+<td>Within the gene body +/- 100 kb (hg38), plus the top QTL SNP; also
+present in the GWAS, GTEx genotypes and UK Biobank reference</td>
+</tr>
+<tr class="even">
+<td>LD pruning</td>
+<td>r<sup>2</sup> &lt; 0.1 in the GTEx Liver samples, keeping the
+strongest QTL SNP first (median 13 SNPs left)</td>
+</tr>
+<tr class="odd">
+<td>QTL z-scores</td>
+<td>GTEx v8 Liver eQTL and sQTL full summary statistics; our stQTL
+summary statistics with corrected allele labels (n = 208)</td>
+</tr>
+<tr class="even">
+<td>GWAS z-scores</td>
+<td>LDL, UK Biobank (<code>ukb-d-30780_irnt</code>), the same z-scores
+as coloc and SMR</td>
+</tr>
+<tr class="odd">
+<td>QTL-side LD</td>
+<td>In-sample: GTEx genotypes of the 208 Liver samples</td>
+</tr>
+<tr class="even">
+<td>GWAS-side LD</td>
+<td>UK Biobank reference, the same as SMR (n = 45,087)</td>
+</tr>
+</tbody>
+</table>
+<p>All z-scores and LD matrices are aligned to the same allele.</p>
+<pre class="r fold-show"><code># code/03_run_pmr.R, once per molecular trait
+PMR_summary_Egger(Zscore_1 = zq,       # QTL z-scores
+                  Zscore_2 = zg,       # GWAS z-scores
+                  Sigma1sin = R1,      # LD, GTEx Liver samples
+                  Sigma2sin = R2,      # LD, UK Biobank reference
+                  samplen1 = 208, samplen2 = n_gwas,
+                  lambda = 0, max_iterin = 1000, epsin = 1e-5,
+                  Heritability_geneexpression_threshold = 1e-4)</code></pre>
+<p><strong>Why these LD choices.</strong> Our first setting used the
+full cis window, pruning at r<sup>2</sup> 0.9 and UK Biobank LD on both
+sides. It failed for 30 of 31 test traits: UK Biobank LD does not match
+the GTEx z-scores well enough. The PMR paper also used LD from the QTL
+study’s own genotypes when it validated the summary-statistics
+version.</p>
+<p><strong>Hits.</strong> Bonferroni over the 958 Liver tests with a
+p-value (p &lt; 5.2e-05). We report two versions:</p>
+<ul>
+<li><strong>PMR-Egger:</strong> significant causal effect.</li>
+<li><strong>PMR-Egger + pleiotropy filter:</strong> also pleiotropy p
+&gt; 0.05, the analogue of SMR’s HEIDI filter.</li>
+</ul>
+<pre class="r"><code>h &lt;- pmr[, .(`PMR-Egger` = sum(hit), `PMR-Egger + pleiotropy filter` = sum(hit_f)), by = .(Modality = omics)][match(oms, Modality)]
+h[, `SMR (manuscript run)` := smr[hit_smr == TRUE, .N, by = omics][match(oms, omics), N]]
+h &lt;- rbind(h, cbind(Modality = &quot;Total&quot;, h[, lapply(.SD, sum), .SDcols = -1]))
+tab(h, caption = &quot;Molecular-trait hits by modality&quot;)</code></pre>
+<div class="datatables html-widget html-fill-item-overflow-hidden html-fill-item" id="htmlwidget-a23c348805048a1f64c7" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-a23c348805048a1f64c7">{"x":{"filter":"none","vertical":false,"caption":"<caption>Molecular-trait hits by modality<\/caption>","data":[["eQTL","sQTL","stQTL","Total"],[76,87,59,222],[48,61,28,137],[22,18,5,45]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Modality<\/th>\n      <th>PMR-Egger<\/th>\n      <th>PMR-Egger + pleiotropy filter<\/th>\n      <th>SMR (manuscript run)<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","pageLength":50,"ordering":false,"columnDefs":[{"className":"dt-right","targets":[1,2,3]}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<div id="null-check" class="section level3">
+<h3>Null check</h3>
+<p>To check calibration, we kept each trait’s SNPs, QTL z-scores and LD,
+and replaced the GWAS z-scores with 20 random draws from N(0, UK Biobank
+LD): no causal effect and no pleiotropy.</p>
+<pre class="r"><code>nn &lt;- nul[!is.na(causal_pvalue)]
+tab(data.table(`Test` = c(&quot;Causal p &lt; 0.05&quot;, &quot;Causal p &lt; 0.01&quot;, &quot;Causal p &lt; 0.001&quot;, &quot;Causal p below the Bonferroni cutoff&quot;, &quot;Pleiotropy p &lt; 0.05&quot;),
+  Expected = c(&quot;5%&quot;, &quot;1%&quot;, &quot;0.1%&quot;, sprintf(&quot;%.1f tests&quot;, nrow(nn) * cmp$thr), &quot;5%&quot;),
+  Observed = c(sprintf(&quot;%.1f%%&quot;, 100 * nn[, mean(causal_pvalue &lt; 0.05)]), sprintf(&quot;%.2f%%&quot;, 100 * nn[, mean(causal_pvalue &lt; 0.01)]),
+               sprintf(&quot;%.2f%%&quot;, 100 * nn[, mean(causal_pvalue &lt; 0.001)]), sprintf(&quot;%d of %s tests&quot;, nn[, sum(causal_pvalue &lt; cmp$thr)], format(nrow(nn), big.mark = &quot;,&quot;)),
+               sprintf(&quot;%.1f%%&quot;, 100 * nn[, mean(pleiotropy_pvalue &lt; 0.05, na.rm = TRUE)]))))</code></pre>
+<div class="datatables html-widget html-fill-item-overflow-hidden html-fill-item" id="htmlwidget-93928d62269dcef60a51" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-93928d62269dcef60a51">{"x":{"filter":"none","vertical":false,"data":[["Causal p &lt; 0.05","Causal p &lt; 0.01","Causal p &lt; 0.001","Causal p below the Bonferroni cutoff","Pleiotropy p &lt; 0.05"],["5%","1%","0.1%","1.0 tests","5%"],["4.8%","0.85%","0.08%","1 of 19,200 tests","5.1%"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Test<\/th>\n      <th>Expected<\/th>\n      <th>Observed<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","pageLength":50,"ordering":false,"columnDefs":[],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<p>This does not test LD with nearby causal variants, or differences
+between UK Biobank reference LD and the GWAS sample.</p>
+</div>
+</div>
+<div id="how-the-methods-are-compared" class="section level2">
+<h2>How the methods are compared</h2>
+<p>Each method gives a list of genes. A gene counts if any of its Liver
+molecular traits passes:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Liver-only run</th>
+<th>A gene is called if</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M-cTWAS</td>
+<td>Expression, splicing and stability in one joint Liver model (as in
+Fig. 3A, corrected stability weights)</td>
+<td>combined gene PIP &gt; 0.8</td>
+</tr>
+<tr class="even">
+<td>cTWAS</td>
+<td>Three separate Liver runs, one per modality</td>
+<td>gene PIP &gt; 0.8 in any of them</td>
+</tr>
+<tr class="odd">
+<td>coloc</td>
+<td>Per molecular trait</td>
+<td>PP4 &gt; 0.8</td>
+</tr>
+<tr class="even">
+<td>SMR</td>
+<td>Per molecular trait</td>
+<td>p<sub>SMR</sub> &lt; 0.05 / 1055 Liver tests, and p<sub>HEIDI</sub>
+&gt; 0.05</td>
+</tr>
+<tr class="odd">
+<td>PMR-Egger</td>
+<td>Per molecular trait</td>
+<td>causal p &lt; 0.05 / 958 Liver tests</td>
+</tr>
+<tr class="even">
+<td>PMR-Egger + pleiotropy filter</td>
+<td>Same</td>
+<td>also pleiotropy p &gt; 0.05</td>
+</tr>
+<tr class="odd">
+<td>TWAS</td>
+<td>z-scores of the joint Liver run</td>
+<td>Bonferroni over the molecular traits in its fine-mapped regions (the
+manuscript’s rule)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Not fully matched:</strong></p>
+<ul>
+<li>coloc, SMR and PMR-Egger only test traits in regions with a TWAS
+signal in <strong>any</strong> of the 8 tissues, not Liver alone. For
+coloc and SMR, these regions come from the original M-cTWAS run; for
+PMR-Egger, from the corrected rerun.</li>
+<li>M-cTWAS, TWAS and PMR-Egger use corrected stability allele labels.
+The cTWAS results predate that correction. SMR’s stability QTL input
+also has some wrong allele signs, which affects its HEIDI filter but not
+p<sub>SMR</sub>.</li>
+</ul>
+<p><strong>Two measures, as in the manuscript:</strong></p>
+<ul>
+<li><strong>Precision (Fig. 4C).</strong> We use 69 known LDL genes from
+the literature (silver standard) and 1,515 bystander genes within 1 Mb
+of them. Precision = silver-standard genes called / (silver-standard +
+bystander genes called). Other genes are ignored.</li>
+<li><strong>Genes per LD block (Fig. 4D, S16).</strong> The number of
+different genes called in each LD block, among blocks with at least one.
+Several genes in one block often reflect LD rather than several causal
+genes.</li>
+</ul>
+<p><strong>Check.</strong> With all 8 tissues, the same code reproduces
+the manuscript’s five precision values exactly (0.77, 0.52, 0.38, 0.16,
+0.17) and its full TWAS list (4,368 molecular traits).</p>
+</div>
+<div id="figures" class="section level2">
+<h2>Figures</h2>
+<p>Click <strong>Show</strong> above each figure to see how it is drawn.
+Colours follow the manuscript, with teal added for PMR-Egger.</p>
+<pre class="r"><code>L &lt;- V$method
+pal &lt;- setNames(c(&quot;#fb8072&quot;, &quot;#80b1d3&quot;, &quot;#fdb462&quot;, &quot;#bebada&quot;, &quot;#01857a&quot;, &quot;#8dd3c7&quot;, &quot;#b3de69&quot;), L)
+xl  &lt;- c(&quot;M-cTWAS&quot;, &quot;cTWAS&quot;, &quot;coloc&quot;, &quot;SMR&quot;, &quot;PMR-\nEgger&quot;, &quot;PMR-Egger\n+ pleio.\nfilter&quot;, &quot;TWAS&quot;)
+V[, method := factor(method, L)]
+th &lt;- theme_minimal(base_size = 15) +
+  theme(legend.position = &quot;none&quot;, axis.text = element_text(colour = &quot;black&quot;),
+        panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(),
+        panel.grid.major.y = element_line(linetype = &quot;dashed&quot;), axis.text.x = element_text(size = 12))</code></pre>
+<div id="precision-for-ldl-silver-standard-genes-as-fig.-4c"
+class="section level3">
+<h3>Precision for LDL silver-standard genes (as Fig. 4C)</h3>
+<p>Numbers in brackets: silver-standard genes / (silver-standard +
+bystander genes) called.</p>
+<pre class="r"><code>ggplot(V, aes(method, precision, fill = method)) +
+  geom_col(width = 0.65) +
+  geom_text(aes(label = sprintf(&quot;%.2f\n(%d/%d)&quot;, precision, known, known + bystander)), vjust = -0.2, size = 4.2, lineheight = 0.9) +
+  scale_y_continuous(limits = c(0, 1), expand = expansion(c(0, 0.04))) +
+  scale_x_discrete(labels = xl) + scale_fill_manual(values = pal) +
+  labs(x = NULL, y = &quot;Precision&quot;) + th</code></pre>
+<p><img src="figure/revision_pmr_egger_ldl_liver.Rmd/fig-precision-1.png" alt="" width="816" style="display: block; margin: auto;" /></p>
+</div>
+<div id="average-number-of-genes-per-ld-block-as-fig.-4d"
+class="section level3">
+<h3>Average number of genes per LD block (as Fig. 4D)</h3>
+<pre class="r"><code>ggplot(V, aes(method, mean_genes, fill = method)) +
+  geom_col(width = 0.65) +
+  geom_text(aes(label = sprintf(&quot;%.2f&quot;, mean_genes)), vjust = -0.4, size = 4.2) +
+  scale_y_continuous(expand = expansion(c(0, 0.12))) +
+  scale_x_discrete(labels = xl) + scale_fill_manual(values = pal) +
+  labs(x = NULL, y = &quot;Average genes per block&quot;) + th</code></pre>
+<p><img src="figure/revision_pmr_egger_ldl_liver.Rmd/fig-average-1.png" alt="" width="816" style="display: block; margin: auto;" /></p>
+</div>
+<div id="distribution-of-genes-per-ld-block-as-fig.-s16"
+class="section level3">
+<h3>Distribution of genes per LD block (as Fig. S16)</h3>
+<pre class="r"><code>bins &lt;- c(1:5, &quot;6+&quot;)
+d &lt;- as.data.table(fig$per_block)[, bin := ifelse(n &gt; 5, &quot;6+&quot;, as.character(n))][, .N, by = .(method, bin)]
+d &lt;- d[CJ(method = L, bin = bins), on = .(method, bin)][is.na(N), N := 0]
+d[, prop := N / sum(N), by = method][, `:=`(method = factor(method, L), bin = factor(bin, bins))]
+ggplot(d, aes(bin, prop, fill = method)) +
+  geom_col(position = position_dodge(0.85), width = 0.8) +
+  scale_y_continuous(limits = c(0, 1), expand = expansion(c(0, 0.04))) +
+  scale_fill_manual(values = pal, name = NULL) +
+  labs(x = &quot;Number of genes per LD block&quot;, y = &quot;Proportion of LD blocks&quot;) +
+  th + theme(legend.position = &quot;bottom&quot;) + guides(fill = guide_legend(nrow = 2, byrow = TRUE))</code></pre>
+<p><img src="figure/revision_pmr_egger_ldl_liver.Rmd/fig-distribution-1.png" alt="" width="1056" style="display: block; margin: auto;" /></p>
+</div>
+<div id="values" class="section level3">
+<h3>Values</h3>
+<pre class="r"><code>tab(V[, .(Method = method, `Genes called` = n_genes, `Silver standard` = known, Bystander = bystander, Precision = sprintf(&quot;%.2f&quot;, precision),
+          `LD blocks with a gene` = blocks, `Average genes per block` = sprintf(&quot;%.2f&quot;, mean_genes), `Blocks with one gene` = sprintf(&quot;%.0f%%&quot;, 100 * single))])</code></pre>
+<div class="datatables html-widget html-fill-item-overflow-hidden html-fill-item" id="htmlwidget-16707cd634e93674753d" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-16707cd634e93674753d">{"x":{"filter":"none","vertical":false,"data":[["M-cTWAS","cTWAS","coloc","SMR","PMR-Egger","PMR-Egger + pleiotropy filter","TWAS"],[52,59,61,35,147,99,363],[5,6,8,2,6,4,20],[3,4,5,3,32,25,86],["0.62","0.60","0.62","0.40","0.16","0.14","0.19"],[48,54,47,30,69,56,132],["1.08","1.09","1.30","1.17","2.16","1.79","2.77"],["92%","93%","77%","87%","55%","54%","48%"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Method<\/th>\n      <th>Genes called<\/th>\n      <th>Silver standard<\/th>\n      <th>Bystander<\/th>\n      <th>Precision<\/th>\n      <th>LD blocks with a gene<\/th>\n      <th>Average genes per block<\/th>\n      <th>Blocks with one gene<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","pageLength":50,"ordering":false,"columnDefs":[{"className":"dt-right","targets":[1,2,3,5]}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<div id="genes-called-by-each-method" class="section level2">
+<h2>Genes called by each method</h2>
+<pre class="r"><code>g &lt;- dcast(as.data.table(fig$genes), gene_name + class ~ factor(method, L), fun.aggregate = length, value.var = &quot;gene_name&quot;)
+for (m in L) g[, (m) := ifelse(get(m) &gt; 0, &quot;yes&quot;, &quot;&quot;)]
+g[, class := factor(class, c(&quot;silver standard&quot;, &quot;bystander&quot;, &quot;other&quot;))]
+setorder(g, class, gene_name); setnames(g, c(&quot;gene_name&quot;, &quot;class&quot;), c(&quot;Gene&quot;, &quot;Class&quot;))
+datatable(g, rownames = FALSE, filter = &quot;top&quot;, options = list(pageLength = 15, scrollX = TRUE))</code></pre>
+<div class="datatables html-widget html-fill-item-overflow-hidden html-fill-item" id="htmlwidget-37e46cf92521dcbed3f8" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-37e46cf92521dcbed3f8">{"x":{"filter":"top","vertical":false,"filterHTML":"<tr>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"factor\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"width: 100%; display: none;\">\n      <select multiple=\"multiple\" style=\"width: 100%;\" data-options=\"[&quot;silver standard&quot;,&quot;bystander&quot;,&quot;other&quot;]\"><\/select>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n<\/tr>","data":[["ABCA1","ALDH2","ANGPTL3","APOA5","APOB","APOC2","CETP","CYP7A1","FADS1","FADS2","FADS3","KPNB1","LDLR","LIPC","LPA","LPIN3","MYLIP","NPC1L1","PCSK9","PLTP","SORT1","TNKS","ACAD10","ALDH1A2","AMPD2","ANKDD1B","AP1M2","APOC4","ARHGAP9","ATG4C","ATG4D","ATXN2","ATXN7L2","BCL3","BUD13","CARM1","CCDC159","CEACAM19","CLASRP","CLDN23","CYB561D1","DDX56","DHCR24","DMPK","DOCK6","DOCK7","DYNC2LI1","EFCAB13","EMILIN3","EML2","ERP29","FDX2","FEN1","GEMIN7","GSTM1","GSTM4","GSTM5","HECTD4","HGFAC","HOXB5","HOXB6","HOXB7","IGF2R","IGSF23","KANK2","KRI1","LRPPRC","LRRC46","MAPKAPK5","MARK4","MKRN2OS","MYRF","NAA25","NECTIN2","NLRC5","NPEPPS","PDE4A","PLCG1","PLEKHH2","POC5","POLK","PPM1N","PPP1R37","PSMA5","PSRC1","PTGR2","PVR","QTRT1","R3HDM2","RAF1","RGL3","RHCE","RSRP1","RTN2","SH2B3","SLC22A18","SLC22A3","SLC44A2","SMARCA4","SPC24","SYMPK","SYPL2","TAF13","TBKBP1","TMED4","TMEM116","TMEM258","TOP1","TSEN2","TYK2","UBXN2B","USP1","VASP","VIL1","WTAP","YIPF2","ZHX3","ZNF112","ZNF180","ZNF227","ZNF229","ZNF233","ZNF235","ZNF285","ZNF296","ABCA10","ABCA5","ABCA8","ABCF1","ABHD12","ACAD11","ACMSD","ACP6","ACVR1C","ADAMTS13","ADAMTSL2","AGER","AGPAT1","AGPAT5","ALLC","ANKS1A","AP1G1","APOM","ARFRP1","ARMC6","ARPC1A","ARPC1B","ASAP3","ASGR1","ASGR2","ATF6B","ATP1B2","ATP5J2","ATXN1L","BABAM1","BAG6","BCAT2","BMPR2","BORCS8","BRE","BRI3","BTN3A1","C10orf88","C12orf43","C1orf115","C2orf16","C4A","C4B","C5","C5orf56","CA11","CACFD1","CAD","CARF","CCDC93","CENPW","CERS5","CHST4","CLIC1","CMTM6","CMTR2","CNIH4","COBLL1","COL4A3BP","COX14","COX5A","CPN1","CPNE1","CSNK1G3","CTSF","CUZD1","CWF19L1","CYP21A1P","CYP21A2","CYP2A6","CYP3A5","CYP4F12","DCPS","DDA1","DDR1","DDX39B","DDX49","DENND4C","DHODH","DHX38","DIP2B","DMTN","DNAH11","DNAJC13","DPP3","DSE","DXO","EIF2B4","ELOC","ERGIC3","EVI2A","EVI2B","EVI5","EXOC6","FAM160B2","FAM219B","FAM228A","FAM83E","FGF17","FLOT1","FNDC4","FOXRED1","FRK","FUT2","GABBR1","GAS6","GATAD2A","GCKR","GIGYF1","GNMT","GPAM","GPANK1","GPN1","GSK3B","GSN","GTF2H4","HAPLN4","HIST1H2BH","HLA-A","HLA-B","HLA-C","HLA-DQA1","HLA-DQA2","HLA-DQB1","HLA-DQB2","HLA-DRB1","HLA-DRB5","HLA-DRB6","HLA-E","HLA-F","HLA-G","HLA-H","HLA-L","HLA-S","HLA-T","HLX","HMGXB4","HNF1A","HP","HPR","IFT172","IFT20","INHBB","INPP5E","INSIG2","IST1","KAT2A","KDSR","KIAA0100","KIF13B","KLHDC7A","LIMA1","LIME1","LRCH4","LRRC8A","LRRK2","LSM2","MARC1","MARC2","MAU2","MDH2","MEF2B","MICA","MICB","MRPL33","MRPL34","MRPS14","MSH5","MUC3A","MZF1","NADK2","NBEAL1","NDUFA13","NEK8","NELFE","NF1","NFS1","NINL","NOP58","NOTCH4","NPHP3","NPM2","NR1I2","NRBP1","NYNRIN","OCEL1","OSGIN1","PAQR9","PARP10","PARP9","PCMTD2","PDAP1","PDE4C","PDHB","PELI3","PELO","PGS1","PHC1","PHF20","PHLDB3","PIH1D1","PINLYP","PKD1L3","PLCG1-AS1","PLEC","PLEKHA7","PMPCA","POP7","POR","PPCDC","PPM1G","PPP1R18","PPP2R5D","PPP6R2","PPT2","PREB","PRKD2","PRMT6","PROCA1","PSEN1","PSMG1","PSORS1C2","PSTK","PXK","PYGB","RAB2A","RABGAP1L","RAC1","RAD50","RASIP1","RBKS","RBM39","REXO4","RFXANK","RNF5","RP11-505K9.4","RP11-527F13.1","RPAP2","RPP14","RPP21","RPS6","RRBP1","SARM1","SARS","SCAMP2","SCAMP5","SEBOX","SEC16A","SGMS1","SKIV2L","SLC17A1","SLC17A2","SLC17A3","SLC17A4","SLC2A4RG","SLC5A6","SNX1","SNX17","SP4","SPHK2","SPTY2D1","SRRT","ST3GAL4","STAT5B","STK19","STK19B","SUGP1","SULT1C4","SUMO1","SYNJ2BP","TAP2","TAT","TFR2","THOP1","TIRAP","TLCD1","TM6SF2","TMEM161A","TMEM199","TMEM255B","TMEM57","TMEM70","TNPO1","TOM1","TRIM10","TRIM31","TRIM38","TRIM39","TRIM5","TRIM65","TTC39B","UGT1A1","UGT1A10","UGT1A2P","UGT1A3","UGT1A4","UGT1A6","UGT1A8","UGT1A9","UGT2B17","ULK3","UQCC1","USE1","USP53","VARS","VARS2","WBP1L","WDR26","XPNPEP3","XRCC1","YJEFN3","ZDHHC24","ZGPAT","ZNF23","ZNF329","ZNF506","ZNF554","ZNF575","ZNF71","ZNF76","ZNF821"],["silver standard","silver standard","silver standard","silver standard","silver standard","silver standard","silver standard","silver standard","silver standard","silver standard","silver standard","silver standard","silver standard","silver standard","silver standard","silver standard","silver standard","silver standard","silver standard","silver standard","silver standard","silver standard","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","bystander","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other","other"],["","","","","","","","","yes","","","","yes","","","","","","","yes","yes","yes","","","","","","","","","","","","","","","","","","yes","","yes","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","yes","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","yes","","","","","yes","yes","","","","","","yes","","","","","","","","yes","yes","","","","","","","","yes","","","","yes","","yes","","","","","","","","","","","","","","","","","","","yes","","","","","","","yes","","","yes","","","yes","yes","yes","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","yes","","yes","","","","","yes","","","yes","","","","","","","","","","","","","","","","","","","","","","","","","yes","yes","","","yes","","yes","","","yes","","yes","","","","yes","","yes","","","","","","","","","","","","","","yes","yes","","","","","","","","","","","","","","","","","","","yes","","","","yes","","yes","","yes","","","","","","","","","","yes","","","","","","","","","yes","yes","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","yes","","yes","yes","","yes","","","","","","","","","","","","","","","","","","","","","","","","yes","yes","","yes","","","","","","","","","","","","","yes","","","","","","","","","","","","","","","","",""],["","","","","","","","","yes","","","","yes","yes","","","","","","yes","yes","yes","","","","","","","","","","","","","","","","","","yes","","yes","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","yes","","","","","","","","","","","","","","","","","","yes","","","","","","","","","","","","","","yes","","","","","","yes","","","","","","yes","","","","","","","","yes","yes","","","","","","","","yes","","","","yes","","yes","","","","","","","","","","","","","","","","","","","yes","","","","","","","yes","","","yes","","","yes","","yes","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","yes","","yes","","","","","","","","yes","","","","","","","","","","","yes","","","","","","","","","","","","","","yes","yes","","","yes","","yes","","","yes","","yes","yes","","","yes","","yes","","","","","","","","","","","","","","yes","yes","","","","","","","","","","","","","","","","","","","yes","","","","yes","","yes","","yes","","","yes","","","","","","","yes","yes","","","","","","","","yes","yes","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","yes","yes","yes","yes","","yes","","","","","","","","","","yes","","","","","","","","","","","","","","yes","yes","yes","yes","","","","","","","","","","","","","yes","","","yes","","","","","","","","","","","","","",""],["","","","","","","yes","","yes","","yes","yes","","yes","","","","","","yes","yes","yes","","","","","","","","","","","","","","","","","","","","","","","","yes","","yes","","","","","","","","","","","","","","","","","","","yes","","","","","","","","","","","","","","","","","yes","yes","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","yes","","","","","","","","","","","","","","","","","yes","","","","","","","","","","","","yes","","yes","","","","","","","","","","","","","","","","","","","yes","","","","","yes","","yes","","","yes","","","yes","","yes","","","","","","","","","","","","","yes","","","","yes","yes","","","yes","","yes","","","","yes","","","","","","","yes","","","","yes","yes","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","yes","yes","","","","","","","","","yes","","","","","","","","yes","","","","","","","","","","","","","","","yes","","","","","","yes","","","yes","","","yes","","yes","yes","","","","","","yes","","","","","","","","","","","","yes","yes","","","yes","","","","","yes","","","","","","yes","","","","yes","","","","","","","","","","","","","","","","","","","","yes","","","","","","","yes","","","","yes","","yes","","","","","","","","","","","","","yes","","","","","yes","","yes","","","","","","","","","","","","","","","","","","","","","","","","","","","","yes","","","yes","","","yes","","yes","","yes","",""],["","","","","","","","","","","yes","","","yes","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","yes","","","","","","","","","","","","","","","","yes","","","","","","","yes","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","yes","","","","","","yes","","","","","","","","","","","","","","","yes","","","","","","","","","","yes","yes","","","","yes","","","","","","","","","","","yes","","","","","","","yes","","","yes","","yes","","","","","","","","","","","yes","","","","yes","","yes","","","","","","","","","","","","","","","","","","","","yes","","","","","","","yes","","","","","yes","","","","","","","","","","","","","","","","","","","yes","yes","","","","","","yes","","","","","","yes","","","","","","","","","yes","","","","","","","","","","","","","","","","","","","","","","","","yes","","","","","","","","","yes","","","","","","yes","","","","","","","","","","","","","","","","","","","","","","","","yes","","","","","","","yes","yes","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","yes","","","","","","yes","","","yes","","",""],["yes","","","","","yes","","","","","yes","","","yes","yes","","","","yes","","","","","yes","","","","yes","yes","","","","yes","","","","yes","","","","","","","","","yes","","yes","yes","","","","","yes","yes","yes","yes","","","","","","","yes","","yes","yes","yes","","","","","","","","yes","yes","","yes","","","","","","","yes","","","","","yes","yes","yes","","","","yes","","","","yes","","","yes","yes","yes","","","","","yes","","","","yes","","","","yes","","","","","yes","","yes","yes","yes","","yes","yes","","","","","yes","yes","yes","","","yes","","","","yes","","","","","yes","yes","","","","yes","","","yes","","","","yes","yes","yes","yes","","yes","","","","","","","","","","","","","","yes","yes","","","yes","","","yes","yes","","","yes","yes","","","yes","yes","yes","","yes","","yes","","yes","yes","","","yes","","","","yes","","","yes","","","yes","","","","yes","","","yes","yes","yes","","","","yes","","yes","","","","yes","yes","","","","yes","","yes","yes","","yes","","","yes","yes","","","","yes","yes","","","","","","","","yes","","","","","yes","","","yes","","","","","","","","","","","yes","yes","","yes","","yes","yes","","","","","yes","yes","","","yes","","","yes","","yes","","yes","","","","","yes","","","","","yes","","","","yes","","","","","","yes","","","","","","","yes","","yes","yes","","yes","","","","","","","","","yes","","","yes","yes","","","yes","","","","","yes","","yes","","","","","","","","","","","yes","yes","yes","","","yes","yes","yes","yes","yes","yes","","","","","","","yes","","yes","","","","","","yes","yes","yes","","yes","yes","","yes","","","","","","","","yes","","","","","","","","","","","","","","yes","yes","","","","","yes","","","","yes","yes","","","yes","yes","yes","","yes","","yes",""],["yes","","","","","","","","","","","","","yes","yes","","","","yes","","","","","yes","","","","yes","","","","","","","","","yes","","","","","","","","","","","yes","","","","","","yes","yes","yes","yes","","","","","","","yes","","yes","yes","","","","","","","","","yes","yes","","yes","","","","","","","yes","","","","","yes","yes","","","","","yes","","","","yes","","","yes","yes","","","","","","yes","","","","yes","","","","yes","","","","","yes","","","yes","yes","","","yes","","","","","yes","","","","","yes","","","","","","","","","yes","","","","","yes","","","yes","","","","","","yes","","","yes","","","","","","","","","","","","","","yes","yes","","","","","","yes","yes","","","yes","","","","yes","","","","","","yes","","yes","","","","","","","","","","","yes","","","yes","","","","yes","","","yes","yes","","","","","yes","","","","","","","yes","","","","yes","","","yes","","yes","","","yes","","","","","","yes","","","","","","","","yes","","","","","yes","","","yes","","","","","","","","","","","","yes","","yes","","","yes","","","","","yes","yes","","","yes","","","yes","","yes","","","","","","","yes","","","","","yes","","","","yes","","","","","","yes","","","","","","","yes","","yes","yes","","","","","","","","","","","","","","yes","yes","","","yes","","","","","yes","","yes","","","","","","","","","","","","yes","yes","","","","yes","yes","yes","yes","yes","","","","","","","","","yes","","","","","","yes","","yes","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","yes","","","","yes","","","","yes","yes","yes","","yes","","yes",""],["yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","","","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","","yes","yes","yes","yes","","yes","yes","yes","yes","yes","yes","yes","","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","","yes","yes","yes","yes","yes","","yes","","yes","yes","yes","yes","yes","yes","","yes","yes","","","yes","yes","yes","yes","yes","yes","yes","yes","","yes","","yes","yes","yes","yes","yes","yes","","yes","yes","yes","yes","","yes","yes","yes","yes","yes","yes","yes","yes","yes","","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","","yes","yes","yes","","yes","yes","yes","yes","","yes","","","yes","yes","","","yes","","yes","yes","","","yes","yes","yes","yes","yes","yes","yes","","yes","yes","yes","yes","","","yes","yes","yes","","yes","yes","yes","yes","yes","yes","","yes","yes","","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","","yes","yes","yes","","yes","","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","","yes","yes","yes","yes","yes","","yes","yes","yes","","yes","yes","yes","yes","yes","yes","yes","","yes","","yes","","","yes","yes","yes","yes","yes","yes","yes","yes","yes","","yes","yes","","yes","yes","yes","","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","","","yes","yes","","yes","yes","yes","yes","yes","yes","yes","","yes","yes","yes","","","yes","yes","yes","yes","","yes","","yes","","yes","yes","","yes","yes","yes","","yes","","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","","yes","yes","yes","yes","yes","yes","","yes","yes","yes","yes","yes","","yes","yes","","yes","","","yes","yes","yes","yes","yes","yes","yes","","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","","yes","","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","","","yes","yes","yes","","yes","","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","","yes","yes","","yes","","yes","yes","yes","yes","yes","yes","yes","","yes","yes","yes","","","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","yes","","yes","yes","yes","","","yes","yes","yes","","yes","yes","","","yes"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Gene<\/th>\n      <th>Class<\/th>\n      <th>M-cTWAS<\/th>\n      <th>cTWAS<\/th>\n      <th>coloc<\/th>\n      <th>SMR<\/th>\n      <th>PMR-Egger<\/th>\n      <th>PMR-Egger + pleiotropy filter<\/th>\n      <th>TWAS<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":15,"scrollX":true,"columnDefs":[],"order":[],"autoWidth":false,"orderClasses":false,"orderCellsTop":true,"lengthMenu":[10,15,25,50,100]}},"evals":[],"jsHooks":[]}</script>
+</div>
+<div id="pmr-egger-results-for-all-tested-traits"
+class="section level2">
+<h2>PMR-Egger results for all tested traits</h2>
+<pre class="r"><code>s &lt;- smr[, .(omics, molecular_id = probeID, p_SMR, p_HEIDI)]
+p &lt;- merge(pmr, s, by = c(&quot;omics&quot;, &quot;molecular_id&quot;), all.x = TRUE)[order(causal_pvalue)]
+datatable(p[, .(Gene = gene_name, `Molecular trait` = molecular_id, Modality = omics, SNPs = n_snp_used, `Top QTL p` = signif(top_qtl_p, 3),
+                `Causal p` = signif(causal_pvalue, 3), `Pleiotropy p` = signif(pleiotropy_pvalue, 3),
+                `PMR hit` = ifelse(hit, ifelse(hit_f, &quot;yes, passes filter&quot;, &quot;yes, fails filter&quot;), &quot;&quot;),
+                `SMR p` = signif(p_SMR, 3), `HEIDI p` = signif(p_HEIDI, 3))],
+          rownames = FALSE, filter = &quot;top&quot;, options = list(pageLength = 10, scrollX = TRUE))</code></pre>
+<div class="datatables html-widget html-fill-item-overflow-hidden html-fill-item" id="htmlwidget-99e959167faff8d1fc37" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-99e959167faff8d1fc37">{"x":{"filter":"top","vertical":false,"filterHTML":"<tr>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"integer\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"2\" data-max=\"73\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"number\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"0\" data-max=\"0.00779\" data-scale=\"15\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"number\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"0\" data-max=\"1\" data-scale=\"15\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"number\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"5.76e-12\" data-max=\"1\" data-scale=\"14\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"number\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"0\" data-max=\"0.999\" data-scale=\"15\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"number\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"0\" data-max=\"0.989\" data-scale=\"15\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n<\/tr>","data":[["IGSF23","APOC4","IGSF23","APOC2","GEMIN7","PCSK9","LRPPRC","HP","LRPPRC","HP","HP","HP","PLEKHH2","ZNF180","PCSK9","LRPPRC","HP","LRPPRC","HP","HAPLN4","TMEM161A","TMEM161A","LRPPRC","DHODH","PDE4A","LPA","DHX38","ZNF285","DHX38","YJEFN3","DOCK7","ATXN7L2","HLA-DQA1","KRI1","HLA-DRB1","HLA-DRB1","ABCA8","GSTM1","HLA-DQA1","LPA","TMEM161A","REXO4","FADS3","LIPC","SLC22A3","FNDC4","SLC17A3","ZNF329","AGER","GSTM1","ABCA5","GSTM1","NDUFA13","HLA-DQB2","ZNF506","EFCAB13","SLC22A3","SLC17A1","DNAH11","UBXN2B","EFCAB13","EFCAB13","TMEM161A","TBKBP1","SLC17A1","ABCA1","SLC17A1","GSTM4","ST3GAL4","HLA-G","ARMC6","SLC17A1","NOTCH4","RGL3","SLC17A1","SLC17A2","NYNRIN","ST3GAL4","UGT2B17","MARC1","SLC22A3","RSRP1","CSNK1G3","C4A","ZNF506","RGL3","TAT","TMED4","AGPAT1","CCDC159","ZNF76","NPEPPS","NPEPPS","ADAMTSL2","RNF5","ACAD11","SYMPK","C12orf43","TAP2","TIRAP","HLA-DQA1","GPN1","GPN1","STK19","C12orf43","WTAP","C4A","AGPAT1","C12orf43","FLOT1","FLOT1","GSTM1","SLC17A2","BTN3A1","GAS6","TAP2","STK19","TAP2","PXK","RHCE","ASGR2","C4A","SEBOX","CYP21A1P","FOXRED1","GSTM5","DCPS","BMPR2","ALDH1A2","TMEM116","EMILIN3","ANKS1A","FLOT1","GPANK1","GPANK1","PPP1R18","ERGIC3","SLC5A6","GPANK1","NF1","HLA-B","PPCDC","STK19","GPANK1","ATF6B","DDX49","DCPS","INPP5E","ERGIC3","ZNF23","ERGIC3","MARC2","DDR1","HLA-A","CNIH4","POR","ULK3","XRCC1","PARP9","POR","SEC16A","HLA-A","HLA-G","SLC2A4RG","CWF19L1","CPNE1","C1orf115","PDHB","ZNF575","HLA-DQB2","FLOT1","INPP5E","SCAMP5","C10orf88","MICB","SLC17A4","TLCD1","PHLDB3","PARP9","MICB","DXO","CPNE1","CPNE1","CMTR2","BABAM1","RAC1","DXO","CPNE1","EVI5","GPN1","ABHD12","HLA-F","KAT2A","BABAM1","MZF1","FAM228A","TRIM31","GCKR","PSMG1","PYGB","LRRC46","RGL3","CYP4F12","ABCA10","HLA-B","CYP3A5","MDH2","EVI5","PTGR2","TFR2","MUC3A","FAM228A","PMPCA","C4A","MICA","VARS2","NINL","GPN1","COX14","XRCC1","ARHGAP9","CYP3A5","ABHD12","FAM228A","DNASE1L3","LDLRAP1","PCMTD2","BLOC1S2","ARHGAP9","HLA-H","TRIM4","CYP21A2","COX14","OCEL1","CTDNEP1","BTN2A1","MZF1","TMEM91","FKRP","TFR2","BLOC1S2","DAGLB","FAM228A","CYP4F12","CYP3A5","DXO","HLA-DOB","LST1","CLDN7","SPTY2D1","BANF1","NIPSNAP3A","DDX39B","CYP3A5","TMEM255B","CYP4F12","BCKDHA","MAPKAPK5","JUP","MUC3A","MAPKAPK5","PAQR9","TULP2","MAPKAPK5","TFDP2","GSTM3","TCEA3","MAPK14","SLC2A4","DDX39B","FAM160B2","TNN","BANF1","NPM2","FAM20A","PRKD2","MDH2","CNP","HIST1H4H","CYP2D6","HLA-C","UBL7","BLOC1S2","GNMT","YBX2","HLA-DMA","FAM228B","TGFB1","XPNPEP3","EIF5A","ADCY4","TEAD2","CYP3A5","DAXX","NUDT18","PLLP","FAM20A","MLH3","STYXL1","PHYHD1","CYP3A5","BCKDHA","CYP3A5","KAT2A","DAGLB","TMEM233","LAMTOR4","MDH2","ZNF700","ZNF71","CYP3A5","PRKD2","ZNF554","MAPKAPK5","ATP5G1","TCEA3","ARHGAP9","TMEM163","ZNF587","MLH3","SLC2A8","POM121C","EIF5A","ACADS","NIPSNAP3A","ZNF700","SLC22A17","ZNF253","CCHCR1","IRF1","NPHP3","EIF3G","MRPL4","DHRS2","XPNPEP3","STYXL1","ARL17B","ALDH1A2","COQ5","RHOD","HLA-DMA","COX16","UGT1A6","LTBP3","ALDH16A1","CAMK2B","CHST15","RPS6KB2","POLD2","TSFM","AMZ2","MICB","STYXL1","MAST3","TTC9","BBS2","WDR97","PIGV","GFM2","PCOLCE2","DHRS2","TBC1D17","TYK2","NPHP3","NBR1","PROZ","MS4A7","MAN1C1","HACD2","LTBP4","UHRF1BP1","RPS6KB2","ZNF283","ZNF682","XPNPEP3","PHYHD1","SULT1C2","ZNF7","STYXL1","NT5C3B","TSFM","PTRH1","PTGR2","COX16","TMEM255B","COQ6","MYT1","YIPF1","CYP2A6","ZNF410","CALM3","CHKB","PARP15","HLA-DMA","GTF2H1","DHRS2","ADH1C","UGP2","CYP4F11","CORO1B","TCEA3","CORO1B","POMZP3","MIGA2","FAM20A","DBI","ROBO3","CHST15","WDR5B","DBH","ZNF7","ZNF155","SIPA1","ADH1C","NT5C3B","CORO1B","RNASEK","ZNF7","CYP4F12","CYP2B6","DHRS1","ZNF544","RAB1B","FAM20A","UGT1A6","KANSL1","AMH","FPGS","BRCA1","STK17A","PARP10","ACOT2","CYP21A1P","JUP","EZR","ABCA5","ZNF34","ALDH6A1","ZNF552","LRPPRC","DHX16","STAT3","MROH2A","ANKRD13D","MUS81","COL26A1","CYP21A1P","BLOC1S2","ZNF552","FAM163B","ABCA5","UGP2","ZNF512B","DBH","NDUFS4","HEXIM2","ADH1B","ARL17B","MAP1LC3A","SAA1","RPS6KB2","CD276","PITPNC1","MRPS10","PDHB","CTSW","RPP14","MED6","C10orf107","COA1","TFCP2","TFCP2","GATC","NDUFA6","CYP4F11","CIZ1","PHYHD1","ALDH16A1","ABCC2","CORO1B","TRABD","RNF10","COA1","DDX39B","MED6","LRRC8A","HLA-DPB1","CCZ1","STK17A","TAMM41","ZNF491","ALDH6A1","STK17A","ZNF283","RPL12","CYP2B6","VEGFB","SLC2A8","SF3B2","TUBGCP6","RNF10","STK17A","PNMAL1","MED6","NT5C3B","CDK2AP2","XAF1","UQCC2","PEX6","ZC3H3","NPHP3","HLA-DPA1","ZNF552","CPAMD8","POMZP3","AP2A1","SLC22A7","LEMD2","ABCC2","TMEM185B","MEA1","TMEM255B","RBM23","PLEKHH3","DXO","UGT2B28","MAN2C1","IRF3","TMBIM6","VEGFB","UGT1A1","ZNF69","ZNHIT1","SNRPD2","UGT1A1","MRPL43","HLA-C","MEA1","NEIL1","ACOX2","SYS1","SYS1","LRRC37A","COLGALT1","SNX1","CRELD2","RNF10","TM7SF2","ISOC2","KLK11","SAA1","ZNF707","TRPT1","PSME2","SELENOO","DHRS1","FAM32A","DHRS1","LINC00094","DHRS4","EIF6","NSA2","CCHCR1","TOP1MT","ZNF846","PSME2","HMGN4","USP40","GRTP1","ACO2","HEATR4","HEXIM2","TRPT1","GSS","ENTPD5","SNX1","DDX39B","ZNF846","SLC2A8","SELENOO","MRPL43","FCHO1","MT1A","TJAP1","CHD6","ZNF586","CDC16","ZNF544","CRELD2","SAMD10","EIF2AK1","TRPC4AP","OLFM2","EMC9","ASNS","DHRS4","ALG12","CYP4F3","C14orf119","LRPAP1","PPP3CC","ZNF749","COL5A3","TTC32","RNF31","CNIH4","CCZ1","LIPC","RGS19","PABPC1L","ERVK3-1","ZNF436","RPS6KA1","ADH1C","SAA1","RUVBL2","SMIM7","SNAPC4","SAA1","STIP1","HDAC10","LIPC","ACO2","ZNF304","DXO","POP5","RRBP1","ETHE1","UPK3B","ETHE1","RPL7","PRRG2","MS4A7","TCEA3","NT5C3B","TAMM41","DARS","POPDC2","ERVK3-1","GOSR2","TMEM177","DNTTIP1","PTOV1","CDC16","CARD8","TRPT1","CSDC2","CCZ1B","TOP1MT","TOMM34","RUVBL2","MS4A7","CNNM1","RUVBL2","SCRN2","RUVBL2","TOP1MT","PCOLCE2","ENGASE","UPK3B","GATC","CCDC15","ADH1C","CARD8","COL26A1","ZNF846","MEI1","PCK2","ETHE1","PANX2","ZNF737","SNUPN","ICAM3","BBS2","CCZ1","TCEA3","CPT1B","TMEM177","TOP1MT","ZP3","TAMM41","MYO18A","MRPL43","ALDH1A2","ZNF77","RPS18","FPGS","FAM163B","PLA2G4C","CARD8","RPLP0","CYP2D6","VEGFB","GSDMD","DPM2","CEP164","TMPRSS9","RBM23","COA1","NEIL1","HDAC10","ACMSD","DPM2","NR0B2","TONSL","GTF3A","SELENOO","PLEKHH1","CLECL1","P2RX4","CYP2D6","SLC16A13","GDF7","CCDC124","EIF2AK1","ZNF266","CYP2D6","TPD52L1","CRAT","ETHE1","ARL17B","ACOT2","P2RX4","WDR34","SMDT1","EI24","MS4A14","PROCR","CARD8","HLA-DRB1","MEA1","TPD52L1","RGL3","POU5F1","ADH6","MS4A7","ARPC3","APMAP","PXK","CALCOCO2","DHRS4L2","PXK","MMP7","DHRS4","TOP1MT","LIPC","TIMM13","KANSL1","CASP7","HLA-G","ACOT1","SNX9","ZNF211","ISOC2","CYP2D6","FPGS","RUVBL2","POGLUT1","ZNF561","UGT2A1","DHRS1","SMC2","SCRN2","PARP14","ZNF559","OSER1","ALG12","CYP2D6","TTC32","PROZ","VPS29","DBNL","USP36","ACOT2","XPO5","NBR1","GOSR2","DBNL","PLXNB2","MAPK12","SARDH","DACT3","SLC13A5","SYCE2","TCEA3","TCIRG1","ARL17B","GOSR2","CAPN2","C2","KLC4","SLC39A14","KDELR2","SLC6A16","VARS2","SUSD4","ISOC2","NR1H2","RCN3","PPP1R16A","ZC3H3","MMP24-AS1","CDC16","FKBP2","GCDH","ZNF623","PILRB","GLYAT","MAP4K2","HAUS4","TRPC4AP","PLXNB2","PNKP","UGT2B7","GUCA1B","GOSR2","SLC6A1","KAT14","FKBP11","SELENOO","UBE2Q2","VPS29","LMF2","GALNT16","ZNF564","POGLUT1","GTF2I","PYCRL","CALCOCO2","CNGA4","WFDC3","SNUPN","PIP5KL1","PNKP","ACTN1","MRPS10","ENGASE","ADAM10","NAGA","TAMM41","TECTB","PILRB","ZNF846","TRPC4AP","RFPL4AL1","POGLUT1","UPF3A","STEAP3","TAMM41","GCDH","ENGASE","SAA2","CARD8","TMCO3","NR1H2","RNF10","ZNF211","RAB5C","CYP4F12","SLC39A4","SLC2A8","USP36","ZC3H3","SAA2","ABHD4","CRELD2","NEIL1","DACT3","CEACAM21","C12orf76","UBQLNL","DACT3","DAD1","NAPRT","NAGA","POLM","KAT14","KANSL2","TAF8","RPL28","POMP","VARS2","CALCOCO2","ENGASE","NAPRT","MYO18A","NAPRT","ROBO4","STX10","HMGN4","MTIF3","CRAT","ZNF555","DHRS4","RASA3","TBC1D17","CUL7","PILRB","PLXNB2","NRXN2","RBM23","S1PR2","PILRB","ARL17B","RABL2B","ZNF555","RPL28","FUZ","CFL1","GTF2IRD2","AP4M1","SSBP3","GTF3A","TRPC4AP","CARD8","ZNF211","ACTN1","OXA1L","VARS2","UPF3A","POGLUT1","TRABD","ABCC2","IPO4","ITPKC","TCIRG1","FAM26F","DHRS4","PROCR","CPXM2","VARS2","ZC3H3","WDR12","OXA1L","DNM1","SLC44A1","ODF2","TCEA3","PPP6R2","ODF2","VN1R1","STEAP3","ZNF550","AIMP2","RWDD1","TRPC4AP","MAPK12","SYCE3","ACOT2","NOL11","MS4A7","ZNF211","STEAP3","ODF2","SLC2A8","CCZ1B","SPPL2B","PROCR","ZC3H3","CPSF1","ARSA","EMC9","OLFM2","FOXRED1","TBCE","DDX31","NECTIN2","SCO2","PSRC1","MMP27","MAN2C1","SYPL2","NSA2","BRI3","LDHC","NUDT8","MUC3A","CLEC12A","ZNF266","HLA-DQB1","ZNF322","AMIGO1","ARL17A","ZNF749","BTN3A2","ZNF79","HLA-DRB5","SCAMP5","PRMT6","HLA-DMA","HLA-C","ZFP57","C17orf51","HLA-DQA2","LRRC37A2","UGT1A3","RCC1L","MRPL43","MRPL43","MRPL43","TMEM216","BANF1","MRPL11","MRPL11","RND1","RND1","COX14","OS9","OS9","UPF3A","RBM23","DHRS1","COX16","ULK3","ULK3","MAN2C1","MAN2C1","MAN2C1","MT1G","MT1G","HP","TP53I13","TP53I13","ACBD4","KANSL1","ASGR2","ASGR2","ASGR1","ASGR1","TNK1","CYP2A6","IGSF23","ATF5","ATF5","ATF5","TCEA3","NR0B2","CPNE1","CYP2D6","CYP2D6","CYP2D6","CYP2D6","CYP2D6","CRELD2","CRELD2","CRELD2","SPP2","SPP2","SPP2","HINT1","HINT1","HLA-F","HLA-F","HLA-G","HLA-G","HLA-H","HLA-H","HLA-H","HLA-H","HLA-H","HLA-E","HLA-E","HLA-C","HLA-C","HLA-C","HLA-C","HLA-C","HLA-C","HLA-C","HLA-C","HLA-C","CYP21A1P","HLA-DRB5","HLA-DRB5","HLA-DRB1","HLA-DRB1","HLA-DRB1","HLA-DRB1","HLA-DQB1","HLA-DQB1","HLA-DMA","HLA-DMA","CYP3A5","CYP3A5","CYP3A5","CYP3A43","ZDHHC12","ZDHHC12","ZC3H3","MRPL43","ARSA","ARSA","TCP1","TCP1","PILRB","ERGIC3","LSM7","LRPPRC","CCDC58","CCDC58","CCDC58","CCDC58","ALDH16A1","ALDH16A1","ALDH16A1","RPUSD4","RPUSD4","RPUSD4","RPUSD4","LDHC","LDHC","ELP5","ELP5","ELP5","PHLDB3","PHLDB3","PHLDB3","PHLDB3","ZNF707","WRB","WRB","ACOT1","ACOT1","ARL17A","ARL17A","CYP4F2","ZNF749","HLA-DRB1","HLA-DRB5","RNF5","HLA-C","ARL17B","ARL17B","APOC2","UPK3B","TTC4"],["ENSG00000216588.8","ENSG00000267467.3","intron_19_44613991_44623703","ENSG00000234906.grp_1.downstream.ENST00000592257","ENSG00000142252.10","intron_1_55042089_55043843","ENSG00000138095.grp_2.downstream.ENST00000682612","intron_16_72057466_72058254","intron_2_43894629_43896419","intron_16_72074385_72075145","intron_16_72059188_72060112","intron_16_72058355_72059114","ENSG00000152527.13","ENSG00000167384.10","intron_1_55040044_55043843","ENSG00000138095.grp_1.downstream.ENST00000447246","intron_16_72057466_72059143","intron_2_43942803_43943687","intron_16_72058355_72075145","ENSG00000187664","ENSG00000064545.grp_1.downstream.ENST00000587583","ENSG00000064545.grp_1.downstream.ENST00000450333","ENSG00000138095.grp_2.downstream.ENST00000683623","intron_16_72017106_72020402","ENSG00000065989.15","ENSG00000198670.11","ENSG00000140829.grp_1.downstream.ENST00000567142","ENSG00000267508.5","ENSG00000140829.grp_1.downstream.ENST00000566794","ENSG00000250067.11","ENSG00000116641.grp_2.downstream.ENST00000404627","ENSG00000162650.16","ENSG00000196735","ENSG00000129347.19","ENSG00000196126.11","intron_6_32581838_32584109","intron_17_68887506_68891489","intron_1_109690366_109690454","intron_6_32642784_32642952","intron_6_160578704_160585046","ENSG00000064545.grp_2.downstream.ENST00000587583","ENSG00000148300.11","ENSG00000221968.8","ENSG00000166035.10","intron_6_160443742_160447719","intron_2_27492478_27493389","ENSG00000124564.17","ENSG00000181894.14","ENSG00000204305.13","ENSG00000134184.12","intron_17_69287751_69289177","intron_1_109690564_109693206","ENSG00000186010","ENSG00000232629.8","ENSG00000081665.grp_2.downstream.ENST00000545006","ENSG00000178852.15","ENSG00000146477.5","ENSG00000124568.10","ENSG00000105877.17","ENSG00000215114.8","intron_17_47345098_47370437","ENSG00000178852","ENSG00000064545.grp_2.downstream.ENST00000587406","ENSG00000198933.9","ENSG00000124568.grp_2.downstream.ENST00000476801","intron_9_104858698_104861679","ENSG00000124568.grp_1.downstream.ENST00000476801","ENSG00000168765.16","ENSG00000110080","ENSG00000204632.11","intron_19_19055928_19057393","ENSG00000124568.grp_1.downstream.ENST00000244527","ENSG00000204301.6","ENSG00000205517.grp_2.downstream.ENST00000566153","ENSG00000124568.grp_2.downstream.ENST00000244527","intron_6_25913451_25914545","ENSG00000205978.5","intron_11_126408194_126408307","ENSG00000197888.2","intron_1_220794355_220796643","ENSG00000146477","intron_1_25247029_25247309","ENSG00000151292.17","intron_6_31994707_31994952","ENSG00000081665.13","ENSG00000205517.grp_1.downstream.ENST00000562663","intron_16_71573606_71575922","intron_7_44579628_44581449","ENSG00000204310","intron_19_11349083_11349654","ENSG00000065029.14","ENSG00000141279.grp_1.downstream.ENST00000677120","ENSG00000141279.grp_2.downstream.ENST00000677120","intron_9_133570507_133573843","ENSG00000204308.7","intron_3_132605205_132606865","ENSG00000125755.18","ENSG00000157895.grp_2.downstream.ENST00000537817","ENSG00000204267.grp_1.downstream.ENST00000652259","ENSG00000150455.grp_1.downstream.ENST00000392678","intron_6_32642253_32642610","ENSG00000198522.grp_1.downstream.ENST00000481754","ENSG00000198522.grp_2.downstream.ENST00000481754","ENSG00000204344","ENSG00000157895.grp_2.downstream.ENST00000445832","ENSG00000146457.14","intron_6_31994707_32027417","ENSG00000204310.12","ENSG00000157895.grp_1.downstream.ENST00000445832","intron_6_30730727_30730919","intron_6_30730818_30730919","ENSG00000134184.grp_1.downstream.ENST00000309851","intron_6_25913451_25915736","ENSG00000026950.16","ENSG00000183087.14","ENSG00000204267.13","intron_6_32013286_32013392","ENSG00000204267.grp_1.downstream.ENST00000374897","ENSG00000168297.15","ENSG00000188672.17","intron_17_7108888_7114117","ENSG00000244731.7","ENSG00000274529.5","intron_6_32040205_32040406","ENSG00000110074","ENSG00000134201.10","intron_11_126330436_126331405","ENSG00000204217.13","intron_15_58280484_58282925","ENSG00000198270.12","ENSG00000183798.4","intron_6_35060253_35078558","ENSG00000137312","ENSG00000204438.grp_2.downstream.ENST00000375906","ENSG00000204438.grp_2.downstream.ENST00000375893","ENSG00000146112.11","intron_20_35542941_35543661","intron_2_27207790_27211467","ENSG00000204438.grp_1.downstream.ENST00000375893","ENSG00000196712.17","ENSG00000234745.10","ENSG00000138621.11","intron_6_31980548_31980654","ENSG00000204438.grp_1.downstream.ENST00000375896","ENSG00000213676.10","intron_19_18924979_18926303","intron_11_126327963_126330194","intron_9_136432583_136432956","intron_20_35542941_35547412","ENSG00000167377.17","intron_20_35542941_35543658","ENSG00000117791.15","ENSG00000204580.13","ENSG00000206503.12","ENSG00000143771.11","intron_7_75981606_75982224","ENSG00000140474.12","intron_19_43546727_43546884","intron_3_122556121_122558329","ENSG00000127948","ENSG00000148396.18","ENSG00000206503","intron_6_30261479_30261587","ENSG00000125520.13","ENSG00000095485.16","intron_20_35627413_35628444","ENSG00000162817.6","ENSG00000168291.grp_1.downstream.ENST00000485460","ENSG00000176472.10","ENSG00000232629.grp_1.downstream.ENST00000427449","intron_6_30740798_30741190","intron_9_136432586_136432956","ENSG00000198794","ENSG00000119965","intron_6_31410797_31411072","ENSG00000146039.10","intron_17_28724893_28725304","intron_19_43497876_43501734","intron_3_122556121_122558434","intron_6_31412225_31412325","intron_6_31970024_31970109","intron_20_35626381_35626735","ENSG00000214078","ENSG00000180917.17","intron_19_17267527_17268794","ENSG00000136238","intron_6_31970203_31970343","ENSG00000214078.12","ENSG00000067208.14","ENSG00000198522.grp_1.downstream.ENST00000424214","intron_20_25295030_25302219","ENSG00000204642","intron_17_42114604_42114892","intron_19_17267527_17268756","intron_19_58563504_58569277","intron_2_24164335_24167627","ENSG00000204616.10","intron_2_27498797_27499397","ENSG00000183527.11","ENSG00000100994","ENSG00000141294.9","intron_19_11405231_11406419","intron_19_15680519_15682389","intron_17_69179008_69182153","ENSG00000234745","ENSG00000106258.grp_1.downstream.ENST00000222982","intron_7_76048226_76048576","ENSG00000067208","intron_14_73851943_73858816","intron_7_100627491_100627577","intron_7_100963266_100964695","ENSG00000186453.12","ENSG00000165688.11","ENSG00000244731","ENSG00000204520.12","intron_6_30924560_30925544","intron_20_25510740_25512834","ENSG00000198522.grp_2.downstream.ENST00000424214","intron_12_50112301_50120036","ENSG00000073050.11","intron_12_57475615_57475833","intron_7_99652779_99660116","ENSG00000100997","intron_2_24164335_24169356","intron_3_58204881_58208218","ENSG00000157978","ENSG00000203880.11","ENSG00000196072.grp_1.downstream.ENST00000370372","intron_12_57475615_57475776","intron_6_29888224_29888467","ENSG00000146833.15","ENSG00000231852.6","intron_12_50118552_50120036","ENSG00000099330.8","ENSG00000175826","intron_6_26463525_26465185","ENSG00000099326","ENSG00000142046.14","ENSG00000181027.10","ENSG00000106327.12","ENSG00000196072.11","intron_7_6413034_6416627","intron_2_24167683_24169356","intron_19_15682109_15682389","intron_7_99660373_99660499","ENSG00000204348.9","ENSG00000241106.6","intron_6_31587733_31587944","ENSG00000181885.18","ENSG00000179119.14","intron_11_66002835_66003235","ENSG00000136783","intron_6_31540534_31541950","intron_7_99652779_99660499","intron_13_113801812_113804885","intron_19_15680519_15681964","intron_19_41423169_41424502","ENSG00000089022.grp_1.downstream.ENST00000551404","ENSG00000173801.16","intron_7_100949685_100951841","ENSG00000089022.grp_2.downstream.ENST00000550735","ENSG00000188582.8","ENSG00000104804.7","ENSG00000089022.grp_2.downstream.ENST00000551404","ENSG00000114126.17","ENSG00000134202.10","intron_1_23408726_23417249","intron_6_36028273_36052699","ENSG00000181856.14","intron_6_31540664_31541950","ENSG00000158863.21","ENSG00000120332.15","ENSG00000175334","ENSG00000158806.13","intron_17_68540958_68541985","intron_19_46681748_46689537","ENSG00000146701.grp_1.downstream.ENST00000432020","ENSG00000173786.16","ENSG00000158406.4","ENSG00000100197.20","intron_6_31354665_31355107","ENSG00000138629.15","ENSG00000196072.grp_2.downstream.ENST00000370372","ENSG00000124713.5","ENSG00000006047.12","ENSG00000204257","ENSG00000219626.8","ENSG00000105329.9","intron_22_40860793_40861618","ENSG00000132507.17","intron_14_24321821_24322066","intron_19_49347363_49348703","intron_7_99665314_99666713","ENSG00000204209.11","ENSG00000275074.1","ENSG00000102934.9","intron_17_68541495_68541985","ENSG00000119684","ENSG00000127952.16","intron_9_128940497_128941445","intron_7_99665314_99666601","intron_19_41423169_41424438","intron_7_99666689_99666952","intron_17_42114604_42114954","ENSG00000164535.14","ENSG00000224982.3","ENSG00000188186","ENSG00000146701.grp_1.downstream.ENST00000443006","intron_19_11947574_11948276","ENSG00000197951.8","intron_7_99666810_99666952","ENSG00000105287.12","ENSG00000172006.11","ENSG00000089022.grp_1.downstream.ENST00000550735","ENSG00000159199","intron_1_23397955_23408664","ENSG00000123329.17","ENSG00000152128.13","ENSG00000198466","intron_14_75038412_75041615","intron_9_127402753_127403738","ENSG00000272391.5","ENSG00000132507","ENSG00000122971","ENSG00000136783.9","intron_19_11947307_11947514","ENSG00000092096.16","ENSG00000256771","ENSG00000204536","ENSG00000125347.grp_2.downstream.ENST00000405885","intron_3_132718117_132718994","intron_19_10117188_10118668","ENSG00000105364.13","ENSG00000100867.14","intron_22_40857245_40861618","ENSG00000127952","ENSG00000228696.grp_1.downstream.ENST00000656849","intron_15_58214310_58225614","ENSG00000110871.14","intron_11_67066847_67071435","intron_6_32950803_32952949","ENSG00000133983.14","intron_2_233719687_233767034","ENSG00000168056.15","intron_19_49461800_49462570","ENSG00000058404.19","ENSG00000182022.grp_1.downstream.ENST00000628426","ENSG00000175634","intron_7_44122282_44123511","intron_12_57783283_57786163","ENSG00000196704.11","ENSG00000204516.9","intron_7_75996599_76000890","intron_19_18110741_18121685","ENSG00000133985.2","ENSG00000125124.11","ENSG00000179698.13","intron_1_26787989_26790759","ENSG00000164347","ENSG00000163710.7","intron_14_23636772_23638066","intron_19_49881475_49882041","ENSG00000105397.13","intron_3_132716909_132718994","intron_17_43125770_43131208","ENSG00000126231.13","intron_11_60383288_60386717","ENSG00000117643.14","intron_3_123582329_123584873","intron_19_40608603_40609530","ENSG00000065060.16","intron_11_67433042_67433126","ENSG00000167637.16","ENSG00000197124.11","intron_22_40857245_40868999","intron_9_128937778_128941445","ENSG00000198203.9","ENSG00000147789.grp_2.downstream.ENST00000532382","intron_7_76001002_76003758","intron_17_41835272_41835588","ENSG00000123297.17","ENSG00000187024.13","ENSG00000140043.11","intron_14_70353252_70359519","intron_13_113803332_113804885","ENSG00000119723","ENSG00000196132.11","intron_1_53878402_53878642","intron_19_40844419_40844631","intron_14_73921105_73923395","ENSG00000160014.16","ENSG00000100288.19","intron_3_122621611_122632086","intron_6_32949399_32949611","ENSG00000110768.11","intron_14_23639895_23641666","ENSG00000248144.5","intron_2_63842204_63842539","ENSG00000171903.grp_1.downstream.ENST00000248041","ENSG00000172725.grp_2.downstream.ENST00000341356","intron_1_23387419_23393879","ENSG00000172725.grp_1.downstream.ENST00000341356","intron_7_76618300_76625522","intron_9_129036681_129040452","intron_17_68542165_68543629","ENSG00000155368","ENSG00000154134.14","ENSG00000182022.17","ENSG00000196981.3","ENSG00000123454","ENSG00000147789.grp_1.downstream.ENST00000528130","ENSG00000204920.10","ENSG00000213445","intron_4_99351132_99352658","intron_17_41835272_41835859","ENSG00000172725.grp_2.downstream.ENST00000393893","ENSG00000219200.grp_1.downstream.ENST00000548577","ENSG00000147789.grp_2.downstream.ENST00000528130","ENSG00000186204.14","intron_19_41012485_41012973","intron_14_24291625_24292184","ENSG00000198131.grp_2.downstream.ENST00000599227","ENSG00000174903","intron_17_68540723_68540849","intron_2_233761151_233767034","ENSG00000120071","ENSG00000104899.7","intron_9_127813107_127813195","ENSG00000012048.20","ENSG00000164543.grp_2.downstream.ENST00000462448","ENSG00000178685","intron_14_73574407_73574908","intron_6_32038811_32039094","ENSG00000173801","ENSG00000092820.17","ENSG00000154265.grp_2.downstream.ENST00000392676","ENSG00000196378.11","ENSG00000119711.grp_1.downstream.ENST00000553458","ENSG00000178935.grp_1.downstream.ENST00000594473","intron_2_43894629_43899219","ENSG00000204560.9","ENSG00000168610","intron_2_233822283_233828630","ENSG00000172932.14","intron_11_65865894_65865986","ENSG00000160963","intron_6_32007470_32007671","ENSG00000196072.grp_1.downstream.ENST00000441611","ENSG00000178935.grp_1.downstream.ENST00000391701","ENSG00000196990.8","ENSG00000154265.grp_2.downstream.ENST00000588877","intron_2_63842599_63856306","ENSG00000196700.8","ENSG00000123454.10","intron_5_53646405_53683118","intron_17_45137988_45143443","ENSG00000196616","ENSG00000228696.grp_2.downstream.ENST00000575698","ENSG00000101460.12","intron_11_18266443_18266884","ENSG00000175634.14","ENSG00000103855.17","ENSG00000154217.14","ENSG00000048544","ENSG00000168291.12","ENSG00000172543.7","ENSG00000163684.11","ENSG00000133997.grp_2.downstream.ENST00000440435","ENSG00000183346.6","intron_7_43650712_43729429","ENSG00000135457.grp_1.downstream.ENST00000549867","ENSG00000135457.grp_1.downstream.ENST00000257915","ENSG00000257218","ENSG00000184983.9","ENSG00000171903.grp_1.downstream.ENST00000591841","ENSG00000148337.20","intron_9_128937944_128940369","ENSG00000161618.grp_1.downstream.ENST00000540132","intron_10_99782877_99784608","ENSG00000172725.grp_1.downstream.ENST00000393893","ENSG00000170638.9","ENSG00000022840.grp_2.downstream.ENST00000539486","intron_7_43648652_43729429","intron_6_31538855_31539147","ENSG00000133997.grp_2.downstream.ENST00000430055","ENSG00000136802","intron_6_33080935_33084950","ENSG00000122674","ENSG00000164543.grp_1.downstream.ENST00000462448","ENSG00000144559.10","ENSG00000177599.grp_2.downstream.ENST00000479762","ENSG00000119711.grp_1.downstream.ENST00000350259","ENSG00000164543.grp_1.downstream.ENST00000648544","ENSG00000167637.grp_1.downstream.ENST00000618787","ENSG00000197958.12","intron_19_41012485_41012816","intron_11_64236327_64237187","ENSG00000136856.17","ENSG00000087365.15","intron_22_50227077_50227907","ENSG00000022840.grp_1.downstream.ENST00000539486","ENSG00000164543.grp_2.downstream.ENST00000648544","ENSG00000182013.17","ENSG00000133997.grp_1.downstream.ENST00000430055","intron_17_41827626_41830801","ENSG00000167797.7","intron_17_6759718_6760406","ENSG00000137288","ENSG00000124587.13","intron_8_143507899_143536257","ENSG00000113971.19","intron_6_33069886_33073471","intron_19_57809103_57813294","ENSG00000160111.12","ENSG00000146707.14","ENSG00000196961.12","intron_6_43301258_43301583","ENSG00000161904.11","intron_10_99830433_99831611","ENSG00000226479.3","intron_6_43013389_43013786","ENSG00000184497","intron_14_22905659_22906195","intron_17_42668303_42668690","intron_6_31970378_31970606","intron_4_69418105_69418946","ENSG00000140400","intron_19_49664846_49665672","ENSG00000139644.grp_1.downstream.ENST00000548809","intron_11_64237222_64237420","ENSG00000241635.grp_1.downstream.ENST00000360418","intron_19_11887986_11903573","ENSG00000106400","ENSG00000125743","ENSG00000241635.grp_1.downstream.ENST00000305208","intron_10_100983817_100983948","intron_6_31269525_31269966","intron_6_43013389_43013898","ENSG00000140398.grp_1.downstream.ENST00000564500","intron_3_58528956_58531251","ENSG00000204070.grp_1.downstream.ENST00000243918","ENSG00000204070.grp_1.downstream.ENST00000372727","ENSG00000176681.14","ENSG00000130309.10","intron_15_64112684_64118117","intron_22_49921761_49922297","ENSG00000022840.grp_2.downstream.ENST00000413266","intron_11_65115081_65115314","intron_19_55456489_55457092","ENSG00000167757.13","ENSG00000173432","ENSG00000181135.grp_1.downstream.ENST00000532158","intron_11_64225580_64225786","intron_14_24145772_24146208","ENSG00000073169.13","intron_14_24291219_24291556","intron_19_16185765_16190887","ENSG00000157379.13","ENSG00000235106.9","ENSG00000157326.18","intron_20_35280118_35284176","intron_5_74772421_74773868","intron_6_31151122_31156731","intron_8_143309543_143310068","ENSG00000196605.grp_2.downstream.ENST00000587650","intron_14_24146240_24146534","ENSG00000182952.4","ENSG00000085982.13","ENSG00000139835.13","intron_22_41515917_41517527","ENSG00000187105.8","intron_17_45137988_45139021","ENSG00000149743.grp_2.downstream.ENST00000544286","ENSG00000100983","ENSG00000187097.12","intron_15_64126220_64127174","intron_6_31538939_31539147","ENSG00000196605.grp_2.downstream.ENST00000588267","intron_9_127405565_127407436","intron_22_50210911_50212468","intron_10_100986975_100987090","intron_19_17733428_17734273","intron_16_56638766_56639859","ENSG00000137221.14","ENSG00000124177","ENSG00000083828.15","intron_13_114263014_114265150","intron_19_58246794_58274366","intron_22_49923317_49924360","ENSG00000130590","ENSG00000086232.grp_1.downstream.ENST00000199389","intron_20_35021332_35035123","ENSG00000105088","ENSG00000100908","ENSG00000070669.16","intron_14_23960003_23965762","ENSG00000182858","ENSG00000186529.15","ENSG00000179933","ENSG00000163956","intron_8_22475624_22477647","intron_19_57435593_57438102","ENSG00000080573.6","ENSG00000183891","intron_14_24151992_24155157","intron_1_224360563_224365879","ENSG00000122674.11","intron_15_58565484_58568716","ENSG00000171700.13","ENSG00000101104","ENSG00000142396.grp_1.downstream.ENST00000413518","ENSG00000125945.14","ENSG00000117676.13","intron_4_99347846_99352658","intron_11_18266296_18266884","ENSG00000183207.13","ENSG00000214046.grp_1.downstream.ENST00000487416","ENSG00000165684","intron_11_18269333_18269717","intron_11_64186270_64193078","ENSG00000100429.grp_1.downstream.ENST00000448072","intron_15_58563723_58565179","intron_22_41515917_41517297","ENSG00000131845.14","intron_6_31970478_31970606","intron_12_120579923_120580996","intron_20_17625602_17627348","ENSG00000105755.7","ENSG00000243566.grp_1.downstream.ENST00000334348","ENSG00000105755.grp_1.downstream.ENST00000292147","intron_8_73292797_73293599","intron_19_49583304_49583542","ENSG00000166927.grp_2.downstream.ENST00000530234","intron_1_23381531_23384346","intron_17_41825657_41828790","intron_3_11807895_11808335","ENSG00000115866.grp_1.downstream.ENST00000264161","ENSG00000121577.13","ENSG00000142396.grp_1.downstream.ENST00000427361","ENSG00000108433.grp_1.downstream.ENST00000393456","ENSG00000144120.12","ENSG00000101457.12","intron_19_49850955_49854406","intron_13_114263014_114272184","ENSG00000105483.grp_1.downstream.ENST00000519940","intron_11_64225580_64226050","ENSG00000172346.14","intron_7_6812063_6812976","ENSG00000184428","ENSG00000025772.7","ENSG00000183207.grp_2.downstream.ENST00000595090","ENSG00000166927.grp_2.downstream.ENST00000358246","ENSG00000119946.10","ENSG00000183207.grp_2.downstream.ENST00000596247","ENSG00000141295.13","ENSG00000183207.grp_1.downstream.ENST00000595090","intron_8_143310217_143315727","intron_3_142848472_142887669","ENSG00000167280.16","ENSG00000243566.6","ENSG00000257218.5","ENSG00000149548","intron_4_99347846_99351013","ENSG00000105483.grp_1.downstream.ENST00000518622","ENSG00000160963.13","ENSG00000196605.grp_1.downstream.ENST00000397902","ENSG00000167077.12","intron_14_24103255_24103842","ENSG00000105755.grp_1.downstream.ENST00000600651","intron_22_50190648_50193027","ENSG00000237440.8","intron_15_75598681_75601138","ENSG00000076662","ENSG00000125124.grp_2.downstream.ENST00000683875","intron_7_5905269_5910035","ENSG00000204219","ENSG00000205560.12","intron_2_119679276_119685658","intron_8_143320120_143321201","ENSG00000188372.14","intron_3_11807895_11809517","intron_17_29117905_29118045","intron_10_100987196_100987313","intron_15_58257555_58258142","ENSG00000175691.8","ENSG00000231500.6","intron_9_127817343_127818311","ENSG00000196990","ENSG00000105499.13","ENSG00000105483.grp_2.downstream.ENST00000519940","ENSG00000089157","intron_22_42127983_42128174","ENSG00000173511","ENSG00000104518","intron_9_127935314_127936553","ENSG00000110274.15","ENSG00000178297.12","intron_14_22905246_22905336","ENSG00000106603","intron_15_75351376_75352111","ENSG00000100429.grp_1.downstream.ENST00000415993","intron_2_134838739_134845233","intron_9_127935780_127936553","intron_1_26912086_26913409","ENSG00000160949","intron_13_27427192_27429172","intron_22_50210911_50215717","ENSG00000054690.13","ENSG00000184293.7","ENSG00000135124","intron_22_42128050_42128174","ENSG00000174327","ENSG00000143869","intron_19_17936579_17942656","ENSG00000086232.grp_1.downstream.ENST00000422786","intron_19_9434859_9435108","ENSG00000100197","intron_6_125154532_125220078","ENSG00000095321","ENSG00000105755.grp_2.downstream.ENST00000594342","ENSG00000228696.grp_2.downstream.ENST00000572991","intron_14_73573590_73574286","intron_12_121232676_121232997","intron_9_128635175_128635658","ENSG00000183172.8","intron_11_125569573_125572458","ENSG00000166928.10","intron_20_35176446_35176698","ENSG00000105483.grp_2.downstream.ENST00000518622","intron_6_32584378_32589643","ENSG00000124733.3","intron_6_125153970_125220078","ENSG00000205517.12","ENSG00000204531.17","intron_4_99205063_99208668","intron_11_60383288_60385088","ENSG00000111229","ENSG00000101474.11","ENSG00000168297.grp_2.downstream.ENST00000484288","intron_17_48848455_48849252","intron_14_23995133_24004337","ENSG00000168297.grp_1.downstream.ENST00000484288","ENSG00000137673.8","ENSG00000157326.grp_1.downstream.ENST00000397075","intron_8_143318086_143321201","intron_15_58563723_58568716","ENSG00000099800.7","ENSG00000120071.13","ENSG00000165806.19","intron_6_29944397_29944500","ENSG00000184227.7","intron_6_157940974_157942791","intron_19_57634755_57640704","intron_19_55456489_55461512","intron_22_42128944_42129738","intron_9_127811011_127813195","ENSG00000183207.grp_1.downstream.ENST00000596247","intron_3_119491574_119492282","ENSG00000171469.10","ENSG00000173610.12","ENSG00000157379","ENSG00000136824.18","ENSG00000141295","ENSG00000173193.13","ENSG00000188321.13","intron_20_44203074_44206881","ENSG00000182858.13","intron_22_42127634_42127842","ENSG00000183891.5","ENSG00000126231","ENSG00000111237.grp_2.downstream.ENST00000549970","ENSG00000136279.grp_1.downstream.ENST00000458579","intron_17_78787658_78796317","ENSG00000119673.14","ENSG00000124571","intron_17_43131270_43132599","ENSG00000108433.grp_2.downstream.ENST00000638579","ENSG00000136279.grp_2.downstream.ENST00000458579","intron_22_50275963_50276629","ENSG00000188130.grp_2.downstream.ENST00000497036","intron_9_133666870_133670584","ENSG00000197380.grp_1.downstream.ENST00000410105","intron_17_6687836_6690779","ENSG00000161860.7","intron_1_23381474_23384346","intron_11_68043653_68043798","ENSG00000228696.grp_1.downstream.ENST00000572991","ENSG00000108433.grp_2.downstream.ENST00000638219","intron_1_223772239_223774834","intron_6_31927798_31933610","intron_6_43070865_43071275","intron_8_22379514_22390730","ENSG00000136240.grp_1.downstream.ENST00000258739","ENSG00000063127","intron_6_30922241_30922382","ENSG00000143502.14","intron_19_55457212_55461512","ENSG00000131408.grp_1.downstream.ENST00000599105","intron_19_49538754_49539119","intron_8_144497453_144498770","intron_8_143441120_143465717","ENSG00000126005.16","ENSG00000130177.14","ENSG00000173486.12","intron_19_12897863_12899700","ENSG00000183309.11","intron_7_100358366_100358933","intron_11_58715423_58717935","intron_11_64796713_64796809","ENSG00000092036.18","intron_20_35004364_35004458","intron_22_50276188_50276629","intron_19_49866445_49867054","intron_4_69108322_69112457","ENSG00000112599.8","ENSG00000108433.16","intron_3_11014184_11015672","intron_20_18159265_18161823","ENSG00000134285.10","intron_22_50212684_50215717","ENSG00000140367.11","ENSG00000111237.grp_1.downstream.ENST00000549970","ENSG00000100258","ENSG00000100626","ENSG00000249709","intron_3_119491574_119491763","ENSG00000263001.5","ENSG00000104524","intron_17_48849377_48851089","ENSG00000132259.12","ENSG00000124116.18","ENSG00000169371.grp_1.downstream.ENST00000568078","ENSG00000167103.11","intron_19_49866528_49867054","intron_14_68925672_68978952","ENSG00000048544.5","intron_17_79082063_79083020","intron_15_58646204_58665097","ENSG00000198951.grp_1.downstream.ENST00000403363","intron_3_11844211_11846502","ENSG00000119913.4","intron_7_100367164_100367349","ENSG00000196605.7","intron_20_35009178_35010187","ENSG00000229292.1","ENSG00000163389","intron_13_114299000_114301731","intron_2_119231034_119245489","intron_3_11808583_11809517","intron_19_12897863_12899468","intron_17_79082877_79083020","intron_11_18112755_18245910","ENSG00000105483.grp_1.downstream.ENST00000520153","ENSG00000150403.17","ENSG00000131408.grp_2.downstream.ENST00000599105","ENSG00000022840.grp_1.downstream.ENST00000413266","ENSG00000121417.grp_2.downstream.ENST00000541072","ENSG00000108774","intron_19_15678329_15680244","ENSG00000147804.9","ENSG00000136856.grp_1.downstream.ENST00000477027","ENSG00000055483","intron_8_143539320_143541376","intron_11_18245515_18245910","ENSG00000100439.10","ENSG00000184164.14","intron_15_75349339_75351301","ENSG00000197380.grp_2.downstream.ENST00000391916","ENSG00000007129.17","ENSG00000174456.13","ENSG00000175518.6","ENSG00000197380.grp_2.downstream.ENST00000410105","intron_14_22565137_22588947","intron_8_143575345_143575423","ENSG00000198951.grp_1.downstream.ENST00000396398","ENSG00000122678.16","intron_20_18159265_18161820","ENSG00000139620.12","ENSG00000137413.grp_1.downstream.ENST00000472818","ENSG00000108107.14","ENSG00000132963","intron_6_30922554_30922706","ENSG00000136436","ENSG00000167280","intron_8_143574900_143574986","ENSG00000196535.15","ENSG00000147813","intron_11_124887213_124887358","ENSG00000104915.14","ENSG00000182952","intron_13_27435893_27437116","intron_9_129108077_129108408","ENSG00000186300.grp_1.downstream.ENST00000591539","intron_14_23965983_23966283","ENSG00000185989.10","intron_19_49882892_49883651","ENSG00000044090.8","intron_7_100358366_100358690","intron_22_50275963_50276134","ENSG00000110076.18","intron_14_22905453_22905606","ENSG00000267534.2","intron_7_100358366_100358899","ENSG00000228696.grp_2.downstream.ENST00000434041","ENSG00000079974.17","ENSG00000186300.grp_1.downstream.ENST00000585966","ENSG00000108107","intron_19_49811467_49811631","ENSG00000172757","ENSG00000196275.13","ENSG00000221838.9","intron_1_54257186_54281438","intron_13_27427192_27429870","intron_20_35013066_35016008","ENSG00000105483.grp_2.downstream.ENST00000520153","ENSG00000121417.grp_1.downstream.ENST00000541072","intron_14_68925672_68937798","ENSG00000155463.grp_1.downstream.ENST00000358043","ENSG00000137411.16","ENSG00000169062","ENSG00000163389.10","intron_22_50198515_50199116","intron_10_99807521_99808083","intron_14_24182403_24182792","ENSG00000086544.2","intron_11_68043653_68043814","ENSG00000188820.12","intron_14_23960003_23967211","ENSG00000101000.grp_1.downstream.ENST00000216968","ENSG00000121898.12","intron_6_30922241_30922450","intron_8_143475585_143507746","intron_2_202884535_202892617","ENSG00000155463.grp_1.downstream.ENST00000285848","ENSG00000106976.20","ENSG00000070214.grp_1.downstream.ENST00000374724","ENSG00000136811.grp_2.downstream.ENST00000497812","intron_1_23384068_23384346","intron_22_50436452_50437506","ENSG00000136811.grp_1.downstream.ENST00000497812","ENSG00000178201.4","intron_2_119257688_119263057","ENSG00000251369.8","ENSG00000106305","ENSG00000111832.12","intron_20_35008747_35010187","ENSG00000188130.grp_2.downstream.ENST00000395778","ENSG00000217442.3","intron_14_73573590_73574908","ENSG00000130935.9","intron_11_60385222_60386717","ENSG00000121417.13","intron_2_119223888_119245489","ENSG00000136811.grp_2.downstream.ENST00000393527","ENSG00000136856.grp_2.downstream.ENST00000477027","intron_7_6813037_6814764","ENSG00000005206.16","ENSG00000101000.grp_1.downstream.ENST00000634509","ENSG00000014164.6","ENSG00000071894.16","ENSG00000100299.17","ENSG00000100908.13","ENSG00000105088.8","ENSG00000110074.10","ENSG00000116957.12","ENSG00000125485.17","ENSG00000130202.9","ENSG00000130489.14","ENSG00000134222.16","ENSG00000137675.4","ENSG00000140400.16","ENSG00000143028.8","ENSG00000164346.9","ENSG00000164713.9","ENSG00000166796.11","ENSG00000167799.9","ENSG00000169894.17","ENSG00000172322.13","ENSG00000174652.17","ENSG00000179344.16","ENSG00000181315.10","ENSG00000181754.6","ENSG00000185829.17","ENSG00000186230.6","ENSG00000186470.13","ENSG00000196152.10","ENSG00000198502.5","ENSG00000198794.11","ENSG00000198890.7","ENSG00000204257.14","ENSG00000204525.16","ENSG00000204644.9","ENSG00000212719.10","ENSG00000237541.3","ENSG00000238083.7","ENSG00000243135.6","ENSG00000274523.4","intron_10_100983817_100986749","intron_10_100984074_100986749","intron_10_100986572_100986687","intron_11_61397975_61398261","intron_11_66003070_66003235","intron_11_66438259_66438632","intron_11_66438259_66438710","intron_12_48864870_48865363","intron_12_48864870_48865648","intron_12_50112301_50118493","intron_12_57718376_57718993","intron_12_57718421_57718993","intron_13_114291792_114301731","intron_14_22905453_22906195","intron_14_24291219_24292184","intron_14_70342729_70353136","intron_15_74837435_74837751","intron_15_74837435_74837757","intron_15_75358344_75358462","intron_15_75358344_75358507","intron_15_75358618_75358704","intron_16_56667377_56667966","intron_16_56667380_56667966","intron_16_72057466_72060112","intron_17_29571719_29571832","intron_17_29571719_29571857","intron_17_45137988_45138276","intron_17_46094701_46170855","intron_17_7108557_7108772","intron_17_7108888_7114174","intron_17_7176901_7176981","intron_17_7176901_7177003","intron_17_7387154_7387378","intron_19_40843977_40844451","intron_19_44613991_44618115","intron_19_49929400_49929701","intron_19_49929400_49930732","intron_19_49929865_49930732","intron_1_23397955_23417249","intron_1_26912404_26913409","intron_20_35626803_35627280","intron_22_42127634_42128174","intron_22_42127934_42128174","intron_22_42128944_42129033","intron_22_42129185_42129738","intron_22_42142639_42142728","intron_22_49921761_49922294","intron_22_49921761_49922612","intron_22_49922443_49922612","intron_2_234070023_234072412","intron_2_234070023_234072580","intron_2_234070023_234074460","intron_5_131162676_131165060","intron_5_131162676_131165095","intron_6_29725563_29726011","intron_6_29725563_29890264","intron_6_29889604_29889707","intron_6_29889604_29944500","intron_6_29890296_29945234","intron_6_29943026_29943268","intron_6_29944616_29945059","intron_6_29944616_30009145","intron_6_29945091_29945234","intron_6_30007593_30491137","intron_6_30490515_30491137","intron_6_31269525_31355107","intron_6_31269543_31269966","intron_6_31270085_31355317","intron_6_31271348_31271599","intron_6_31271348_31356688","intron_6_31271868_31271999","intron_6_31355223_31355317","intron_6_31356442_31356688","intron_6_31356957_31357086","intron_6_32006077_32006366","intron_6_32518666_32519370","intron_6_32518666_32520164","intron_6_32519651_32521905","intron_6_32554971_32584109","intron_6_32558186_32589643","intron_6_32579104_32580247","intron_6_32660249_32661347","intron_6_32660249_32757773","intron_6_32948868_32949271","intron_6_32948868_32949274","intron_7_99672679_99672784","intron_7_99672679_99674533","intron_7_99672915_99674533","intron_7_99828186_99836453","intron_9_128721480_128721651","intron_9_128721502_128721651","ENSG00000014164","ENSG00000055950.grp_2.downstream.ENST00000448244","ENSG00000100299.grp_1.downstream.ENST00000356098","ENSG00000100299.grp_1.downstream.ENST00000610191","ENSG00000120438.grp_1.downstream.ENST00000420894","ENSG00000120438.grp_1.downstream.ENST00000544255","ENSG00000121716","ENSG00000125991","ENSG00000130332","ENSG00000138095.grp_1.downstream.ENST00000682612","ENSG00000160124.grp_1.downstream.ENST00000291458","ENSG00000160124.grp_1.downstream.ENST00000479414","ENSG00000160124.grp_2.downstream.ENST00000291458","ENSG00000160124.grp_2.downstream.ENST00000479414","ENSG00000161618.grp_1.downstream.ENST00000293350","ENSG00000161618.grp_2.downstream.ENST00000293350","ENSG00000161618.grp_2.downstream.ENST00000455361","ENSG00000165526.grp_1.downstream.ENST00000298317","ENSG00000165526.grp_1.downstream.ENST00000533628","ENSG00000165526.grp_2.downstream.ENST00000298317","ENSG00000165526.grp_2.downstream.ENST00000533628","ENSG00000166796.grp_1.downstream.ENST00000541669","ENSG00000166796.grp_2.downstream.ENST00000541669","ENSG00000170291.grp_1.downstream.ENST00000354429","ENSG00000170291.grp_1.downstream.ENST00000573699","ENSG00000170291.grp_1.downstream.ENST00000574255","ENSG00000176531.grp_1.downstream.ENST00000292140","ENSG00000176531.grp_1.downstream.ENST00000595498","ENSG00000176531.grp_2.downstream.ENST00000292140","ENSG00000176531.grp_2.downstream.ENST00000595498","ENSG00000181135.grp_1.downstream.ENST00000532003","ENSG00000182093.grp_1.downstream.ENST00000647678","ENSG00000182093.grp_1.downstream.ENST00000650376","ENSG00000184227.grp_1.downstream.ENST00000311148","ENSG00000184227.grp_1.downstream.ENST00000557556","ENSG00000185829.grp_1.downstream.ENST00000336125","ENSG00000185829.grp_1.downstream.ENST00000445552","ENSG00000186115.grp_2.downstream.ENST00000392846","ENSG00000186230","ENSG00000196126","ENSG00000198502","ENSG00000204308","ENSG00000204525","ENSG00000228696.grp_1.downstream.ENST00000450673","ENSG00000228696.grp_2.downstream.ENST00000450673","ENSG00000234906.grp_2.downstream.ENST00000252490","ENSG00000243566.grp_1.downstream.ENST00000257632","ENSG00000243725"],["eQTL","eQTL","sQTL","stQTL","eQTL","sQTL","stQTL","sQTL","sQTL","sQTL","sQTL","sQTL","eQTL","eQTL","sQTL","stQTL","sQTL","sQTL","sQTL","stQTL","stQTL","stQTL","stQTL","sQTL","eQTL","eQTL","stQTL","eQTL","stQTL","eQTL","stQTL","eQTL","stQTL","eQTL","eQTL","sQTL","sQTL","sQTL","sQTL","sQTL","stQTL","eQTL","eQTL","eQTL","sQTL","sQTL","eQTL","eQTL","eQTL","eQTL","sQTL","sQTL","stQTL","eQTL","stQTL","eQTL","eQTL","eQTL","eQTL","eQTL","sQTL","stQTL","stQTL","eQTL","stQTL","sQTL","stQTL","eQTL","stQTL","eQTL","sQTL","stQTL","eQTL","stQTL","stQTL","sQTL","eQTL","sQTL","eQTL","sQTL","stQTL","sQTL","eQTL","sQTL","eQTL","stQTL","sQTL","sQTL","stQTL","sQTL","eQTL","stQTL","stQTL","sQTL","eQTL","sQTL","eQTL","stQTL","stQTL","stQTL","sQTL","stQTL","stQTL","stQTL","stQTL","eQTL","sQTL","eQTL","stQTL","sQTL","sQTL","stQTL","sQTL","eQTL","eQTL","eQTL","sQTL","stQTL","eQTL","eQTL","sQTL","eQTL","eQTL","sQTL","stQTL","eQTL","sQTL","eQTL","sQTL","eQTL","eQTL","sQTL","stQTL","stQTL","stQTL","eQTL","sQTL","sQTL","stQTL","eQTL","eQTL","eQTL","sQTL","stQTL","eQTL","sQTL","sQTL","sQTL","sQTL","eQTL","sQTL","eQTL","eQTL","eQTL","eQTL","sQTL","eQTL","sQTL","sQTL","stQTL","eQTL","stQTL","sQTL","eQTL","eQTL","sQTL","eQTL","stQTL","eQTL","stQTL","sQTL","sQTL","stQTL","stQTL","sQTL","eQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","stQTL","eQTL","sQTL","stQTL","sQTL","eQTL","eQTL","stQTL","sQTL","stQTL","sQTL","sQTL","sQTL","sQTL","eQTL","sQTL","eQTL","stQTL","eQTL","sQTL","sQTL","sQTL","stQTL","stQTL","sQTL","stQTL","sQTL","sQTL","sQTL","eQTL","eQTL","stQTL","eQTL","sQTL","sQTL","stQTL","sQTL","eQTL","sQTL","sQTL","stQTL","sQTL","sQTL","stQTL","eQTL","stQTL","sQTL","sQTL","eQTL","eQTL","sQTL","eQTL","stQTL","sQTL","stQTL","eQTL","eQTL","eQTL","eQTL","sQTL","sQTL","sQTL","sQTL","eQTL","eQTL","sQTL","eQTL","eQTL","sQTL","stQTL","sQTL","sQTL","sQTL","sQTL","sQTL","stQTL","eQTL","sQTL","stQTL","eQTL","eQTL","stQTL","eQTL","eQTL","sQTL","sQTL","eQTL","sQTL","eQTL","eQTL","stQTL","eQTL","sQTL","sQTL","stQTL","eQTL","eQTL","eQTL","sQTL","eQTL","stQTL","eQTL","eQTL","stQTL","eQTL","eQTL","sQTL","eQTL","sQTL","sQTL","sQTL","eQTL","eQTL","eQTL","sQTL","stQTL","eQTL","sQTL","sQTL","sQTL","sQTL","sQTL","eQTL","eQTL","stQTL","stQTL","sQTL","eQTL","sQTL","eQTL","eQTL","stQTL","stQTL","sQTL","eQTL","eQTL","stQTL","sQTL","sQTL","eQTL","stQTL","stQTL","eQTL","sQTL","eQTL","stQTL","stQTL","stQTL","sQTL","sQTL","eQTL","eQTL","sQTL","stQTL","stQTL","sQTL","eQTL","sQTL","sQTL","eQTL","sQTL","eQTL","sQTL","eQTL","stQTL","stQTL","sQTL","sQTL","eQTL","eQTL","sQTL","sQTL","eQTL","eQTL","eQTL","sQTL","stQTL","eQTL","sQTL","sQTL","eQTL","sQTL","sQTL","eQTL","sQTL","eQTL","sQTL","sQTL","eQTL","sQTL","eQTL","eQTL","sQTL","sQTL","eQTL","stQTL","sQTL","sQTL","eQTL","eQTL","eQTL","sQTL","sQTL","stQTL","eQTL","sQTL","sQTL","sQTL","eQTL","eQTL","sQTL","sQTL","eQTL","sQTL","eQTL","sQTL","stQTL","stQTL","sQTL","stQTL","sQTL","sQTL","sQTL","stQTL","eQTL","eQTL","eQTL","stQTL","stQTL","eQTL","stQTL","sQTL","sQTL","stQTL","stQTL","stQTL","eQTL","sQTL","sQTL","stQTL","stQTL","sQTL","sQTL","stQTL","eQTL","sQTL","eQTL","stQTL","stQTL","sQTL","sQTL","stQTL","eQTL","stQTL","eQTL","stQTL","stQTL","sQTL","eQTL","stQTL","sQTL","eQTL","sQTL","stQTL","sQTL","stQTL","stQTL","eQTL","stQTL","sQTL","eQTL","eQTL","sQTL","sQTL","stQTL","stQTL","eQTL","sQTL","eQTL","eQTL","eQTL","stQTL","eQTL","eQTL","eQTL","stQTL","eQTL","sQTL","stQTL","stQTL","stQTL","eQTL","stQTL","eQTL","sQTL","stQTL","sQTL","stQTL","eQTL","stQTL","sQTL","sQTL","stQTL","stQTL","sQTL","stQTL","stQTL","eQTL","stQTL","stQTL","stQTL","stQTL","eQTL","sQTL","sQTL","eQTL","eQTL","sQTL","stQTL","stQTL","eQTL","stQTL","sQTL","eQTL","sQTL","stQTL","eQTL","sQTL","eQTL","sQTL","sQTL","eQTL","eQTL","eQTL","sQTL","eQTL","sQTL","eQTL","sQTL","stQTL","sQTL","sQTL","sQTL","sQTL","stQTL","sQTL","stQTL","sQTL","stQTL","sQTL","stQTL","stQTL","stQTL","sQTL","sQTL","sQTL","stQTL","sQTL","stQTL","stQTL","eQTL","eQTL","sQTL","sQTL","stQTL","sQTL","sQTL","eQTL","stQTL","stQTL","sQTL","sQTL","eQTL","sQTL","sQTL","eQTL","eQTL","eQTL","sQTL","sQTL","sQTL","sQTL","stQTL","sQTL","eQTL","eQTL","eQTL","sQTL","eQTL","sQTL","stQTL","stQTL","eQTL","sQTL","sQTL","stQTL","sQTL","sQTL","sQTL","sQTL","sQTL","eQTL","stQTL","eQTL","sQTL","sQTL","sQTL","stQTL","stQTL","sQTL","stQTL","stQTL","eQTL","sQTL","stQTL","eQTL","stQTL","stQTL","sQTL","sQTL","eQTL","stQTL","sQTL","sQTL","eQTL","sQTL","eQTL","stQTL","stQTL","eQTL","eQTL","sQTL","sQTL","eQTL","stQTL","stQTL","sQTL","sQTL","stQTL","sQTL","sQTL","eQTL","sQTL","sQTL","sQTL","eQTL","stQTL","stQTL","sQTL","sQTL","stQTL","sQTL","sQTL","sQTL","stQTL","eQTL","stQTL","stQTL","eQTL","eQTL","sQTL","sQTL","stQTL","sQTL","eQTL","sQTL","stQTL","eQTL","stQTL","stQTL","eQTL","stQTL","eQTL","stQTL","sQTL","sQTL","eQTL","eQTL","eQTL","stQTL","sQTL","stQTL","eQTL","stQTL","eQTL","sQTL","stQTL","sQTL","eQTL","sQTL","stQTL","stQTL","sQTL","stQTL","eQTL","sQTL","sQTL","eQTL","sQTL","sQTL","sQTL","sQTL","eQTL","eQTL","sQTL","stQTL","eQTL","stQTL","stQTL","sQTL","stQTL","stQTL","sQTL","eQTL","eQTL","sQTL","stQTL","sQTL","stQTL","sQTL","sQTL","sQTL","stQTL","sQTL","sQTL","eQTL","eQTL","stQTL","sQTL","stQTL","stQTL","sQTL","stQTL","sQTL","stQTL","sQTL","stQTL","stQTL","stQTL","sQTL","sQTL","sQTL","eQTL","sQTL","eQTL","sQTL","stQTL","sQTL","eQTL","sQTL","eQTL","eQTL","sQTL","sQTL","stQTL","eQTL","stQTL","sQTL","sQTL","stQTL","eQTL","stQTL","sQTL","sQTL","eQTL","eQTL","eQTL","sQTL","eQTL","sQTL","sQTL","sQTL","sQTL","sQTL","stQTL","sQTL","eQTL","eQTL","stQTL","eQTL","stQTL","eQTL","eQTL","sQTL","eQTL","sQTL","eQTL","stQTL","stQTL","stQTL","sQTL","eQTL","stQTL","sQTL","stQTL","stQTL","sQTL","stQTL","sQTL","stQTL","sQTL","eQTL","sQTL","sQTL","stQTL","stQTL","sQTL","sQTL","sQTL","sQTL","stQTL","stQTL","sQTL","eQTL","sQTL","stQTL","sQTL","sQTL","sQTL","eQTL","eQTL","eQTL","sQTL","eQTL","sQTL","sQTL","sQTL","eQTL","sQTL","sQTL","sQTL","sQTL","eQTL","eQTL","sQTL","sQTL","eQTL","sQTL","eQTL","stQTL","stQTL","stQTL","stQTL","sQTL","eQTL","stQTL","sQTL","eQTL","eQTL","stQTL","eQTL","sQTL","sQTL","eQTL","sQTL","sQTL","stQTL","sQTL","eQTL","sQTL","eQTL","sQTL","eQTL","stQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","stQTL","eQTL","stQTL","stQTL","stQTL","stQTL","sQTL","eQTL","stQTL","stQTL","sQTL","sQTL","eQTL","eQTL","sQTL","stQTL","eQTL","eQTL","eQTL","stQTL","sQTL","sQTL","stQTL","eQTL","sQTL","eQTL","stQTL","eQTL","stQTL","sQTL","stQTL","stQTL","sQTL","eQTL","stQTL","sQTL","eQTL","stQTL","sQTL","sQTL","stQTL","sQTL","eQTL","sQTL","eQTL","sQTL","sQTL","eQTL","sQTL","eQTL","sQTL","stQTL","eQTL","stQTL","stQTL","sQTL","stQTL","eQTL","eQTL","sQTL","sQTL","sQTL","stQTL","stQTL","sQTL","stQTL","eQTL","stQTL","eQTL","sQTL","sQTL","sQTL","eQTL","sQTL","eQTL","sQTL","stQTL","eQTL","sQTL","sQTL","sQTL","stQTL","eQTL","stQTL","stQTL","sQTL","sQTL","stQTL","eQTL","sQTL","eQTL","stQTL","eQTL","sQTL","stQTL","eQTL","sQTL","eQTL","sQTL","eQTL","sQTL","stQTL","stQTL","sQTL","eQTL","stQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","eQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","sQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL","stQTL"],[28,16,30,17,14,26,32,11,25,9,12,9,21,23,21,28,9,30,11,13,14,14,30,13,18,15,12,16,11,5,17,12,20,13,14,13,19,19,20,15,14,13,19,46,12,8,10,18,18,18,19,18,5,23,17,11,16,11,50,12,14,11,14,13,11,37,11,17,35,12,13,11,18,17,11,11,19,37,10,18,12,9,12,10,15,17,8,8,18,14,7,6,6,37,17,11,15,14,22,12,21,7,7,10,14,16,9,18,15,10,10,18,11,10,22,24,9,21,9,6,22,9,10,10,11,25,22,11,71,7,13,9,10,11,11,8,10,8,11,15,25,11,11,11,15,19,24,14,10,10,10,17,12,12,9,20,7,21,15,19,15,12,14,14,16,10,11,8,10,25,12,15,8,10,18,12,6,13,14,21,10,9,9,11,20,18,10,9,7,7,10,13,15,22,5,7,12,9,21,10,14,15,13,11,24,9,10,7,12,11,13,7,14,10,25,13,8,7,9,20,6,9,10,7,10,11,14,13,7,12,8,9,9,20,17,8,6,13,22,11,16,19,7,15,9,10,26,13,18,19,5,14,21,9,20,13,14,5,13,12,5,21,23,5,19,25,10,12,21,20,23,19,6,13,22,18,10,11,12,9,20,10,13,10,19,26,9,14,7,19,20,12,9,11,29,13,23,8,11,10,9,14,9,14,21,16,9,9,9,28,9,16,22,5,6,12,9,16,9,7,8,9,18,13,15,9,19,10,15,11,10,25,21,19,7,12,4,73,14,15,24,10,19,16,16,20,23,9,16,9,18,19,12,15,26,19,6,6,20,27,19,17,17,10,5,19,15,14,16,21,7,10,15,12,7,12,15,10,12,12,9,8,14,11,22,5,26,14,14,8,24,30,21,27,20,18,21,8,20,10,14,10,9,11,24,16,25,24,8,35,11,11,11,22,12,10,18,11,14,13,16,19,11,22,20,10,16,17,5,13,14,17,9,12,22,20,9,8,8,27,8,9,18,8,10,27,11,14,8,33,20,8,18,33,13,15,19,4,6,16,8,18,51,21,8,13,7,22,14,10,12,13,10,9,20,8,11,17,11,10,19,15,8,22,21,9,22,18,12,35,11,8,11,16,13,14,7,11,9,22,15,12,30,20,10,12,30,9,9,26,9,26,8,38,8,17,9,24,10,10,9,21,19,8,10,8,5,13,9,7,18,12,18,13,17,18,18,9,5,20,14,14,4,38,12,14,15,9,29,41,15,16,9,17,23,17,16,16,25,12,11,11,16,23,7,18,7,10,21,9,15,15,9,6,7,11,22,7,9,20,19,38,27,10,16,11,11,16,15,16,10,8,31,16,13,12,14,19,23,18,18,14,40,16,13,11,19,43,15,15,18,9,13,20,16,27,15,10,16,13,20,44,9,22,10,14,20,13,5,13,26,12,14,13,11,36,3,15,18,11,5,12,18,12,21,9,8,12,21,13,25,14,11,23,12,25,23,23,29,5,10,27,20,19,29,7,9,17,13,15,10,11,15,23,19,12,30,6,20,7,39,11,18,70,36,11,18,34,31,20,15,9,8,17,17,28,36,24,12,5,21,6,17,8,12,16,23,25,16,18,10,18,24,21,10,9,8,21,8,13,4,16,17,8,8,10,18,10,21,13,10,20,16,15,6,14,8,11,9,12,14,9,26,11,18,41,34,8,16,10,12,32,12,26,8,15,24,18,7,18,16,8,14,15,11,17,14,10,16,21,5,13,10,11,11,6,10,13,22,20,38,18,27,10,13,13,4,12,12,11,14,13,15,10,13,14,27,24,13,12,25,12,12,7,11,15,6,12,10,15,7,19,17,8,25,11,32,23,11,24,10,5,25,18,10,19,12,16,11,31,10,11,19,17,25,24,28,23,8,38,15,6,7,7,33,18,10,20,34,12,25,18,20,18,27,15,10,16,15,12,11,10,26,17,27,13,5,19,11,7,31,19,40,15,8,13,21,12,30,26,25,13,11,29,15,12,12,25,20,7,21,9,21,12,22,18,11,6,19,10,22,22,6,4,15,21,21,13,14,4,8,43,17,7,23,9,25,32,15,11,19,20,11,15,23,11,15,11,11,54,14,26,8,32,9,18,6,14,32,6,14,16,13,9,11,7,19,34,14,20,15,11,19,6,10,9,20,11,26,12,27,18,30,11,null,25,19,null,15,21,5,11,12,7,13,14,11,16,9,19,null,9,null,13,10,11,11,8,12,25,18,12,8,28,null,null,2,18,18,15,4,7,10,10,null,null,9,8,8,11,22,17,10,9,9,6,5,5,19,23,9,9,9,14,10,26,24,21,22,21,15,26,13,13,13,12,7,10,9,10,8,8,10,14,13,12,null,null,null,5,5,12,15,10,10,12,11,11,13,14,null,null,21,19,21,19,19,20,22,17,18,8,11,12,13,12,13,13,17,20,26,25,9,9,9,null,10,10,27,18,28,28,14,13,6,8,22,31,11,10,11,10,16,15,15,20,20,22,21,13,12,19,19,19,14,14,14,13,17,11,10,15,14,null,null,16,14,13,13,17,22,4,4,17,5,20],[1.15e-13,2.7e-12,2.11e-10,5.88e-14,3.71e-08,4.18e-11,3.07e-10,9.31e-15,3.75e-11,6.37e-16,3.41e-17,1.53e-16,2.55e-09,8.82e-10,3.73e-09,3.49e-12,4.6e-20,7.839999999999999e-09,1.95e-10,2.56e-08,8.89e-13,8.1e-15,5.53e-09,1.82e-14,0.000233,7.39e-09,8.819999999999999e-23,6.12e-09,7.72e-20,8.9e-14,7.59e-14,2.72e-22,9.510000000000001e-14,5.36e-16,4.58e-08,2.44e-24,5.58e-11,2.65e-07,1.51e-15,0.000144,1.44e-14,1.53e-11,2.41e-08,2.56e-10,1.39e-12,3e-12,7.43e-10,1.14e-09,0.000186,3.49e-06,1.86e-08,7.43e-07,1.15e-10,3.5e-28,3.57e-14,1.1e-21,1.22e-12,6.29e-13,2.47e-20,1.2e-10,8.42e-13,2.51e-18,8.18e-16,3.95e-20,8.53e-14,4.24e-11,6.37e-14,2.49e-06,2.08e-12,6.12e-10,3.04e-15,2.6e-14,2.06e-09,2.04e-11,1.49e-14,5.03e-16,9.020000000000001e-19,3.31e-09,3.26e-16,3.93e-08,9.29e-10,1.76e-08,9.15e-10,1.33e-08,3.16e-15,7.24e-12,2.68e-08,1.42e-08,7.83e-14,2.08e-11,2.54e-08,1.43e-11,1.6e-10,4.29e-05,4.54e-11,0.0008720000000000001,6.65e-10,2.37e-08,7.44e-20,1.57e-09,2.27e-20,8.559999999999999e-11,1.11e-10,1.91e-08,2.07e-10,2.62e-05,1.26e-17,2.09e-23,1.34e-12,3.29e-20,1.94e-20,2.67e-11,2.57e-19,2.15e-08,2.1e-12,4.19e-08,9.38e-09,3.23e-19,1.58e-09,2.12e-16,2.53e-09,1.11e-25,6.32e-09,1.97e-17,2.29e-21,9.68e-16,1.37e-18,1.07e-16,6.59e-09,1.28e-14,1.1e-07,0.000763,2.59e-15,7.36e-11,3.66e-12,7.4e-10,2.07e-12,1.28e-16,9.989999999999999e-12,3.12e-12,3.33e-09,1.33e-11,3.09e-09,9.64e-11,1.81e-16,7.53e-14,9.999999999999999e-21,1.33e-09,2.6e-21,1.69e-14,8.72e-10,1.52e-10,2.39e-08,1.18e-16,7.21e-26,3.31e-26,1.09e-12,0.000559,1.48e-08,3.32e-18,7.99e-11,3.3e-21,3.15e-14,8.77e-10,8.039999999999999e-23,4.56e-08,1.37e-11,3.31e-08,4.18e-10,1.05e-16,3.98e-10,3.74e-11,7.08e-19,5.51e-22,2.45e-08,5.09e-10,8.01e-07,3.04e-27,4.39e-08,4.16e-15,1.39e-07,4.05e-10,3.75e-23,4.88e-09,1.19e-09,2.44e-16,2.53e-07,9.399999999999999e-23,2.36e-09,2.76e-09,2.55e-10,7.24e-14,1.45e-09,3.59e-09,4.06e-25,6.73e-11,8.83e-13,2.04e-19,1.75e-11,4.28e-10,3.94e-10,6.87e-10,8.19e-22,3.95e-09,1.56e-18,1.28e-09,2.01e-08,1.35e-14,1.12e-09,2.76e-17,7.38e-09,2.63e-12,5.53e-18,9.42e-11,2.35e-18,2.36e-16,4.8e-09,5.94e-10,3.11e-19,1.94e-08,1.94e-10,1.28e-11,1.5e-09,2.81e-16,6.78e-14,5.39e-21,2.19e-14,8.8e-24,2.74e-10,5.7e-09,1.37e-22,2.62e-10,5.12e-30,1.9e-17,7.22e-15,5.82e-12,3.78e-13,1.39e-08,3.16e-10,5.03e-10,1.36e-08,8.55e-13,1.36e-08,2.34e-14,7.88e-11,1.13e-10,7.110000000000001e-26,4.73e-12,0.000625,6.72e-09,2.53e-26,1.54e-16,2.12e-18,2.8e-13,1.35e-09,1.3e-12,1.84e-14,8.529999999999999e-09,1.75e-08,2.21e-10,2.28e-10,2.38e-09,1.81e-28,4.5e-09,4.31e-13,2.8e-21,3.45e-17,7.440000000000001e-05,7.43e-12,1.65e-18,1.95e-10,5.27e-13,9.02e-11,2.02e-09,2.95e-13,8.480000000000001e-15,2.51e-08,0.000522,9.67e-13,3.87e-09,3.21e-24,9.15e-05,5.81e-27,8.48e-18,1.19e-16,5.7e-17,2.92e-08,3.2e-12,6.71e-14,9.41e-10,5.61e-11,0.00021,6.88e-22,1.2e-09,3.19e-09,1.1e-09,6.13e-12,3.21e-13,1.83e-09,2.62e-26,2.1e-21,5.91e-14,9.629999999999999e-24,7.47e-20,2.24e-10,7.68e-19,8.23e-09,5.74e-09,1.92e-09,2.42e-08,2e-24,1.98e-08,3.14e-09,1.66e-09,4.68e-11,9.16e-17,0.000746,2.54e-08,5.54e-09,4.24e-08,1.75e-13,8.05e-08,6.91e-17,2.57e-10,1.43e-07,9.97e-10,0.000368,4.22e-08,1.91e-12,6.72e-16,3.29e-08,2.57e-08,2.31e-08,1.64e-20,6.67e-13,9.680000000000001e-12,3.33e-32,1.48e-12,1.47e-12,3.59e-07,1.36e-19,9.23e-10,5.39e-19,1.02e-11,2.97e-12,8.989999999999999e-11,8.57e-17,1.89e-25,1.32e-09,1.07e-19,2.75e-09,4.48e-20,1.28e-20,9.46e-10,3.06e-09,1.17e-26,8.78e-17,8.88e-10,1.18e-10,4.38e-09,5.86e-11,1.41e-13,8.31e-10,2.44e-14,1.32e-14,2.86e-17,4.26e-14,2.79e-09,6.1e-05,0.000933,4.110000000000001e-21,4.08e-10,5.16e-11,5.42e-14,2.18e-15,2.65e-18,9.37e-11,5.84e-09,6.4e-21,1.51e-09,1.56e-15,3.36e-09,2.38e-12,7.44e-22,3.62e-17,5.64e-09,4.1e-09,1.39e-08,5.99e-05,8.25e-21,3.17e-08,4.25e-08,6.33e-13,2.26e-05,2.64e-16,1.12e-11,5.52e-10,9.3e-22,1.32e-19,1.29e-19,3.3e-08,1.1e-19,1.45e-10,3.34e-05,5.82e-05,2.66e-10,1.87e-10,2.57e-16,3.78e-08,2.7e-20,3.39e-09,3.99e-14,1.12e-14,1.65e-08,2.65e-08,3.09e-18,2.15e-08,2.52e-08,1.1e-11,1.54e-12,4.78e-10,2.48e-15,8.04e-09,5.72e-19,5.65e-25,1.55e-25,3.85e-11,2.52e-09,1.31e-16,1.16e-11,1.11e-09,8.09e-10,1.55e-21,2.23e-09,5.28e-13,5.71e-14,8.27e-10,1.05e-14,3.18e-26,4.859999999999999e-24,3.14e-09,9.18e-11,3.15e-08,1.31e-09,9.83e-10,6.36e-13,8.15e-13,4.96e-16,3.02e-27,3.42e-17,2.67e-13,1.61e-26,1.52e-08,2.98e-17,1.45e-05,1.13e-12,8.14e-09,3.78e-06,9.54e-11,2.16e-13,1.13e-14,3.96e-28,1.87e-09,3.71e-10,5.94e-09,2.34e-27,8.31e-13,4.94e-24,2.47e-08,1.74e-18,1.01e-08,1e-18,1.04e-14,4.17e-08,1.67e-19,3.17e-12,4.49e-14,3.3e-17,1.8e-05,7.39e-13,1.69e-10,1.64e-11,2.74e-15,1.11e-19,3.86e-25,7.6e-09,2.05e-09,9.8e-11,4.24e-11,1.96e-26,4.91e-10,2.44e-12,2.44e-11,2.15e-10,1.16e-09,1.12e-08,3.48e-12,4.18e-21,2.59e-16,1.63e-10,1.23e-13,5.36e-12,3.03e-12,8.51e-12,4.14e-19,5.06e-11,2.1e-08,8.02e-12,4.24e-29,2.27e-13,2.99e-23,3.16e-10,1.38e-18,0.000129,3.23e-11,1.14e-08,6.35e-11,2.62e-08,5.12e-07,5.16e-10,1.66e-05,1.61e-08,3.04e-17,0.00162,1.36e-13,7.400000000000001e-27,1.94e-12,8.79e-16,9.03e-12,2.09e-13,1.4e-23,1.06e-16,3.11e-09,2.43e-27,6.93e-25,6.98e-24,1.54e-23,3.76e-05,4.69e-08,7.27e-13,2.34e-08,4.69e-09,8.85e-18,1.51e-08,4.96e-09,2.74e-19,8.28e-11,1.77e-12,7.37e-14,6.57e-06,3.09e-08,5.94e-25,1.43e-09,7.249999999999999e-14,1.05e-24,2.76e-26,4.03e-08,2.52e-09,1.91e-11,4.39e-06,4.34e-12,1.38e-17,1.31e-24,2.85e-08,3.56e-12,1.54e-10,2.73e-10,1.06e-09,6.49e-20,9.400000000000001e-21,1.34e-10,5.7e-12,6.83e-15,2.22e-12,1.02e-11,1.46e-08,2.31e-19,7.15e-12,3.03e-08,7.36e-06,1.42e-16,2.09e-06,2.04e-08,6.07e-07,4.32e-11,1.27e-10,2.73e-07,1.72e-09,3.89e-14,5.23e-10,2.51e-23,5.02e-09,4.51e-16,1.86e-16,3.82e-09,2.12e-09,1.2e-14,1.56e-10,1.06e-12,1.72e-18,1.31e-15,7.26e-10,4.85e-05,2.35e-13,1.12e-15,2.74e-11,2.69e-15,1.74e-21,3.69e-10,4.71e-10,7.619999999999999e-23,1.58e-27,2.02e-20,3.84e-11,7.71e-26,3.66e-09,1.17e-08,9.360000000000001e-12,1.28e-28,0.0016,8.669999999999999e-18,9.69e-20,1.92e-20,8.87e-13,2.17e-13,2.36e-12,1.37e-19,1.75e-25,6.35e-32,2.07e-09,7.23e-09,3.05e-11,5.67e-10,5.49e-09,4.78e-10,1.14e-19,1.06e-09,1.65e-11,1.28e-22,7.47e-11,2.13e-17,2.15e-19,8.11e-12,2.88e-08,6.41e-18,1.12e-08,1.98e-10,1.31e-06,4.69e-13,4.45e-11,2.51e-23,1.14e-10,1.92e-14,2.87e-10,4.1e-16,6.55e-23,1.51e-09,5.09e-05,7.61e-19,5.95e-10,3.06e-13,8.64e-15,6.11e-09,2.23e-19,1.56e-20,3.41e-10,3.47e-11,4.89e-09,2.24e-09,2.44e-09,2.17e-08,2.06e-10,7.35e-19,2.54e-09,5.52e-18,2.9e-09,3.08e-13,2.19e-16,2.35e-15,3.78e-17,2.46e-20,4.67e-11,8.19e-14,1.05e-16,6.91e-14,2.41e-12,7.92e-19,4.13e-10,0.000149,6.53e-18,7.700000000000001e-11,2.4e-08,2.72e-11,1.12e-24,4.88e-06,2.26e-14,5.2e-18,5.54e-11,1.44e-10,5.59e-11,7.28e-21,1.42e-12,9.47e-07,8.19e-29,4.44e-09,2.5e-13,4.19e-05,1.58e-15,8.35e-10,6.64e-14,1.23e-13,4.79e-11,4.65e-24,1.04e-12,3.85e-22,1.51e-09,2.32e-25,1.36e-08,1.98e-16,1.79e-08,4.19e-18,1.85e-10,1.81e-09,4.23e-09,3.5e-09,4.2e-09,3.45e-22,7.06e-17,1.62e-16,1.98e-26,0.0002,5.05e-09,7.919999999999999e-15,2.04e-09,2.15e-08,2.26e-14,6.89e-29,5.21e-06,9.279999999999999e-15,2.61e-17,1.55e-10,7.68e-15,6.1e-09,2e-08,1.01e-14,4.439999999999999e-23,8.94e-11,9.970000000000001e-12,5.26e-24,5.83e-21,6.36e-16,1.99e-09,5.99e-07,5.21e-17,3.57e-19,7.56e-16,4.07e-09,9.01e-10,5.72e-10,4.15e-10,2.54e-17,6.99e-09,4.64e-07,6.3e-09,2.91e-24,2.58e-11,7.540000000000001e-11,2.58e-10,1.31e-27,1.14e-09,5.3e-12,2.25e-22,3.28e-18,1.12e-08,4.82e-08,0.00011,2.15e-08,8.439999999999999e-23,2.91e-18,8.810000000000001e-15,1.77e-09,1.71e-08,9.27e-10,5.6e-09,1.43e-09,1.84e-21,2.77e-27,2.52e-08,3.91e-06,8.17e-06,2.49e-05,0.000195,3.99e-16,1.36e-08,1.61e-14,9.770000000000001e-19,1.9e-13,1.49e-10,8.38e-11,3.15e-09,2.17e-20,2.6e-19,1.08e-13,0.00111,6.96e-13,1.23e-08,1.68e-18,0.000297,0.00136,1.86e-13,1.02e-08,4.55e-09,7.950000000000001e-12,2.25e-11,3.42e-19,6.18e-17,8.81e-13,8.27e-11,8.869999999999999e-08,2e-05,3.71e-08,2.06e-11,5.97e-12,9.3e-10,1.4e-24,3.21e-10,2.31e-14,1.87e-09,5.68e-09,0.00733,2.22e-15,1.01e-13,3.95e-08,7.04e-14,1.7e-17,1.74e-23,2.95e-15,9.789999999999999e-05,1.99e-16,8.49e-11,1.11e-09,2.63e-20,3.67e-18,4.14e-08,2.25e-15,2.91e-12,6.76e-10,7.55e-15,7.57e-15,8.180000000000001e-17,1.9e-14,5.1e-10,8.97e-11,2.49e-15,4.62e-09,1.43e-11,1.07e-13,9.75e-21,1.13e-14,4.34e-09,8.18e-13,2.53e-13,1.13e-10,1.37e-09,2.14e-11,1.87e-10,1.68e-12,1.71e-09,2.49e-09,8.84e-09,3.01e-14,2.09e-09,5.44e-06,5.79e-10,2.05e-18,1.89e-21,5.77e-10,1e-28,1.14e-17,3.17e-11,3.51e-10,7.24e-24,3.22e-09,6.25e-13,1.88e-10,7.59e-07,1.56e-13,0.000845,0.000317,5.730000000000001e-14,1.25e-24,3.47e-08,1.55e-08,9.2e-06,4.59e-11,2.92e-17,5.79e-08,1.41e-23,2.19e-19,8.98e-15,1.7e-08,1.99e-14,3.79e-22,5.59e-26,1.16e-09,1.16e-08,6.91e-16,3.8e-20,2.72e-25,3.82e-16,7e-10,9.58e-13,1.89e-16,1.94e-19,9.320000000000001e-10,2.34e-13,2.69e-18,7.81e-20,6.68e-19,2.82e-10,4.66e-11,2.41e-13,0.00779,3.1e-11,5.76e-09,6.47e-10,1.46e-09,1.21e-06,3.26e-16,5.55e-18,7.910000000000001e-17,7.52e-10,3.46e-11,2.38e-22,3.81e-08,4.27e-10,4.46e-09,1.56e-12,1.09e-10,1.07e-08,3.22e-08,3.51e-08,4.76e-25,9.020000000000001e-09,1.97e-05,9.18e-09,6.67e-15,4.2e-23,8.51e-13,7.3e-09,7.45e-14,1.03e-18,9.21e-10,2.37e-08,6.81e-14,1.81e-16,1.44e-08,4.69e-17,9.049999999999999e-42,2.849999999999999e-63,2.09e-29,6.44e-35,2.18e-30,9.979999999999999e-40,null,1.95e-29,8.78e-34,null,1.05e-37,1.93e-36,1.76e-34,1.58e-37,2.8e-40,3.85e-31,8.639999999999999e-35,5.45e-32,9.559999999999999e-37,1.16e-29,5.92e-52,2.44e-34,null,1.15e-38,4.69e-12,2.21e-41,3.939999999999999e-40,1.08e-30,1.45e-45,3.25e-34,1.26e-79,1.18e-37,1.45e-31,2.16e-46,2.98e-44,2.06e-35,8.21e-25,null,1.03e-10,5.289999999999999e-67,7.139999999999999e-62,2.37e-37,4.129999999999999e-98,4.88e-52,3.6e-41,9.36e-38,null,null,2.93e-29,8.579999999999999e-54,3.07e-53,7.68e-32,6.54e-44,8.819999999999998e-130,3.3e-36,4.679999999999999e-115,5.52e-122,2.27e-59,4.47e-35,3.68e-60,3.73e-51,5.4e-45,4.529999999999999e-37,1.32e-34,7.369999999999999e-34,1.07e-55,2.35e-32,2.26e-33,1.93e-45,2.44e-46,2.71e-43,4.01e-49,2.97e-41,5.21e-13,1.48e-64,3.67e-64,1.44e-67,4.569999999999999e-107,1.68e-38,1.63e-39,4.6e-34,1.08e-35,5.199999999999999e-42,2.49e-35,5.310000000000001e-29,6.949999999999999e-31,7.999999999999999e-40,2.08e-38,null,null,null,1.74e-41,1.43e-39,4.36e-51,2.65e-59,6.79e-38,2.92e-34,8.18e-60,7.999999999999999e-43,3.65e-59,1.05e-62,9.149999999999997e-55,null,null,1.19e-29,9.829999999999998e-109,1.94e-35,2.58e-46,3.42e-25,9.270000000000001e-59,2.06e-21,6.89e-25,4.63e-53,4.75e-34,5.66e-41,1.88e-31,1.26e-35,5.21e-39,2.97e-24,2.11e-63,1.47e-37,1.53e-41,3.149999999999999e-72,1.53e-76,2.14e-67,4.65e-75,1.75e-39,null,9.65e-37,2.97e-38,2.35e-43,3.68e-54,3e-54,3.08e-48,7.45e-51,1.1e-45,1.55e-44,3.01e-42,1.29e-39,4.32e-11,8.719999999999999e-42,1.04e-41,7.64e-44,2.03e-44,7.12e-38,2.08e-32,2.77e-33,9.65e-48,4.51e-51,8.809999999999999e-48,4.11e-50,7.66e-49,7.939999999999999e-47,2.29e-73,9.719999999999997e-83,3.429999999999999e-72,6.949999999999999e-84,6.839999999999998e-82,1.34e-63,2.919999999999999e-65,3.189999999999999e-42,5.629999999999999e-47,4.46e-49,3.879999999999999e-34,1.62e-33,1.67e-10,1.08e-11,4.19e-31,2.13e-54,2.33e-40,2.06e-38,1.49e-28,7.319999999999998e-84,1.09e-36,3.489999999999999e-42,2.749999999999999e-92,1.5e-32,5.549999999999999e-37],[0,0,0,0,2.479999999999999e-207,5.729999999999998e-156,5.569999999999998e-118,5.409999999999999e-111,1.06e-102,1.92e-100,3.86e-100,1.22e-99,4.129999999999999e-99,1.08e-96,4.109999999999999e-96,4.229999999999999e-96,9.619999999999998e-94,1.84e-92,5.839999999999999e-79,6.459999999999999e-74,4.45e-71,7.679999999999998e-69,3.439999999999999e-67,1.15e-58,2.14e-57,1.05e-54,1.05e-54,2.86e-48,3.03e-47,1.6e-43,5.119999999999999e-40,8.429999999999999e-39,4.39e-35,7.689999999999999e-35,2.37e-31,1.15e-27,2.27e-26,7.820000000000001e-26,1.4e-25,3.85e-25,1.71e-24,5.86e-24,9.169999999999999e-24,4.809999999999999e-23,1.01e-22,1.28e-22,8.89e-22,1.03e-21,1.25e-21,1.69e-21,2.23e-21,3.5e-21,8.59e-21,6.36e-20,1.07e-19,2.8e-19,3.46e-19,5.46e-19,6.68e-19,6.9e-19,3.14e-18,3.71e-18,5.04e-18,7.209999999999999e-18,3.96e-17,4.31e-17,5.06e-17,6.6e-17,7.940000000000001e-17,8.360000000000001e-17,1.01e-16,1.12e-16,1.51e-16,2.32e-16,2.61e-16,5.76e-16,7.05e-16,8.36e-16,1.15e-15,1.59e-15,1.73e-15,2.14e-15,2.52e-15,3.23e-15,7.23e-15,1.3e-14,1.68e-14,1.97e-14,2.29e-14,5.55e-14,1.97e-13,2.06e-13,2.3e-13,4.03e-13,4.63e-13,4.74e-13,6.09e-13,8.58e-13,9.54e-13,9.909999999999999e-13,1.78e-12,2.01e-12,2.08e-12,2.61e-12,3.31e-12,3.61e-12,3.81e-12,5.08e-12,5.18e-12,7.27e-12,8.379999999999999e-12,9.5e-12,1.43e-11,1.69e-11,2.34e-11,4.42e-11,4.71e-11,7.51e-11,7.59e-11,8.31e-11,1.21e-10,3.77e-10,3.9e-10,4.05e-10,4.34e-10,4.91e-10,6.84e-10,1.16e-09,1.23e-09,1.63e-09,1.66e-09,1.68e-09,2.03e-09,2.23e-09,2.25e-09,2.69e-09,3.26e-09,3.34e-09,3.72e-09,5.1e-09,5.19e-09,7.39e-09,1.03e-08,1.04e-08,1.12e-08,1.12e-08,1.38e-08,1.48e-08,1.52e-08,1.59e-08,2.13e-08,2.39e-08,2.84e-08,4.54e-08,5.48e-08,6.29e-08,6.68e-08,6.720000000000001e-08,7.22e-08,8.38e-08,1.02e-07,1.03e-07,1.27e-07,1.4e-07,1.41e-07,1.58e-07,1.69e-07,2.16e-07,2.31e-07,2.41e-07,3e-07,3.27e-07,3.47e-07,3.64e-07,3.85e-07,4.3e-07,4.46e-07,4.5e-07,4.82e-07,6.09e-07,6.250000000000001e-07,9.35e-07,9.930000000000001e-07,1.1e-06,1.37e-06,1.52e-06,1.55e-06,1.76e-06,1.79e-06,2.64e-06,3.23e-06,3.45e-06,4.62e-06,5.69e-06,5.75e-06,5.89e-06,6.82e-06,7.34e-06,8.260000000000001e-06,9.55e-06,1.44e-05,1.61e-05,1.62e-05,1.69e-05,1.97e-05,2.03e-05,2.04e-05,2.04e-05,2.32e-05,2.38e-05,2.5e-05,2.52e-05,2.53e-05,2.71e-05,2.8e-05,3.33e-05,3.42e-05,3.47e-05,3.65e-05,4.2e-05,4.35e-05,4.98e-05,5.44e-05,6.3e-05,7.1e-05,7.13e-05,7.24e-05,9.16e-05,9.619999999999999e-05,9.87e-05,0.000102,0.000106,0.000108,0.000111,0.000117,0.000136,0.000138,0.000146,0.000162,0.000171,0.000186,0.000188,0.000192,0.000195,0.000203,0.000206,0.000223,0.00024,0.000257,0.000286,0.000296,0.000322,0.000324,0.000335,0.000358,0.000381,0.000382,0.000434,0.000458,0.000477,0.0005,0.000532,0.000583,0.0006089999999999999,0.000611,0.000681,0.000761,0.000791,0.000816,0.000837,0.000861,0.000977,0.0009959999999999999,0.00103,0.00106,0.00111,0.00112,0.00116,0.00117,0.00131,0.00133,0.00134,0.00138,0.00151,0.00152,0.00154,0.00158,0.00158,0.00164,0.00174,0.00178,0.00179,0.00184,0.00213,0.00228,0.00229,0.0023,0.0024,0.00244,0.00248,0.00257,0.00264,0.00264,0.00271,0.00272,0.00293,0.00295,0.00302,0.00305,0.00317,0.00321,0.00356,0.00385,0.004,0.0044,0.00464,0.00479,0.00496,0.00496,0.00589,0.00595,0.00628,0.0064,0.00653,0.00656,0.00708,0.00726,0.0074,0.0074,0.00751,0.00769,0.0078,0.008189999999999999,0.008619999999999999,0.00869,0.00929,0.0101,0.0101,0.0102,0.0103,0.0104,0.0105,0.0107,0.0108,0.0109,0.0109,0.0111,0.0113,0.0119,0.0123,0.0128,0.0128,0.0131,0.0138,0.014,0.0141,0.0145,0.015,0.0151,0.0152,0.0152,0.0153,0.0156,0.0157,0.0159,0.0161,0.0166,0.0169,0.017,0.0178,0.0181,0.0182,0.0183,0.0192,0.0194,0.0196,0.0201,0.021,0.0215,0.0219,0.0219,0.0226,0.0233,0.0233,0.0233,0.0235,0.0235,0.0243,0.0245,0.0246,0.0247,0.0256,0.0262,0.0264,0.0269,0.0299,0.0303,0.0324,0.0325,0.0333,0.0337,0.0337,0.0341,0.0364,0.0376,0.0379,0.0383,0.0383,0.0384,0.0386,0.0388,0.0397,0.0401,0.0416,0.0417,0.0425,0.0426,0.0443,0.0443,0.0446,0.0472,0.0477,0.0479,0.0486,0.0488,0.0489,0.0495,0.0497,0.0502,0.0513,0.0516,0.0517,0.0522,0.0526,0.0529,0.0532,0.054,0.0556,0.0565,0.0577,0.0584,0.0585,0.0595,0.0598,0.0603,0.061,0.0612,0.0615,0.0629,0.065,0.06510000000000001,0.06519999999999999,0.0668,0.0677,0.0677,0.06909999999999999,0.0698,0.07140000000000001,0.0722,0.0728,0.0745,0.0761,0.0764,0.0766,0.079,0.07920000000000001,0.0796,0.0798,0.08019999999999999,0.0803,0.0806,0.08160000000000001,0.0819,0.0823,0.0827,0.083,0.0842,0.0844,0.0854,0.0854,0.0862,0.08699999999999999,0.0877,0.0891,0.0898,0.0907,0.0924,0.09279999999999999,0.093,0.0963,0.09959999999999999,0.0997,0.1,0.101,0.102,0.103,0.104,0.105,0.106,0.107,0.107,0.108,0.109,0.11,0.113,0.114,0.114,0.115,0.116,0.117,0.118,0.119,0.121,0.121,0.121,0.123,0.124,0.125,0.127,0.127,0.127,0.131,0.132,0.133,0.134,0.135,0.135,0.139,0.139,0.14,0.14,0.142,0.142,0.144,0.144,0.144,0.145,0.145,0.145,0.146,0.146,0.149,0.151,0.152,0.154,0.154,0.154,0.156,0.156,0.157,0.165,0.166,0.17,0.171,0.176,0.176,0.18,0.18,0.18,0.183,0.183,0.185,0.186,0.188,0.189,0.189,0.194,0.195,0.195,0.197,0.197,0.199,0.199,0.199,0.204,0.205,0.206,0.208,0.21,0.211,0.212,0.218,0.219,0.22,0.222,0.224,0.225,0.226,0.226,0.227,0.229,0.232,0.233,0.234,0.238,0.238,0.239,0.239,0.239,0.241,0.242,0.243,0.244,0.248,0.25,0.253,0.256,0.26,0.263,0.263,0.265,0.267,0.27,0.271,0.271,0.272,0.274,0.274,0.281,0.281,0.282,0.287,0.287,0.288,0.289,0.29,0.29,0.291,0.293,0.295,0.297,0.301,0.307,0.309,0.309,0.31,0.315,0.317,0.318,0.32,0.321,0.321,0.324,0.326,0.332,0.337,0.339,0.339,0.342,0.342,0.344,0.344,0.345,0.345,0.347,0.348,0.349,0.352,0.352,0.354,0.355,0.357,0.359,0.359,0.361,0.363,0.365,0.365,0.366,0.366,0.378,0.383,0.388,0.389,0.396,0.4,0.405,0.405,0.408,0.409,0.414,0.415,0.416,0.416,0.419,0.419,0.421,0.422,0.425,0.425,0.426,0.426,0.426,0.427,0.429,0.429,0.435,0.436,0.44,0.441,0.451,0.451,0.454,0.46,0.462,0.463,0.464,0.466,0.468,0.468,0.47,0.471,0.473,0.474,0.477,0.477,0.477,0.478,0.478,0.484,0.485,0.485,0.487,0.491,0.491,0.493,0.497,0.502,0.502,0.503,0.508,0.51,0.51,0.514,0.515,0.515,0.515,0.517,0.523,0.523,0.523,0.527,0.533,0.534,0.535,0.538,0.54,0.541,0.544,0.555,0.556,0.556,0.5580000000000001,0.5590000000000001,0.5629999999999999,0.5649999999999999,0.5669999999999999,0.5679999999999999,0.576,0.577,0.579,0.58,0.582,0.583,0.585,0.586,0.588,0.592,0.595,0.598,0.6,0.601,0.602,0.602,0.603,0.606,0.607,0.609,0.61,0.615,0.616,0.616,0.62,0.622,0.623,0.623,0.624,0.624,0.627,0.627,0.629,0.631,0.633,0.633,0.637,0.639,0.639,0.645,0.655,0.657,0.657,0.657,0.658,0.662,0.664,0.667,0.669,0.67,0.671,0.671,0.673,0.678,0.678,0.6840000000000001,0.6850000000000001,0.6870000000000001,0.6879999999999999,0.6899999999999999,0.6899999999999999,0.6909999999999999,0.6909999999999999,0.6909999999999999,0.695,0.696,0.696,0.699,0.701,0.701,0.707,0.709,0.711,0.712,0.712,0.715,0.717,0.718,0.719,0.72,0.72,0.721,0.722,0.724,0.724,0.725,0.734,0.736,0.736,0.738,0.741,0.743,0.744,0.746,0.75,0.754,0.759,0.76,0.761,0.764,0.77,0.777,0.782,0.786,0.787,0.789,0.79,0.798,0.798,0.798,0.8,0.801,0.802,0.8100000000000001,0.8129999999999999,0.8159999999999999,0.8159999999999999,0.8179999999999999,0.821,0.822,0.826,0.827,0.829,0.83,0.831,0.832,0.838,0.84,0.845,0.845,0.846,0.847,0.849,0.852,0.855,0.855,0.858,0.859,0.86,0.862,0.862,0.865,0.865,0.866,0.87,0.882,0.883,0.887,0.889,0.891,0.894,0.895,0.898,0.898,0.9,0.901,0.903,0.904,0.906,0.912,0.915,0.921,0.927,0.929,0.9320000000000001,0.9330000000000001,0.9340000000000001,0.9360000000000001,0.9409999999999999,0.9419999999999999,0.9419999999999999,0.9429999999999999,0.946,0.95,0.951,0.952,0.955,0.956,0.96,0.961,0.963,0.967,0.969,0.97,0.972,0.972,0.973,0.973,0.974,0.974,0.979,0.98,0.983,0.986,0.987,0.989,0.99,0.992,0.993,1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],[0.0569,0.116,0.443,0.0162,0.832,0.4,0.193,0.4,0.123,0.00134,0.322,0.00136,0.139,0.928,0.388,0.665,0.000377,0.324,0.671,0.975,1.2e-05,1.16e-07,0.0665,0.065,0.85,0.627,3.58e-06,0.89,0.0475,0.000438,0.00792,0.000166,3.5e-05,0.556,0.000404,4.84e-08,0.752,0.199,0.756,0.133,3.55e-07,0.0551,0.00243,0.173,0.0528,0.307,0.619,0.137,0.0037,0.171,0.427,0.929,0.464,7.87e-05,0.0711,0.0101,0.0271,0.0387,0.0055,0.581,0.0694,0.0205,7.96e-07,0.0757,0.00349,0.447,0.00332,0.287,0.000127,0.304,0.0111,0.00333,1.48e-05,0.634,0.00401,0.579,0.06909999999999999,0.00014,0.0107,0.0268,0.407,0.0193,0.0538,0.124,0.0604,1,0.011,0.0659,7.53e-10,0.52,0.15,0.6929999999999999,0.907,0.219,0.0536,0.5610000000000001,0.0526,0.6870000000000001,0.843,0.009010000000000001,0.000225,0.44,0.493,0.0145,0.299,0.161,0.0121,4.66e-08,0.662,2.04e-05,1.12e-05,0.00672,0.85,0.0143,0.134,0.0125,0.781,0.321,0.0528,0.367,0.325,0.0616,0.231,2.57e-07,5.76e-12,0.702,6.93e-06,0.0838,0.828,0.0311,0.0363,0.385,2.55e-07,1.81e-05,3.67e-05,0.000543,0.255,0.5649999999999999,0.00125,0.783,0.109,0.131,0.791,0.0009479999999999999,0.000256,0.348,3.09e-06,0.307,0.214,0.489,0.634,0.618,0.008750000000000001,1.65e-09,0.843,0.997,0.0262,0.27,0.838,0.0302,0.951,0.0357,0.99,0.08169999999999999,0.263,0.239,0.00653,0.06859999999999999,0.915,0.452,0.287,0.767,0.000934,0.000204,0.348,0.585,0.0178,0.8110000000000001,0.954,1.09e-05,0.000157,0.5610000000000001,0.373,0.492,0.981,0.121,0.00165,0.886,0.88,0.39,0.00209,1.44e-08,0.368,0.837,0.573,0.218,6.56e-10,3.11e-05,0.0195,0.412,0.0253,0.119,0.026,0.0113,0.9340000000000001,0.604,0.603,0.527,0.14,0.0707,0.277,0.705,0.216,6.12e-05,0.0205,0.607,0.204,0.23,0.0248,0.0333,0.00183,0.0767,0.4,0.483,0.000202,1.03e-05,0.755,0.0015,0.00648,0.000373,0.0172,0.000144,0.0265,0.517,0.405,0.917,0.608,0.249,0.213,0.288,0.00234,0.101,0.484,0.0112,0.129,5.79e-07,0.0441,2.37e-06,0.0882,0.586,0.101,3.23e-07,4.09e-08,0.239,0.113,0.2,0.6899999999999999,0.00923,0.714,0.00033,0.01,0.621,0.0725,0.00843,0.317,2.34e-09,0.147,0.593,0.505,2.09e-07,0.144,0.00152,0.887,0.678,0.0905,0.27,0.675,0.0611,0.00224,0.186,0.000789,0.239,0.00113,0.372,4.11e-05,0.00137,0.552,0.722,0.981,0.255,0.234,0.841,0.269,0.101,0.599,0.834,0.553,0.429,0.588,0.14,0.313,0.162,0.382,0.575,0.366,0.705,0.42,0.451,0.624,0.0553,0.411,0.9,0.000758,0.00433,0.168,0.987,0.08400000000000001,0.8169999999999999,0.213,0.556,0.953,0.6919999999999999,0.213,0.262,0.104,0.727,0.546,0.116,0.000132,0.8149999999999999,0.575,0.249,0.232,0.526,0.393,0.127,0.0445,0.55,0.398,0.296,0.0539,0.227,0.901,0.335,0.001,0.23,0.353,0.247,0.107,0.648,0.00856,1.26e-06,0.00483,0.72,0.0384,0.0173,0.498,0.000421,0.00826,0.000368,0.273,0.178,0.0516,0.772,0.344,0.393,0.248,1.02e-07,0.449,0.802,0.0618,0.827,8.250000000000001e-06,0.0193,0.199,0.61,0.626,0.594,0.06610000000000001,0.0356,0.709,0.489,0.00637,0.000188,2.5e-06,0.418,0.978,0.0144,0.888,0.8159999999999999,0.31,0.894,0.00466,0.408,0.531,0.61,0.0195,0.186,0.0898,0.711,0.000335,0.697,0.06469999999999999,0.542,0.00565,0.0331,0.013,0.116,0.428,0.372,0.569,0.424,0.0134,0.08690000000000001,0.189,0.626,0.0216,0.605,0.0151,0.288,0.643,0.377,0.639,0.952,0.103,0.995,0.345,0.438,0.331,0.625,0.659,0.992,0.00534,0.00352,0.165,0.549,0.915,0.126,0.263,0.000129,0.0004929999999999999,0.185,0.468,0.07190000000000001,0.016,0.267,0.0019,0.608,0.269,0.721,0.471,0.296,0.501,0.9399999999999999,0.847,0.671,0.976,0.114,0.246,0.489,0.278,0.202,0.218,0.709,0.00231,0.0261,4.63e-08,0.07630000000000001,0.802,0.665,0.094,0.242,0.367,0.787,0.0254,0.486,0.0186,0.0046,0.108,0.518,0.0965,0.8169999999999999,0.526,5.18e-05,0.213,0.642,0.0231,0.772,0.502,0.6830000000000001,0.617,0.158,0.162,0.0213,0.0387,0.153,0.472,0.232,0.0171,0.237,0.73,0.164,0.409,0.16,0.681,0.779,0.59,0.478,0.0134,0.479,0.9429999999999999,0.0196,0.545,0.44,0.9320000000000001,0.482,0.0108,0.169,0.151,0.9340000000000001,0.00124,2.36e-07,0.456,0.117,0.964,0.929,0.387,0.249,0.105,0.355,0.148,0.28,0.651,0.314,0.126,0.038,0.00534,0.00127,0.172,0.0168,0.498,0.648,0.311,0.0526,0.0551,0.106,0.845,0.162,0.673,0.195,0.839,0.0837,0.585,0.176,0.457,0.968,0.36,0.258,0.0736,0.449,0.308,0.833,3.25e-09,0.986,0.361,0.219,0.923,0.375,0.981,0.1,0.179,0.253,0.626,0.384,0.886,0.0141,0.00349,0.379,0.783,0.883,0.0154,0.927,0.419,0.341,0.00393,0.075,0.222,0.636,0.286,0.43,0.741,0.528,0.133,0.476,0.705,0.897,0.09229999999999999,0.0193,0.308,0.00117,0.236,0.788,0.6850000000000001,0.83,0.451,0.29,0.592,0.0196,0.249,0.995,0.0709,0.00161,0.264,0.6860000000000001,0.795,0.449,0.257,0.113,0.751,0.628,0.458,0.0494,0.016,0.878,0.671,0.378,0.805,0.827,0.459,0.484,0.121,0.831,0.753,7.53e-05,0.0916,0.08400000000000001,0.00808,0.0924,0.0774,0.263,0.135,0.9419999999999999,0.855,0.155,0.329,0.424,0.09420000000000001,0.793,0.767,0.0997,0.325,0.717,0.129,0.992,0.0644,0.323,0.206,0.0618,0.158,0.911,0.801,0.247,0.631,0.0978,0.801,0.599,0.574,0.401,0.78,0.0262,0.212,0.525,0.386,0.255,0.268,0.131,0.223,0.489,0.727,0.492,0.528,0.673,0.589,0.874,0.406,0.772,0.211,0.0264,0.885,0.288,0.603,0.916,0.896,0.668,0.625,0.95,0.837,0.463,0.931,0.613,0.731,0.0121,0.643,0.482,0.78,0.977,0.459,0.571,0.4,0.448,0.0495,0.125,0.051,0.776,0.543,0.982,0.954,0.661,0.991,0.659,0.411,0.00451,0.00886,0.0029,0.0974,0.718,0.873,0.857,0.289,0.00489,0.000875,0.254,0.819,0.000389,0.0716,0.476,0.701,0.2,2.31e-08,0.00628,0.585,2.04e-08,0.526,0.573,0.587,0.00646,0.0752,0.832,0.758,1.37e-06,0.77,0.534,0.794,0.325,0.751,0.443,0.987,0.193,0.945,0.985,0.0306,0.839,0.00219,0.062,0.6830000000000001,0.00601,0.346,0.727,0.847,0.396,0.137,0.628,0.474,0.387,0.357,0.967,0.734,0.625,0.956,0.225,0.303,0.714,0.676,0.619,0.0004929999999999999,0.865,0.518,0.945,0.263,0.0518,0.00159,0.434,0.0622,0.0229,0.258,0.832,0.983,0.344,0.0286,0.913,0.749,0.913,0.377,0.226,0.377,0.257,0.471,0.833,1,0.335,0.438,0.379,0.931,0.281,0.0985,0.546,0.801,0.975,0.575,0.947,0.0741,0.159,0.537,0.704,0.01,0.583,0.311,0.968,0.0058,0.372,0.423,0.203,0.00911,0.984,0.314,0.0157,0.272,0.594,0.0385,0.0857,0.103,0.261,0.015,0.186,0.467,0.883,0.332,0.57,0.0515,0.283,0.0897,0.0892,0.188,0.279,0.859,0.35,0.268,0.0824,0.00631,0.41,0.864,0.571,0.364,0.129,0.00472,0.532,0.376,0.377,0.07290000000000001,0.128,0.0615,0.324,0.351,0.593,0.0437,0.139,0.191,0.707,0.481,0.588,0.295,0.00225,0.0249,0.591,0.618,0.608,0.827,0.0108,0.514,0.0014,0.944,0.838,0.0515,0.954,0.296,0.536,0.0158,0.43,0.642,0.61,0.152,0.508,0.394,0.575,0.971,0.154,0.358,0.861,0.482,0.297,0.16,0.587,0.505,0.375,0.0456,0.654,0.846,0.242,0.00397,0.616,0.272,0.424,0.222,0.873,0.462,0.846,0.852,0.748,0.533,0.245,0.06270000000000001,0.674,0.97,0.436,0.897,0.709,0.745,0.0446,0.231,0.748,0.651,0.5639999999999999,0.649,0.201,0.43,0.268,0.93,0.694,0.0224,0.0742,0.219,0.598,0.857,0.768,0.378,0.679,0.726,0.5590000000000001,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.6870000000000001,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.149,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],["yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, fails filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, passes filter","yes, passes filter","yes, passes filter","yes, fails filter","yes, fails filter","yes, fails filter","yes, passes filter","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""],[0.371,0.543,0.00796,0.0596,2.77e-07,4.01e-09,0.00205,1.37e-11,0.08890000000000001,7.16e-11,6.7e-13,3.93e-11,0.0346,0.0154,1.21e-07,0.212,1.79e-12,0.219,8.340000000000001e-09,0.0635,0.427,0.426,0.931,6.389999999999999e-05,null,2.07e-05,0.0245,0.169,0.0251,0.146,1.13e-11,7.14e-08,8.12e-08,0.393,0.0102,3.11e-14,0.0144,null,0.0228,null,0.426,0.00513,6.26e-07,9.799999999999999e-07,0.00175,1.14e-07,0.119,1.46e-07,null,null,0.116,null,0.122,1.6e-10,0.0034,4.44e-12,2.85e-06,0.0137,6.98e-12,1.66e-05,4.18e-08,3.8e-11,0.426,1.14e-09,0.00723,0.591,0.00719,null,0.109,5.68e-05,0.295,0.00708,0.00203,0.927,0.00701,6.250000000000001e-07,6.67e-09,0.232,8.35e-08,5.39e-05,1.13e-05,2.48e-05,4.44e-07,2.62e-05,0.999,0.927,0.00873,0.000407,9.08e-05,0.312,0.00116,3.53e-08,1.08e-07,null,0.000398,null,0.958,1.19e-05,6.49e-09,0.0806,0.0163,0.353,0.353,0.00194,1.34e-06,null,4.55e-07,3.01e-05,2.84e-07,0.000121,0.000119,0.00707,2.37e-07,0.225,3.37e-08,8.240000000000001e-06,1.29e-05,8.330000000000001e-09,3.31e-06,2.11e-10,0.297,8.03e-08,0.000285,1.69e-07,0.646,0.0332,0.00156,8.4e-07,0.119,4.37e-06,null,null,0.00256,2.85e-05,1.53e-05,0.000173,4.26e-07,3.34e-06,1.77e-05,1.95e-06,0.197,0.000558,0.000713,2.62e-05,0.316,0.243,0.00149,1.72e-05,9.88e-09,1.74e-05,2.72e-06,0.403,0.0445,0.98,2.83e-06,4.15e-07,5.37e-06,null,0.000124,1.55e-06,4.25e-05,0.0675,7.81e-05,3.79e-05,7.98e-07,0.000239,0.0105,0.00601,4.19e-05,0.299,0.0009890000000000001,8.89e-06,0.000149,3.09e-08,1.44e-05,0.000136,null,3.2e-06,0.000158,7.710000000000001e-06,null,0.000108,9.19e-06,0.211,0.000896,7.08e-05,null,9.660000000000001e-06,3.2e-05,0.521,0.0009,0.00175,0.0121,0.000998,2.48e-05,0.000409,0.0664,1.36e-06,0.0267,0.000171,0.982,0.736,1.66e-05,0.97,1.18e-06,0.000212,0.00031,1.18e-06,0.485,8.96e-05,0.0147,0.000301,9.280000000000001e-05,6.9e-06,2.98e-07,0.000298,0.000713,0.521,0.00016,0.000101,0.009990000000000001,0.000271,0.0466,0.000185,0.101,0.0496,3.31e-05,0.0286,0.0101,0.000162,0.00118,0.008449999999999999,9.26e-05,0.000303,0.00121,0.00175,0.000498,0.008920000000000001,0.0375,0.0135,0.0375,0.000353,0.000729,0.000309,0.000321,0.58,0.367,0.505,null,5.75e-05,0.000321,0.543,0.1,0.000201,0.000498,6.719999999999999e-05,0.00366,5.82e-05,0.00167,0.0132,2.8e-05,8.54e-05,0.000429,5e-05,0.0126,0.00039,0.000446,null,0.0331,0.1,3.66e-05,0.0523,0.0009890000000000001,0.000151,0.00164,0.00283,0.000917,null,0.000179,0.137,0.00685,null,0.0281,1.2e-05,0.0304,0.021,0.098,0.009979999999999999,1.92e-05,0.486,0.0111,null,8.15e-05,0.15,0.0139,0.0146,0.00186,0.00424,0.856,0.0216,8.43e-05,0.00376,7.25e-05,0.00829,0.000544,0.00255,0.0113,0.000763,0.0425,0.00109,6.97e-05,0.17,0.000162,4.23e-05,0.0138,0.00046,null,0.00336,0.112,0.00619,0.0862,null,0.00658,0.112,null,0.0421,null,0.0385,0.008920000000000001,0.0534,0.0286,0.00253,0.229,0.0438,2.51e-05,0.000675,0.0239,0.766,0.173,null,0.0207,0.696,0.0129,0.212,0.466,0.155,0.0687,0.00398,0.0536,0.0493,0.854,0.122,0.0003,0.00733,0.0389,0.055,0.0143,0.904,0.0769,0.0736,0.111,0.619,0.0236,0.294,0.0174,0.395,0.0138,0.295,null,null,0.18,0.00756,0.00683,0.0041,1.36e-05,0.0267,0.06900000000000001,0.0289,0.000295,0.0356,0.0509,0.0292,0.00468,0.265,0.000234,0.00778,0.108,0.307,null,0.0215,0.00129,0.456,0.0252,null,0.06419999999999999,0.06519999999999999,0.0766,0.12,0.00282,0.00453,0.0091,0.00452,0.201,null,null,0.08740000000000001,0.00521,0.0689,0.0097,0.134,0.0285,0.152,0.0668,0.008449999999999999,0.0376,0.00572,0.8169999999999999,0.0299,0.000469,0.125,0.06519999999999999,0.442,0.108,0.676,0.0109,0.0141,0.17,0.016,0.0257,0.09520000000000001,0.000159,0.699,0.31,0.645,0.0407,0.0278,0.0181,0.188,0.128,0.823,0.8169999999999999,0.0106,0.738,0.102,0.0018,0.254,5.4e-05,0.0306,0.128,0.135,0.0281,0.119,0.0839,0.135,null,0.066,0.104,null,0.225,0.07240000000000001,0.00522,0.172,0.0139,0.38,0.00407,0.638,0.139,0.0364,0.871,0.103,0.171,0.183,0.785,0.0697,0.00321,0.163,0.0377,0.697,null,0.00628,0.718,0.841,0.157,0.0091,0.0362,0.0659,0.393,0.0471,0.0958,0.27,0.008569999999999999,0.189,0.0955,0.00716,0.5580000000000001,0.316,0.15,0.0829,0.606,0.503,0.841,0.0949,0.0849,0.0413,0.0338,0.0174,0.132,0.211,0.000163,0.911,0.0204,0.548,0.13,null,0.0682,0.29,0.127,0.661,null,0.113,null,0.00186,0.327,null,0.00195,0.144,0.195,0.0149,0.283,0.121,0.157,0.247,0.0886,0.00465,0.157,0.42,0.00136,null,0.73,0.601,0.326,0.326,0.187,0.728,0.899,0.527,0.841,0.0134,0.185,null,0.787,0.345,0.0824,0.76,0.384,0.131,0.108,0.476,0.455,null,0.297,0.0896,0.267,0.772,0.907,0.76,0.385,0.426,0.505,0.275,0.313,0.06660000000000001,0.215,0.271,0.259,0.899,0.00915,0.907,0.376,null,0.421,null,0.259,null,0.00217,0.8179999999999999,null,0.503,0.725,0.0451,0.314,0.229,0.344,0.322,0.318,0.355,0.588,0.294,0.78,0.849,0.554,0.204,null,0.161,0.229,0.0102,0.993,0.44,0.142,0.182,0.853,0.333,0.0868,0.398,0.234,0.08840000000000001,0.781,0.188,0.234,null,0.264,0.366,0.275,0.143,0.00199,0.955,0.434,0.09470000000000001,0.74,0.08500000000000001,0.185,0.093,0.372,0.337,0.0375,0.239,0.00826,0.5629999999999999,0.853,0.309,0.381,0.135,0.311,0.834,0.9,0.0567,0.1,null,0.718,0.829,0.594,0.372,0.6919999999999999,0.595,0.0164,0.594,0.116,null,0.502,0.359,0.844,0.671,0.399,0.97,0.252,0.907,0.478,0.789,0.08500000000000001,0.668,0.204,0.634,0.0626,0.106,0.522,0.8179999999999999,0.006,0.329,0.435,0.335,0.27,0.0365,0.421,0.594,0.151,0.755,0.226,0.14,null,0.9,0.436,0.208,0.118,0.386,null,0.764,0.4,0.321,0.0964,0.606,0.264,0.00302,null,0.534,0.0963,0.351,null,0.29,0.803,0.495,0.911,0.376,0.26,0.6909999999999999,0.771,0.244,0.883,0.08599999999999999,0.488,0.0867,0.601,0.699,0.6850000000000001,0.857,0.169,0.764,0.319,0.712,0.9,0.0268,null,0.081,0.748,0.009939999999999999,0.787,0.364,0.875,null,1.09e-07,0.649,0.247,1.04e-07,0.516,0.773,0.436,0.44,0.893,0.863,0.336,0.0322,0.168,0.601,null,0.183,0.972,0.443,0.595,0.829,0.349,0.458,0.133,0.331,null,0.0415,0.424,0.853,0.766,0.315,0.253,0.732,0.612,0.79,0.8,0.07240000000000001,0.241,null,0.527,0.79,0.333,0.405,0.955,0.406,0.9429999999999999,0.571,0.8179999999999999,0.642,0.176,0.253,null,null,null,null,0.154,0.121,0.408,0.401,0.739,0.334,0.0092,0.659,0.241,0.245,0.732,null,0.72,0.801,0.506,null,null,0.951,0.856,0.336,0.577,0.409,0.449,0.8100000000000001,0.345,0.791,null,null,0.703,0.612,0.587,0.674,0.254,0.829,0.849,0.243,0.488,null,0.143,0.771,0.368,0.576,0.638,0.351,0.502,null,0.165,0.327,0.884,0.495,0.896,0.732,0.803,0.571,0.991,0.826,0.487,0.72,0.503,0.24,0.654,0.53,0.335,0.841,0.8159999999999999,0.18,0.00584,0.0443,0.974,0.999,0.92,0.24,0.284,0.678,0.592,0.48,0.315,0.528,0.5600000000000001,0.48,null,0.738,0.151,0.995,0.791,0.74,0.677,0.339,0.526,0.802,0.609,0.626,0.738,null,0.409,null,null,0.402,0.841,0.754,0.49,null,0.426,0.852,null,0.495,0.783,0.794,0.951,0.975,0.495,0.9320000000000001,0.252,0.49,0.337,0.985,0.902,0.849,0.144,0.991,0.35,0.29,0.654,0.8159999999999999,0.638,0.672,0.802,0.824,0.752,0.801,null,0.259,0.904,0.643,0.784,null,0.838,0.917,0.9350000000000001,0.952,0.177,0.672,0.667,0.734,0.98,0.8169999999999999,0.644,0.98,0.754,0.296,0.775,0.721,null,0.859,0.404,0.609,0.698,0.986,0.371,0.847,0.885,0.98,0.974,0.853,0.0982,0.838,0.86,0.155,0.627,0.32,0.343,0.67,0.35,0.261,1.53e-07,0.102,1.33e-34,0.72,0.19,7.18e-09,0.0684,3.42e-06,0.755,0.0818,0.008500000000000001,0.115,0.0818,0.502,0.646,0.00015,0.143,0.196,0.95,0.613,0.06419999999999999,7.270000000000001e-05,2.39e-07,0.0376,0.125,0.0239,0.909,0.0196,0.0142,0.978,0.242,0.419,0.419,0.42,0.864,0.000209,0.104,0.104,null,null,9.060000000000001e-05,0.297,0.297,0.824,0.325,0.128,0.264,4.24e-08,4.03e-08,0.189,0.661,0.189,0.274,0.274,8.13e-17,0.523,0.523,0.0589,0.039,0.295,0.295,1.3e-15,2.69e-15,0.528,0.00401,0.00445,0.242,0.242,0.242,0.000142,0.534,0.00687,0.31,0.177,0.883,0.883,0.228,0.828,0.402,0.402,0.177,0.222,0.222,0.00595,0.00601,0.433,0.433,2.1e-05,0.0982,0.218,1.79e-05,0.231,0.231,0.218,4.86e-10,4.49e-10,0.00795,0.000828,3.28e-07,0.124,1.22e-06,0.0328,0.276,0.0109,0.033,0.309,0.653,0.653,1.25e-09,8.15e-11,0.0271,0.0635,3.45e-10,1.34e-11,0.18,0.18,3.04e-05,2.88e-05,4.43e-05,0.0126,0.295,0.295,0.86,0.419,0.627,0.627,0.913,0.913,0.505,1.7e-10,0.323,0.00184,0.986,0.986,0.986,0.986,0.697,0.697,0.697,2.89e-05,2.74e-05,2.89e-05,2.78e-05,0.755,0.755,0.000413,0.000401,0.000415,0.0179,0.0179,0.0182,0.0182,0.344,0.000794,0.000783,0.532,0.532,0.366,0.9320000000000001,0.313,0.195,3.03e-10,0.0359,8.55e-05,1.27e-07,0.175,0.175,0.052,0.74,0.9409999999999999],[3.33e-08,6.9e-06,5.02e-06,6.11e-07,0.0023,8.87e-05,0.0004929999999999999,0.00226,0.000335,0.0134,0.0822,0.0126,0.379,4.41e-07,0.00613,0.0193,0.00304,0.00177,0.338,0.323,0.000662,0.000647,0.0306,5.29e-09,null,0.0306,1.11e-10,3.44e-06,9.2e-10,2.38e-05,4.77e-49,2e-10,1.04e-15,1.89e-06,0.00217,0.000194,0.144,null,0.000428,null,0.0005730000000000001,0.07389999999999999,0.056,0.659,0.00167,2.81e-05,0.000684,0.0579,null,null,0.00633,null,1.91e-06,0.000808,0.011,0.00559,0.00148,0.00217,0.0692,0.00169,0.009809999999999999,8.78e-13,0.000564,0.000781,2.92e-05,0.000478,2.85e-05,null,0.00732,0.148,0.00619,1.01e-05,0.0174,0.226,1.79e-05,0.00399,0.921,0.588,0.0309,0.0835,2.56e-07,0.0052,0.0139,0.545,0.00261,0.492,0.009480000000000001,0.00698,5.96e-07,0.000187,0.157,5.890000000000001e-17,2.46e-17,null,0.0068,null,0.00167,1.23e-09,1.46e-05,0.000775,9.429999999999999e-10,0.0183,0.00988,0.00162,6.84e-09,null,0.285,1.61e-05,5.23e-10,0.0273,0.0278,0.0103,0.018,0.173,0.215,0.0159,0.012,2.87e-07,0.161,0.062,0.128,0.0915,0.5639999999999999,0.0527,1.75e-05,0.00177,0.00539,0.0136,0.659,0.00766,null,null,0.0527,0.317,0.056,9.8e-05,0.267,0.116,0.0501,0.25,0.000103,0.176,0.0352,0.00455,0.00164,0.0251,0.00218,0.507,0.0383,0.0174,0.371,0.0311,0.00103,4.89e-06,0.914,0.291,0.0192,null,0.135,0.000532,0.359,1.4e-06,0.098,0.727,0.468,0.014,0.0162,0.00118,0.162,6.26e-06,0.0254,0.543,0.0132,1.9e-10,0.095,0.00543,null,0.0242,0.112,0.00604,null,0.0421,0.00499,0.0439,0.18,1.5e-06,null,0.00238,0.239,0.0156,0.151,0.163,0.593,0.202,0.4,0.107,0.0044,3.23e-07,0.000189,0.000503,0.0045,0.132,0.262,0.0163,1.76e-10,0.000394,0.155,1.26e-06,0.168,0.00162,0.000191,0.248,0.00974,0.0158,0.0941,0.00234,0.0377,0.0837,0.00726,0.732,0.0697,0.0295,0.0356,0.0696,0.103,0.013,0.0017,0.134,0.0732,0.0673,0.0322,0.00534,0.017,0.204,0.00292,0.0368,0.00123,0.462,0.135,0.00128,0.169,0.227,0.166,0.263,0.055,0.0132,0.000364,0.041,null,0.286,0.0682,0.483,1.73e-06,0.0463,0.09760000000000001,0.199,0.483,0.0927,0.478,0.000239,0.108,0.433,0.209,0.149,0.0424,1.02e-05,0.0312,null,7.15e-05,2.08e-06,0.14,0.000824,0.168,0.124,0.213,0.0677,7.69e-07,null,2.44e-06,0.786,0.467,null,0.0648,0.971,4.57e-05,0.000701,0.0106,0.482,0.0611,0.00777,0.0114,null,0.12,0.0463,0.0102,0.466,0.254,0.000835,0.489,0.355,0.131,0.518,0.105,0.533,0.102,0.245,0.000688,1.55e-06,0.106,0.0314,0.0956,0.06900000000000001,0.733,0.0873,0.0939,0.009820000000000001,null,0.0852,0.645,0.867,0.476,null,0.00501,0.0595,null,0.0296,null,0.021,0.00439,0.0104,0.00209,0.0134,0.556,0.881,0.133,0.000725,null,0.5580000000000001,0.0301,null,6.4e-05,0.00597,1.06e-05,0.161,0.00265,0.0452,0.721,0.0116,0.24,0.0129,0.36,8.4e-05,0.00243,0.00377,0.067,0.0355,0.0237,0.259,0.198,0.03,0.869,0.697,0.00531,0.0445,0.725,0.0144,0.552,0.00304,null,null,3.15e-07,0.586,0.0276,0.396,0.0548,0.78,0.0429,0.064,0.000636,0.409,0.0273,0.0936,0.0114,0.000505,0.0136,0.000177,0.0866,0.427,null,0.011,0.179,0.0192,0.322,null,0.116,0.845,0.426,0.000785,0.00714,0.02,0.0867,0.0196,0.257,null,null,0.148,0.0951,0.752,1.21e-05,0.368,0.0588,0.0182,0.000224,0.031,0.421,0.0199,0.767,0.067,0.0165,0.154,0.121,0.109,0.116,0.0779,7.700000000000001e-06,0.778,0.528,0.167,0.477,0.354,3.72e-07,0.0126,0.00408,0.339,0.621,0.463,0.707,0.0214,0.612,0.000183,0.242,0.0675,0.381,0.184,0.0425,0.353,0.000917,0.02,0.604,0.15,0.496,0.000227,0.0549,0.0935,null,0.786,0.6,null,0.408,0.0139,0.349,0.706,0.0105,0.718,0.0179,0.0016,0.00163,0.925,0.26,0.846,0.0623,0.0249,0.0156,0.63,0.00852,0.24,0.406,0.00129,null,0.0619,0.276,0.0445,0.766,1.29e-05,0.908,0.152,0.0582,0.4,0.333,0.223,0.00859,0.0224,0.284,0.000807,0.172,0.184,0.545,0.381,0.000855,0.155,0.0414,0.311,0.625,0.704,0.0921,0.32,0.571,0.171,0.352,0.617,0.00109,0.0118,0.34,null,0.45,0.854,0.15,0.0555,null,0.221,null,5.72e-06,0.457,null,0.0076,0.00672,0.0523,0.6,0.132,0.791,0.000304,0.00539,0.8090000000000001,0.00177,0.000291,0.0121,0.0543,null,0.291,0.000681,null,0.0682,0.0113,0.379,0.552,0.834,0.0399,0.344,0.08160000000000001,null,0.07480000000000001,0.282,0.761,0.512,0.987,0.173,0.868,0.0101,0.788,null,0.5669999999999999,0.236,1.13e-08,0.885,0.118,0.489,0.0723,0.622,0.44,0.0601,0.627,0.977,0.249,0.296,0.06519999999999999,0.521,1.7e-05,0.164,0.223,null,0.0185,null,0.00622,null,0.012,0.459,null,0.0349,0.796,0.0215,0.286,0.488,0.496,0.24,0.594,0.43,0.929,0.378,0.0517,0.213,0.554,0.573,null,0.484,0.453,0.878,0.399,0.5580000000000001,0.617,0.341,0.323,0.004,0.392,0.000301,0.0317,0.593,0.453,0.000539,0.0234,null,0.11,0.515,0.0619,0.455,0.009990000000000001,0.00232,0.061,0.00874,0.152,0.076,0.0365,0.307,0.155,0.0023,0.243,0.145,0.0404,0.158,0.32,0.702,0.0517,0.263,0.974,0.0917,0.951,0.708,0.0381,null,0.236,0.082,0.854,0.254,0.951,0.667,0.0956,0.855,0.0898,null,0.395,0.231,0.00166,0.721,0.000653,0.71,0.592,0.176,0.4,0.319,0.0881,0.106,null,0.0501,0.00681,0.108,0.872,0.195,0.0231,0.0725,0.574,0.395,0.219,0.68,0.0317,0.031,null,0.989,0.0944,null,null,0.8120000000000001,0.439,0.0888,0.407,0.96,null,0.72,0.182,0.439,0.211,0.0584,0.425,0.0924,null,0.00597,0.0188,0.403,null,0.131,0.607,0.874,0.467,0.676,0.0326,0.931,0.55,0.214,0.143,0.91,0.387,0.167,0.36,0.0104,0.909,0.124,0.383,0.406,0.307,0.154,0.769,0.0351,null,0.952,0.0211,0.000198,0.135,0.299,0.785,null,2.41e-07,0.0746,0.25,2.73e-06,0.443,0.177,0.581,0.586,0.31,0.203,0.206,5.47e-05,0.536,0.5669999999999999,null,0.103,0.21,0.0195,0.665,0.28,0.204,0.066,0.198,0.658,null,0.778,0.302,0.952,0.889,0.0452,0.134,0.0297,0.358,0.912,0.112,0.246,0.332,null,0.524,0.912,0.0118,0.526,0.307,0.222,0.947,0.079,0.0135,0.135,0.151,0.238,null,null,null,null,0.0769,0.218,0.000501,0.656,0.0124,0.154,0.538,0.175,0.0434,0.221,0.102,null,0.0522,0.342,0.0052,null,null,0.219,0.16,0.0179,0.906,0.148,0.297,0.172,0.533,0.489,null,null,0.317,0.437,0.429,0.593,0.142,0.292,0.5629999999999999,null,0.627,null,0.08599999999999999,0.0372,0.373,0.918,0.291,0.328,0.307,null,0.173,0.447,0.244,0.0102,0.13,0.42,0.107,0.367,0.244,0.457,0.216,0.107,0.319,0.0658,0.9379999999999999,0.386,0.112,0.0378,0.33,0.06370000000000001,0.09370000000000001,0.123,0.673,0.3,0.882,0.0682,0.108,0.857,0.06370000000000001,0.128,0.0252,0.172,0.0493,0.123,null,0.634,0.0977,0.703,0.496,0.521,0.881,0.142,0.8149999999999999,0.00044,0.878,0.966,0.632,null,0.672,null,null,0.145,0.736,0.54,0.0506,null,0.0268,0.47,null,0.00338,0.0154,0.5610000000000001,0.537,0.305,0.00326,0.361,0.38,0.0329,0.375,0.765,0.0112,0.308,0.0413,0.977,0.45,0.609,0.922,0.383,0.221,0.677,0.000329,0.18,0.146,0.767,null,0.444,0.317,0.234,0.08160000000000001,null,0.23,0.401,0.000368,0.707,7.14e-05,0.7,0.544,0.29,0.723,0.00121,0.000153,0.712,0.709,null,0.74,0.698,null,0.284,0.626,0.796,0.007979999999999999,0.727,0.267,0.408,0.819,0.859,0.556,0.783,0.619,0.229,0.781,0.00346,0.06809999999999999,0.318,0.042,2.99e-07,0.278,0.717,5.420000000000001e-21,0.433,0.14,0.597,0.0263,2.11e-14,0.201,0.729,0.0815,0.07969999999999999,6.28e-06,0.546,0.43,1.31e-14,0.08790000000000001,1.03e-11,0.376,0.261,0.00331,0.207,0.00171,0.337,0.824,9.52e-06,1.44e-09,0.000179,0.646,0.0109,0.83,2.55e-05,0.113,0.00698,0.00734,0.0107,0.721,0.0113,0.00345,0.00242,null,null,0.0168,0.00842,0.008449999999999999,0.192,0.288,0.137,0.000107,0.000199,0.00018,0.0306,0.0291,0.0316,0.205,0.197,5.34e-06,0.09039999999999999,0.0955,0.856,0.779,0.0246,0.0135,0.0075,0.00748,0.0458,0.02,9.450000000000001e-08,0.612,0.608,0.652,0.00323,0.00357,0.511,0.0584,0.425,0.391,0.134,0.38,0.342,0.345,0.368,0.791,0.571,0.552,0.267,0.282,0.00126,0.000227,0.0427,0.000433,3.63e-07,0.08690000000000001,6.81e-07,3.57e-06,1.06e-07,0.00949,0.00825,0.0354,0.008789999999999999,0.000748,3.45e-05,0.0226,0.105,2.66e-06,0.0256,0.121,0.00129,0.00285,3.29e-05,3.36e-07,1.15e-05,0.0197,0.00557,3.67e-09,1.17e-09,0.0215,0.0211,0.0392,0.0392,0.0323,0.635,0.617,0.621,0.826,0.008359999999999999,0.148,0.149,0.0572,0.06809999999999999,0.0025,1e-12,0.159,0.00241,5.97e-06,4.24e-06,3.07e-06,6.2e-06,9.48e-05,0.000143,0.000112,3.06e-06,3.37e-06,3.12e-06,2.41e-06,0.115,0.0679,1.38e-05,0.000118,1.63e-05,1.85e-06,2.47e-06,3.12e-06,2.8e-06,0.312,5.31e-05,5.51e-05,0.253,0.244,0.213,0.0459,0.00373,0.435,9.97e-05,3.83e-16,3.55e-05,0.000391,0.161,0.152,1.11e-18,0.0886,0.131]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Gene<\/th>\n      <th>Molecular trait<\/th>\n      <th>Modality<\/th>\n      <th>SNPs<\/th>\n      <th>Top QTL p<\/th>\n      <th>Causal p<\/th>\n      <th>Pleiotropy p<\/th>\n      <th>PMR hit<\/th>\n      <th>SMR p<\/th>\n      <th>HEIDI p<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"scrollX":true,"columnDefs":[{"className":"dt-right","targets":[3,4,5,6,8,9]}],"order":[],"autoWidth":false,"orderClasses":false,"orderCellsTop":true}},"evals":[],"jsHooks":[]}</script>
+</div>
+<div id="code-and-files" class="section level2">
+<h2>Code and files</h2>
+<p>Everything is in
+<code>/project/xinhe/xsun/multi_group_ctwas/31.pmr_egger_1218/</code>
+(settings in <code>code/common.R</code>, notes in
+<code>README.md</code>).</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Script</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Select molecular traits</td>
+<td><code>code/01_select_probes.R</code></td>
+</tr>
+<tr class="even">
+<td>Gather QTL summary statistics; top QTL p &lt; 5e-8</td>
+<td><code>code/02_prep_qtl.R</code></td>
+</tr>
+<tr class="odd">
+<td>Run PMR-Egger</td>
+<td><code>code/03_run_pmr.R</code></td>
+</tr>
+<tr class="even">
+<td>Combine and compare with SMR</td>
+<td><code>code/04_combine_compare.R</code></td>
+</tr>
+<tr class="odd">
+<td>Null check</td>
+<td><code>code/05_null_check.R</code>,
+<code>code/06_summarize_null.R</code></td>
+</tr>
+<tr class="even">
+<td>Gene lists and figure (scope <code>LiverOnly</code>)</td>
+<td><code>code/07_figure_LDL.R</code></td>
+</tr>
+</tbody>
+</table>
+<p>Software: PMR 1.0 (GitHub <code>yuanzhongshang/PMR</code>, commit
+7e49f14), ctwas v0.5.34, R 4.2.0.</p>
+<br>
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
+<span class="glyphicon glyphicon-wrench" aria-hidden="true"></span>
+Session information
+</button>
+</p>
+<div id="workflowr-sessioninfo" class="collapse">
+<pre class="r"><code>sessionInfo()</code></pre>
+<pre><code>R version 4.2.0 (2022-04-22)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: CentOS Linux 8
+
+Matrix products: default
+BLAS/LAPACK: /software/openblas-0.3.13-el8-x86_64/lib/libopenblas_skylakexp-r0.3.13.so
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] DT_0.22           patchwork_1.1.1   ggplot2_3.4.2     data.table_1.14.4
+[5] workflowr_1.7.1  
+
+loaded via a namespace (and not attached):
+ [1] tidyselect_1.2.0  xfun_0.59         bslib_0.3.1       colorspace_2.0-3 
+ [5] vctrs_0.6.1       generics_0.1.3    htmltools_0.5.7   yaml_2.3.5       
+ [9] utf8_1.2.2        rlang_1.1.2       later_1.3.0       pillar_1.9.0     
+[13] jquerylib_0.1.4   glue_1.6.2        withr_2.5.0       lifecycle_1.0.4  
+[17] stringr_1.5.0     munsell_0.5.0     gtable_0.3.0      htmlwidgets_1.6.2
+[21] evaluate_0.15     labeling_0.4.2    knitr_1.51        callr_3.7.0      
+[25] fastmap_1.1.0     crosstalk_1.2.0   httpuv_1.6.5      ps_1.7.0         
+[29] fansi_1.0.3       Rcpp_1.1.1-1.1    promises_1.2.0.1  scales_1.2.0     
+[33] jsonlite_2.0.0    farver_2.1.0      otel_0.2.0        fs_1.5.2         
+[37] digest_0.6.29     stringi_1.7.6     processx_3.5.3    dplyr_1.1.2      
+[41] getPass_0.2-2     rprojroot_2.0.3   grid_4.2.0        cli_3.6.2        
+[45] tools_4.2.0       magrittr_2.0.3    sass_0.4.1        tibble_3.2.1     
+[49] whisker_0.4       pkgconfig_2.0.3   ellipsis_0.3.2    rmarkdown_2.31   
+[53] httr_1.4.8        rstudioapi_0.14   R6_2.5.1          git2r_0.30.1     
+[57] compiler_4.2.0   </code></pre>
+</div>
+</div>
+
+
+<!-- Adjust MathJax settings so that all math formulae are shown using
+TeX fonts only; see
+https://docs.mathjax.org/en/latest/web/configuration.html. This will make
+the presentation more consistent at the cost of the webpage sometimes
+taking slightly longer to load. Note that this only works because the
+footer is added to webpages before the MathJax javascript. -->
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    "HTML-CSS": { availableFonts: ["TeX"] }
+  });
+</script>
+
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+<script>
+$(document).ready(function () {
+  window.initializeCodeFolding("hide" === "show");
+});
+</script>
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
